@@ -3,933 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SupportDesk | IT Helpdesk Demo</title>
-<meta name="description" content="SupportDesk is a working IT helpdesk demo with tickets, SLA tracking, assets, a knowledge base, reports and an activity log. Fictional demo data.">
+<title>SupportDesk Pro | One inbox for every customer conversation</title>
+<meta name="description" content="SupportDesk Pro is an omnichannel customer support console demo for Kenyan teams. WhatsApp, Messenger, Instagram, Telegram, email and webchat in one workspace. Channels are simulated until API keys are connected.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b1017; --bg2:#0f1622; --panel:#131c2b; --panel2:#172336; --line:#24344d;
-  --text:#e8eef7; --muted:#94a6bd; --faint:#6b7f99;
-  --accent:#2dd4bf; --accent2:#38bdf8; --amber:#fbbf24; --red:#f87171; --green:#34d399; --violet:#a78bfa;
-  --radius:14px; --shadow:0 18px 45px rgba(0,0,0,.45);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1100px 550px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(45,212,191,.10),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
-a{color:var(--accent2)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-.muted{color:var(--muted)} .small{font-size:.82rem} .hidden{display:none!important}
-
-/* Login */
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
-.login-card{width:min(980px,100%);display:grid;grid-template-columns:1.15fr 1fr;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-.login-hero{padding:42px 40px;background:linear-gradient(150deg,rgba(45,212,191,.16),rgba(56,189,248,.06) 55%,transparent);border-right:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
-.logo-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06231f;font-weight:800;font-size:1.1rem;flex:none}
-.login-hero h1{font-size:2.15rem;line-height:1.12;margin:26px 0 12px;letter-spacing:-.03em}
-.login-hero p{color:var(--muted);line-height:1.6;margin:0 0 20px}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
-.hero-stats div{background:rgba(11,16,23,.55);border:1px solid var(--line);border-radius:12px;padding:12px}
-.hero-stats b{display:block;font-size:1.25rem}
-.hero-stats span{color:var(--muted);font-size:.75rem}
-.login-side{padding:38px 34px}
-.demo-pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(251,191,36,.5);color:var(--amber);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.login-side h2{margin:14px 0 6px;font-size:1.3rem}
-.role-btn{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:12px;color:var(--text);transition:border-color .15s,transform .15s}
-.role-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;color:#08131d}
-.role-btn b{display:block}
-.role-btn span{color:var(--muted);font-size:.83rem;line-height:1.45;display:block}
-.role-tag{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(45,212,191,.14);color:var(--accent);flex:none}
-.login-note{margin-top:20px;color:var(--faint);font-size:.8rem;line-height:1.55}
-
-/* App shell */
-.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-.sidebar{background:rgba(13,20,32,.92);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;z-index:40}
-.sidebar .logo{padding:2px 8px 16px;font-size:1.15rem}
-.sidebar .logo-mark{width:36px;height:36px;border-radius:10px}
-.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:11px 12px;border-radius:10px;font-weight:600;font-size:.93rem}
-.nav-btn:hover{background:var(--panel);color:var(--text)}
-.nav-btn.active{background:linear-gradient(90deg,rgba(45,212,191,.18),rgba(56,189,248,.10));color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
-.nav-ico{width:20px;text-align:center;flex:none}
-.nav-count{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 8px;border-radius:999px}
-.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-.user-chip{display:flex;gap:10px;align-items:center;padding:6px 8px}
-.user-chip .avatar{width:36px;height:36px;font-size:.8rem}
-.user-chip b{font-size:.88rem;display:block}
-.user-chip span{font-size:.75rem;color:var(--muted)}
-.side-actions{display:flex;gap:8px;margin-top:10px}
-.main{min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px 26px;background:rgba(11,16,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar h1{font-size:1.25rem;margin:0;letter-spacing:-.02em}
-.topbar .sub{color:var(--muted);font-size:.82rem;margin-top:2px}
-.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
-.content{padding:24px 26px 10px;max-width:1280px;width:100%;margin:0 auto}
-footer{padding:18px 26px 30px;color:var(--faint);font-size:.78rem;max-width:1280px;margin:0 auto;width:100%;line-height:1.6}
-.hamburger{display:none;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:1.1rem}
-.scrim{display:none}
-
-/* Components */
-.btn{background:linear-gradient(135deg,var(--accent),#22b8a6);color:#052e2a;border:0;font-weight:700;padding:10px 16px;border-radius:10px;font-size:.9rem}
-.btn:hover{filter:brightness(1.07)}
-.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.btn.ghost{background:none;color:var(--muted);border:1px solid var(--line)}
-.btn.small-btn{padding:7px 12px;font-size:.82rem}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.bell-wrap{position:relative}
-.bell{background:var(--panel);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:10px;font-size:1.05rem;position:relative}
-.bell-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:#2b0606;font-size:.68rem;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
-.notif-panel{position:absolute;right:0;top:50px;width:min(360px,88vw);background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:60}
-.notif-panel h3{margin:8px 10px;font-size:.92rem}
-.notif-item{padding:10px;border-radius:10px;border-top:1px solid var(--line);font-size:.85rem;line-height:1.45}
-.notif-item:first-of-type{border-top:0}
-.notif-item time{color:var(--faint);font-size:.74rem;display:block;margin-top:3px}
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(5,1fr)}
-.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.stat-card .label{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.stat-card .value{font-size:2rem;font-weight:800;margin:6px 0 2px;letter-spacing:-.03em}
-.stat-card .hint{color:var(--faint);font-size:.8rem}
-.stat-card.alert .value{color:var(--red)}
-.cols-2{grid-template-columns:1.6fr 1fr}
-.cols-eq{grid-template-columns:1fr 1fr}
-.card h2,.card h3{margin:0 0 14px;font-size:1.02rem}
-.card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.card-head h2,.card-head h3{margin:0}
-.card-head .spacer{margin-left:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th{text-align:left;color:var(--faint);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:11px 10px;border-bottom:1px solid rgba(36,52,77,.6);vertical-align:top}
-tbody tr{transition:background .12s}
-tbody tr.clickable{cursor:pointer}
-tbody tr.clickable:hover{background:rgba(56,189,248,.06)}
-.ticket-title{font-weight:600}
-.ticket-meta{color:var(--faint);font-size:.78rem;margin-top:2px}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
-.b-open{background:rgba(56,189,248,.15);color:var(--accent2)}
-.b-progress{background:rgba(167,139,250,.16);color:var(--violet)}
-.b-resolved{background:rgba(52,211,153,.15);color:var(--green)}
-.b-closed{background:rgba(148,166,189,.15);color:var(--muted)}
-.b-critical{background:rgba(248,113,113,.16);color:var(--red)}
-.b-high{background:rgba(251,191,36,.15);color:var(--amber)}
-.b-medium{background:rgba(56,189,248,.13);color:var(--accent2)}
-.b-low{background:rgba(148,166,189,.14);color:var(--muted)}
-.b-breached{background:var(--red);color:#2b0606}
-.b-soon{background:rgba(251,191,36,.16);color:var(--amber);border-color:rgba(251,191,36,.4)}
-.b-ok{background:rgba(52,211,153,.13);color:var(--green)}
-.bar-row{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:10px 0;font-size:.86rem}
-.bar-track{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));min-width:2px;transition:width .4s}
-.bar-fill.red{background:linear-gradient(90deg,#ef4444,var(--red))}
-.bar-fill.amber{background:linear-gradient(90deg,#f59e0b,var(--amber))}
-.bar-fill.violet{background:linear-gradient(90deg,#8b5cf6,var(--violet))}
-.bar-fill.green{background:linear-gradient(90deg,#10b981,var(--green))}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:end}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
-input[type="search"],input[type="text"],input[type="date"],select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:.92rem}
-input::placeholder,textarea::placeholder{color:var(--faint)}
-textarea{resize:vertical;min-height:96px;width:100%}
-.search-field{flex:1 1 220px}
-.empty{padding:34px 16px;text-align:center;color:var(--muted)}
-.kb-grid{grid-template-columns:repeat(3,1fr)}
-.kb-card{text-align:left;width:100%;color:var(--text);cursor:pointer}
-.kb-card:hover{border-color:var(--accent)}
-.kb-card h3{margin:10px 0 8px;font-size:1rem;line-height:1.35}
-.kb-card p{color:var(--muted);font-size:.87rem;line-height:1.55;margin:0}
-.kb-meta{display:flex;gap:12px;color:var(--faint);font-size:.78rem;margin-top:14px}
-.activity-item{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(36,52,77,.6);font-size:.9rem;line-height:1.5}
-.activity-item:last-child{border-bottom:0}
-.act-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
-.activity-item time{color:var(--faint);font-size:.76rem;display:block}
-.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.legend{font-size:.86rem;line-height:2}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
-.big-pct{font-size:2.6rem;font-weight:800;letter-spacing:-.03em}
-
-/* Modal */
-.modal-backdrop{position:fixed;inset:0;background:rgba(4,8,14,.72);backdrop-filter:blur(3px);z-index:80;display:grid;place-items:center;padding:16px}
-.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px}
-.modal-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
-.modal-head h2{margin:0;font-size:1.25rem;line-height:1.3}
-.close-x{margin-left:auto;background:var(--bg2);border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:10px;flex:none}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.form-grid .full{grid-column:1/-1}
-.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.detail-grid .field select{width:100%}
-.comment{display:flex;gap:12px;padding:13px 0;border-top:1px solid rgba(36,52,77,.7)}
-.comment .avatar{width:34px;height:34px;font-size:.72rem}
-.comment p{margin:3px 0 0;color:#cbd8ea;line-height:1.55;font-size:.92rem}
-.comment time{color:var(--faint);font-size:.74rem}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:100;font-size:.9rem;font-weight:600}
-
-@media (max-width:1080px){.stats{grid-template-columns:repeat(3,1fr)}.kb-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .sidebar{position:fixed;left:0;top:0;width:262px;transform:translateX(-105%);transition:transform .22s}
-  .sidebar.open{transform:none;box-shadow:var(--shadow)}
-  .scrim{display:block;position:fixed;inset:0;background:rgba(4,8,14,.6);z-index:35}
-  .hamburger{display:grid;place-items:center}
-  .login-card{grid-template-columns:1fr}
-  .login-hero{border-right:0;border-bottom:1px solid var(--line);padding:30px 26px}
-  .login-side{padding:26px}
-  .cols-2,.cols-eq{grid-template-columns:1fr}
-  .content{padding:18px 14px 6px}
-  .topbar{padding:12px 14px}
-  .table-scroll{overflow-x:auto}
-  table{min-width:620px}
-}
-@media (max-width:560px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .kb-grid{grid-template-columns:1fr}
-  .form-grid,.detail-grid{grid-template-columns:1fr}
-  .hero-stats{grid-template-columns:repeat(3,1fr)}
-  .topbar .sub{display:none}
-  .btn .btn-text{display:none}
-}
+:root{--ink:#10232e;--ink2:#1b3644;--teal:#0e7c7b;--teal2:#0a5f5e;--amber:#f2a93b;--bg:#f5f8f7;--card:#fff;--line:#dce6e3;--muted:#5d7280;--soft:#e8f3f1;--red:#d64545;--green:#1d9d6c;--radius:16px;--shadow:0 18px 45px rgba(16,35,46,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}a{color:var(--teal2)}button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid rgba(14,124,123,.35);outline-offset:2px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.83rem}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:var(--teal);color:#fff;font-weight:700;padding:11px 18px;border-radius:12px;text-decoration:none;transition:.15s}.btn:hover{background:var(--teal2);transform:translateY(-1px)}.btn.amber{background:var(--amber);color:#3a2703}.btn.amber:hover{background:#e09a28}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--teal);color:var(--teal2)}.btn.sm{padding:7px 12px;border-radius:9px;font-size:.86rem}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap}.badge.whatsapp{background:#1faa55}.badge.messenger{background:#0084ff}.badge.instagram{background:linear-gradient(45deg,#7b2ff7,#e1306c,#f77737)}.badge.telegram{background:#229ed9}.badge.email{background:#64748b}.badge.webchat{background:var(--teal)}
+.pill{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--soft);color:var(--teal2)}.pill.open{background:#e7f6ee;color:#14714d}.pill.pending{background:#fff3dd;color:#96620a}.pill.resolved{background:#eef1f4;color:#52626e}.pill.urgent{background:#fde8e8;color:#a52b2b}.pill.high{background:#fff0e0;color:#9a5a08}.pill.sla-ok{background:#e7f6ee;color:#14714d}.pill.sla-risk{background:#fff3dd;color:#96620a}.pill.sla-breach{background:#fde8e8;color:#a52b2b}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}label{font-size:.8rem;font-weight:700;color:var(--ink2);display:block;margin:0 0 5px}.field{margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;box-shadow:var(--shadow);z-index:300;transition:.25s;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.topbar-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:13px 20px}.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#14a39a);display:grid;place-items:center;color:#fff;font-size:1.05rem;position:relative;flex:none}.logo-mark:after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid #fff}.logo span{color:var(--teal)}.topnav{display:flex;gap:20px;margin-left:auto}.topnav a{color:var(--ink2);text-decoration:none;font-weight:600;font-size:.93rem}.topnav a:hover{color:var(--teal)}
+.hero{background:radial-gradient(800px 420px at 90% -10%,rgba(242,169,59,.25),transparent 60%),radial-gradient(900px 520px at -10% 110%,rgba(14,124,123,.28),transparent 60%),linear-gradient(155deg,#0d2733,#123a42 60%,#0e5a58);color:#fff;overflow:hidden}.hero-in{max-width:1180px;margin:auto;padding:70px 20px 82px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 13px;border-radius:999px;font-size:.8rem;font-weight:700}.hero h1{font-family:Sora,sans-serif;font-size:clamp(2.2rem,4.6vw,3.55rem);line-height:1.08;margin:20px 0 16px}.hero h1 em{font-style:normal;color:var(--amber)}.hero p.lead{font-size:1.12rem;line-height:1.65;color:#d7e8e6;margin:0 0 28px;max-width:34rem}.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:18px;font-size:.86rem;color:#bcd6d2}.hero-stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}.hero-stats b{font-family:Sora,sans-serif;font-size:1.45rem;display:block}.hero-stats span{font-size:.8rem;color:#bcd6d2}
+.mock{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden;transform:rotate(.6deg)}.mock-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:.88rem}.dot{width:10px;height:10px;border-radius:50%}.mock-body{display:grid;grid-template-columns:152px 1fr;min-height:330px}.mock-list{border-right:1px solid var(--line);padding:10px;background:#fbfcfc}.mock-item{padding:9px;border-radius:10px;margin-bottom:6px;font-size:.76rem}.mock-item.active{background:var(--soft)}.mock-item b{display:block;font-size:.8rem}.mock-item span{color:var(--muted)}.mock-thread{padding:16px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#fff,#f7faf9)}.bubble{max-width:84%;padding:10px 13px;border-radius:14px;font-size:.86rem;line-height:1.45}.bubble.in{background:#eef3f2;border-bottom-left-radius:4px}.bubble.out{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.bubble.bot{background:#fff6e5;border:1px dashed var(--amber)}.mock-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.section{max-width:1180px;margin:auto;padding:74px 20px}.section h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 12px}.section .sub{color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 38px}.kicker{color:var(--teal);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:.76rem;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.chan-card,.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.15s}.chan-card:hover,.feat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.chan-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.1rem;margin-bottom:14px}.chan-card h3,.feat h3{margin:0 0 8px;font-size:1.05rem}.chan-card p,.feat p{margin:0;color:var(--muted);line-height:1.6;font-size:.93rem}.feat .ico{font-size:1.55rem;margin-bottom:12px}
+.sim-note{background:#fff8ec;border:1px solid #f3d9a4;color:#7a5608;border-radius:12px;padding:13px 16px;font-size:.9rem;margin-top:22px;line-height:1.55}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}.price-card.pop{border:2px solid var(--teal);box-shadow:var(--shadow)}.pop-tag{position:absolute;top:-13px;left:24px;background:var(--amber);color:#3a2703;font-weight:800;font-size:.74rem;padding:4px 12px;border-radius:999px}.price{font-family:Sora,sans-serif;font-size:2.05rem;font-weight:800;margin:12px 0 2px}.price small{font-size:.88rem;color:var(--muted);font-family:Inter,sans-serif;font-weight:600}.price-card ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;color:var(--ink2);font-size:.93rem}.price-card li:before{content:"✓ ";color:var(--teal);font-weight:900}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}.faq-q{width:100%;text-align:left;background:none;border:0;padding:17px 20px;font-weight:700;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}.faq-a{display:none;padding:0 20px 18px;color:var(--muted);line-height:1.65}.faq-item.open .faq-a{display:block}
+.cta-band{background:linear-gradient(140deg,#0d2733,#0e5a58);color:#fff;border-radius:24px;padding:46px;text-align:center}.cta-band h2{color:#fff}.cta-band p{color:#cfe4e1;max-width:36rem;margin:0 auto 26px;line-height:1.65}
+footer{background:var(--ink);color:#b9cbd2;padding:42px 20px}.foot-in{max-width:1180px;margin:auto;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:.9rem}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(800px 420px at 90% -10%,rgba(242,169,59,.22),transparent 60%),linear-gradient(155deg,#0d2733,#0e5a58)}.auth-card{width:min(960px,100%);display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}.auth-side{background:linear-gradient(160deg,#123a42,#0e7c7b);color:#fff;padding:38px}.auth-side h2{font-family:Sora,sans-serif;font-size:1.75rem;line-height:1.2}.auth-side li{margin-bottom:12px;line-height:1.55;color:#d9ebe8}.auth-main{padding:34px}.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:20px}.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-weight:700;color:var(--muted)}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.role-card{border:2px solid var(--line);border-radius:13px;padding:13px 9px;text-align:center;background:#fff;color:var(--ink)}.role-card.on{border-color:var(--teal);background:var(--soft)}.role-card b{display:block}.role-card span{font-size:.73rem;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+@media(max-width:900px){.hero-in,.auth-card{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.topnav{display:none}.mock-body{grid-template-columns:118px 1fr}.cta-band{padding:30px 20px}}
 </style>
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
-<div id="modal-root"></div>
-<div id="toast-root" aria-live="polite"></div>
-<noscript><p style="padding:24px">SupportDesk needs JavaScript enabled to run this demo.</p></noscript>
+<div id="view-landing">
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="#"><span class="logo-mark">S</span>SupportDesk<span>Pro</span></a>
+<nav class="topnav"><a href="#channels">Channels</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="widget.html">Visitor widget</a></nav>
+<button class="btn ghost sm" onclick="showAuth('login')">Sign in</button>
+<button class="btn sm" onclick="enterConsole('Admin')">Open live console</button>
+</div></header>
+<section class="hero"><div class="hero-in">
+<div>
+<span class="eyebrow">● Built for busy Kenyan support teams</span>
+<h1>Every customer message. <em>One calm inbox.</em></h1>
+<p class="lead">WhatsApp chats from Nairobi, Instagram DMs from Mombasa, emails from Kisumu and webchat from your site, all answered from a single workspace with tickets, a knowledge base, automations and a helpful chatbot.</p>
+<div class="hero-cta"><button class="btn amber" onclick="enterConsole('Admin')">Try the live console →</button><button class="btn ghost" onclick="showAuth('register')">Create a workspace</button></div>
+<p class="hero-note">ⓘ Demo data is fictional. Channels are simulated until API keys are connected.</p>
+<div class="hero-stats"><div><b>6</b><span>channels, one queue</span></div><div><b>4 min</b><span>median first reply in demo</span></div><div><b>KES 0</b><span>to explore this demo</span></div></div>
+</div>
+<div class="mock" aria-label="Preview of the SupportDesk Pro inbox">
+<div class="mock-head"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Savanna Logistics workspace <span class="pill open" style="margin-left:auto">12 open</span></div>
+<div class="mock-body">
+<div class="mock-list">
+<div class="mock-item active"><b>Wanjiru Kamau</b><span class="badge whatsapp">WhatsApp</span><br><span>Parcel to Thika?</span></div>
+<div class="mock-item"><b>Amina Hassan</b><span class="badge instagram">Instagram</span><br><span>Price list please</span></div>
+<div class="mock-item"><b>Kiprop Bett</b><span class="badge telegram">Telegram</span><br><span>Rider delayed</span></div>
+<div class="mock-item"><b>Njeri Mwangi</b><span class="badge email">Email</span><br><span>Invoice copy</span></div>
+</div>
+<div class="mock-thread">
+<div class="bubble in">Habari, my parcel to Thika was due at noon. Has the rider left Ruiru yet?</div>
+<div class="bubble bot"><b>Msaidizi bot:</b> Karibu Wanjiru. Your parcel is with rider Kevin and is 25 minutes away. A human can take over anytime.</div>
+<div class="bubble out">Hi Wanjiru, Achieng here. Kevin is at Juja now, I will call you when he reaches Thika town.</div>
+<div class="bubble in">Asante sana, that helps.</div>
+</div></div>
+<div class="mock-foot"><span class="pill">SLA on track</span><span class="pill">CSAT 4.8 / 5</span><span style="margin-left:auto">Simulated channel data</span></div>
+</div>
+</div></section>
+<section class="section" id="channels">
+<p class="kicker">Channels</p><h2>Meet customers where they already are</h2>
+<p class="sub">Connect the places your customers message you every day. In this demo every channel is simulated with realistic sample conversations, so you can test the full workflow before connecting live accounts.</p>
+<div class="grid3" id="chan-grid"></div>
+<div class="sim-note"><b>Honest label:</b> channels are simulated until API keys are connected. No real WhatsApp, Messenger, Instagram, Telegram or email messages are sent or received in this demo. Connect provider keys in Settings to go live.</div>
+</section>
+<section class="section" id="features" style="padding-top:8px">
+<p class="kicker">Features</p><h2>More than a shared inbox</h2>
+<p class="sub">Tickets, knowledge, automation and reporting sit beside the conversation, so agents stop switching tabs and customers stop repeating themselves.</p>
+<div class="grid3" id="feat-grid"></div>
+</section>
+<section class="section" id="pricing" style="padding-top:8px">
+<p class="kicker">Pricing</p><h2>Simple pricing in Kenya shillings</h2>
+<p class="sub">Per agent, per month, billed in KES. Pay by M-Pesa or card when live billing is connected. This demo is free to explore.</p>
+<div class="grid3" id="price-grid"></div>
+</section>
+<section class="section" id="faq" style="padding-top:8px">
+<p class="kicker">FAQ</p><h2>Questions, answered plainly</h2>
+<p class="sub">What teams usually ask before rolling SupportDesk Pro out to the whole office.</p>
+<div id="faq-list"></div>
+<div class="cta-band" style="margin-top:42px"><h2>See your queue the way it should look</h2><p>Open the console with seeded Kenyan conversations, reply as an agent, let the chatbot help, then take over as a human. Switch workspaces and roles to see how access changes.</p><button class="btn amber" onclick="enterConsole('Admin')">Open the live console →</button>&nbsp;<a class="btn ghost" href="widget.html">Preview the visitor widget</a></div>
+</section>
+<footer><div class="foot-in"><span><b style="color:#fff">SupportDesk Pro</b> · Original demo product. Fictional data throughout.</span><span>Channels simulated until API keys are connected.</span><span>Thika, Kenya</span></div></footer>
+</div>
+<div id="view-auth" class="hidden">
+<div class="auth-wrap"><div class="auth-card">
+<div class="auth-side"><a class="logo" href="#" onclick="showLanding();return false" style="color:#fff"><span class="logo-mark">S</span>SupportDesk<span style="color:var(--amber)">Pro</span></a>
+<h2>Karibu back to a calmer queue.</h2>
+<ul><li>One inbox for WhatsApp, social, email and webchat</li><li>Role based access for admins, agents and viewers</li><li>Multiple workspaces for separate brands or branches</li><li>Demo sign in only. No password leaves your browser.</li></ul>
+<p class="small" style="color:#bcd6d2">Channels are simulated until API keys are connected.</p></div>
+<div class="auth-main">
+<div class="tabs"><button id="tab-login" class="on" onclick="authTab('login')">Sign in</button><button id="tab-register" onclick="authTab('register')">Register</button></div>
+<div id="reg-fields" class="hidden"><div class="field"><label>Your name</label><input id="auth-name" value="Achieng Odhiambo"></div><div class="field"><label>Business name</label><input id="auth-biz" placeholder="e.g. Savanna Logistics Ltd"></div></div>
+<div class="field"><label>Work email</label><input id="auth-email" type="email" value="achieng@savannalogistics.co.ke"></div>
+<div class="field"><label>Password (demo only, not stored)</label><input id="auth-pass" type="password" value="demo-password"></div>
+<label>Continue as</label>
+<div class="role-grid" id="role-grid"></div>
+<div class="field"><label>Workspace</label><select id="auth-workspace"></select></div>
+<button class="btn" style="width:100%;justify-content:center" id="auth-submit" onclick="submitAuth()">Sign in to console</button>
+<p class="small muted" style="text-align:center;margin-top:14px">Admin sees everything. Agent sees assigned work. Viewer is read only. <a href="#" onclick="showLanding();return false">Back to home</a></p>
+</div></div></div>
+</div>
+<style>
+/* Console */
+.console{display:grid;grid-template-columns:216px 1fr;height:100vh;overflow:hidden;background:var(--bg)}
+.sidenav{background:linear-gradient(180deg,#0d2733,#123a42);color:#d7e8e6;display:flex;flex-direction:column;padding:16px 12px;gap:4px;overflow-y:auto}
+.sidenav .logo{color:#fff;padding:2px 6px 14px;font-size:1rem}.sidenav .logo span{color:var(--amber)}
+.ws-switch{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:11px;padding:9px 10px;font-weight:700;margin-bottom:14px}.ws-switch option{color:var(--ink)}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#c4d9d6;padding:10px 11px;border-radius:10px;font-weight:600;font-size:.92rem}.navbtn:hover{background:rgba(255,255,255,.09);color:#fff}.navbtn.on{background:var(--teal);color:#fff}.navbtn .cnt{margin-left:auto;background:var(--amber);color:#3a2703;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 7px}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.15);padding-top:13px;font-size:.8rem}.avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);color:#3a2703;display:grid;place-items:center;font-weight:900;flex:none}.avatar.teal{background:var(--teal);color:#fff}.avatar.sm{width:30px;height:30px;font-size:.78rem}
+.main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topstrip{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}.topstrip h1{font-family:Sora,sans-serif;font-size:1.18rem;margin:0}
+.sim-banner{background:#fff8ec;border-bottom:1px solid #f3d9a4;color:#7a5608;padding:7px 18px;font-size:.82rem;font-weight:600}
+.viewpane{flex:1;overflow:auto;padding:18px}
+.inbox-grid{display:grid;grid-template-columns:330px 1fr 292px;height:100%;min-height:0}
+.conv-col{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.filters{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}.filters .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters input,.filters select{padding:8px 10px;font-size:.86rem}
+.conv-list{overflow-y:auto;flex:1}.conv-item{padding:13px 14px;border-bottom:1px solid #edf2f1;cursor:pointer}.conv-item:hover{background:#f7faf9}.conv-item.active{background:var(--soft);box-shadow:inset 3px 0 0 var(--teal)}.conv-top{display:flex;gap:9px;align-items:center}.conv-top b{font-size:.92rem}.conv-time{margin-left:auto;font-size:.72rem;color:var(--muted);white-space:nowrap}.conv-prev{color:var(--muted);font-size:.83rem;margin:6px 0 7px 45px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.conv-meta{margin-left:45px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}.unread{background:var(--amber);color:#3a2703;font-size:.68rem;font-weight:900;border-radius:999px;padding:1px 7px}
+.thread-col{display:flex;flex-direction:column;min-height:0;background:linear-gradient(#fbfcfc,#f3f8f7)}
+.thread-head{padding:13px 16px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;flex-wrap:wrap}.thread-head b{font-size:1rem}
+.thread-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:11px}
+.msg{max-width:76%}.msg .bubble{max-width:100%}.msg.in{align-self:flex-start}.msg.out{align-self:flex-end}.msg.bot{align-self:flex-start}.msg .who{font-size:.7rem;color:var(--muted);margin:3px 4px 0}.msg.out .who{text-align:right}.msg .bubble.note{background:#fff6e5;border:1px dashed var(--amber);color:var(--ink)}
+.composer{background:#fff;border-top:1px solid var(--line);padding:12px 14px;position:relative}.composer textarea{resize:none;min-height:52px}.composer-tools{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;align-items:center}.toolbtn{background:var(--soft);border:1px solid var(--line);color:var(--ink2);border-radius:9px;padding:7px 11px;font-weight:700;font-size:.82rem}.toolbtn:hover{border-color:var(--teal)}.toolbtn:disabled{opacity:.45;cursor:not-allowed}
+.popover{position:absolute;bottom:118px;left:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px;z-index:40;max-width:min(420px,92vw)}.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.emoji-grid button{border:0;background:none;font-size:1.3rem;padding:5px;border-radius:8px}.emoji-grid button:hover{background:var(--soft)}.canned-item{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;color:var(--ink)}.canned-item:hover{background:var(--soft)}.canned-item b{display:block;font-size:.86rem}.canned-item span{font-size:.8rem;color:var(--muted)}
+.context-col{background:#fff;border-left:1px solid var(--line);overflow-y:auto;padding:16px}.context-col h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 9px}.context-col h3:first-of-type{margin-top:14px}.kv{display:flex;justify-content:space-between;gap:12px;font-size:.86rem;padding:5px 0}.kv span{color:var(--muted)}.tag{display:inline-flex;gap:5px;align-items:center;background:var(--soft);color:var(--teal2);border-radius:999px;padding:3px 9px;font-size:.74rem;font-weight:700;margin:0 4px 5px 0}.tag button{border:0;background:none;color:inherit;font-weight:900;padding:0}.note-item{background:#fff8ec;border:1px solid #f3d9a4;border-radius:10px;padding:9px 11px;font-size:.84rem;margin-bottom:7px;line-height:1.45}.hist-item{font-size:.83rem;padding:7px 0;border-bottom:1px solid #edf2f1;display:flex;gap:8px;align-items:center}
+.switch{position:relative;width:44px;height:24px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}.switch i{position:absolute;inset:0;background:#cbd8d5;border-radius:999px;transition:.15s}.switch i:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s;box-shadow:0 1px 4px rgba(0,0,0,.25)}.switch input:checked+i{background:var(--teal)}.switch input:checked+i:after{left:23px}.switch input:disabled{cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #edf2f1;vertical-align:middle}tr:hover td{background:#f7faf9}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}.stat b{font-family:Sora,sans-serif;font-size:1.65rem;display:block}.stat span{color:var(--muted);font-size:.83rem}.stat .delta{font-size:.78rem;font-weight:800;color:var(--green)}
+.bar-row{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;font-size:.86rem;margin:9px 0}.bar-track{background:#e9f0ee;border-radius:999px;height:12px;overflow:hidden}.bar-fill{height:100%;border-radius:999px;background:var(--teal)}
+.kb-item,.rule-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:12px}.kb-item h3,.rule-item h3{margin:0 0 6px;font-size:1rem}.kb-item p,.rule-item p{color:var(--muted);line-height:1.6;margin:0 0 10px;font-size:.91rem}
+.set-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.set-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;color:var(--ink2)}.set-tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkline{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:.92rem}.checkline input{width:auto}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.mobile-only{display:none}
+@media(max-width:1080px){.inbox-grid{grid-template-columns:300px 1fr}.context-col{display:none}.context-col.show{display:block;position:fixed;right:0;top:0;bottom:0;width:min(320px,88vw);z-index:80;box-shadow:var(--shadow)}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.console{grid-template-columns:1fr}.sidenav{flex-direction:row;align-items:center;overflow-x:auto;padding:10px}.sidenav .logo,.side-foot{display:none}.ws-switch{width:auto;margin:0 8px 0 0}.navbtn{width:auto;white-space:nowrap;padding:8px 10px}.navbtn .cnt{display:none}.inbox-grid{grid-template-columns:1fr}.thread-col{display:none}.inbox-grid.show-thread .conv-col{display:none}.inbox-grid.show-thread .thread-col{display:flex}.mobile-only{display:inline-flex}.form-grid{grid-template-columns:1fr}.msg{max-width:90%}.viewpane{padding:12px}}
+</style>
+<div id="view-console" class="hidden">
+<div class="console">
+<aside class="sidenav">
+<a class="logo" href="#" onclick="showLanding();return false"><span class="logo-mark">S</span>SupportDesk<span>Pro</span></a>
+<select class="ws-switch" id="ws-switch" onchange="switchWorkspace(this.value)" aria-label="Switch workspace"></select>
+<div id="nav-list"></div>
+<div class="side-foot">
+<div style="display:flex;gap:10px;align-items:center"><span class="avatar" id="me-avatar">AO</span><span><b id="me-name" style="color:#fff;display:block;font-size:.88rem">Achieng Odhiambo</b><span id="me-role">Admin</span></span></div>
+<button class="navbtn" style="margin-top:10px" onclick="showLanding()">← Back to site</button>
+<button class="navbtn" onclick="resetDemo()">↺ Reset demo data</button>
+<button class="navbtn" onclick="showAuth('login')">⇄ Switch role</button>
+</div>
+</aside>
+<div class="main">
+<div class="topstrip"><h1 id="pane-title">Inbox</h1><span class="pill" id="role-pill">Admin</span><span class="muted small" id="ws-label"></span>
+<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" onclick="simulateIncoming()">⚡ Simulate incoming</button><a class="btn ghost sm" href="widget.html">Visitor widget</a></span></div>
+<div class="sim-banner">Demo mode: channels are simulated until API keys are connected. Replies stay in this browser and persist with local storage.</div>
+<div id="pane-inbox" style="flex:1;min-height:0"></div>
+<div id="pane-page" class="viewpane hidden"></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* SupportDesk demo. Fictional data, stored only in your browser. */
-var SLA_HOURS = { Critical: 4, High: 8, Medium: 24, Low: 72 };
-var STATUSES = ["Open", "In Progress", "Resolved", "Closed"];
-var PRIORITIES = ["Critical", "High", "Medium", "Low"];
-var CATEGORIES = ["Hardware", "Network", "Software", "Email and Accounts", "Telephony", "Security", "Facilities IT"];
-var DEPARTMENTS = ["Finance", "HR", "Operations", "Sales", "Warehouse", "IT"];
-var ASSET_TYPES = ["Laptop", "Desktop", "Printer", "Phone", "Network", "POS Terminal", "Camera", "Monitor"];
-var ASSET_STATUSES = ["In Use", "In Store", "Under Repair", "Retired"];
-var STORAGE_KEY = "supportdesk-v1";
-var HOUR = 3600000, DAY = 86400000;
-
-function hoursAgo(h) { return Date.now() - h * HOUR; }
-function daysFromNow(d) { return new Date(Date.now() + d * DAY).toISOString().slice(0, 10); }
-function uid(prefix) { return prefix + Math.random().toString(36).slice(2, 8); }
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-  });
+var CHANNELS={whatsapp:{label:"WhatsApp",icon:"W",color:"#1faa55",desc:"Answer WhatsApp Business chats with templates, quick replies and full order context beside every thread."},messenger:{label:"Messenger",icon:"M",color:"#0084ff",desc:"Facebook Page messages land in the same queue as everything else, with page and post context attached."},instagram:{label:"Instagram",icon:"◎",color:"#e1306c",desc:"Turn Instagram DMs and story replies into tracked conversations your whole team can pick up."},telegram:{label:"Telegram",icon:"✈",color:"#229ed9",desc:"Support Telegram users and groups without handing out a personal phone number to the whole team."},email:{label:"Email",icon:"✉",color:"#64748b",desc:"Shared inboxes with assignments, collision warnings and threaded history that reads like chat."},webchat:{label:"Webchat",icon:"◐",color:"#0e7c7b",desc:"A fast widget for your website with pre-chat forms, offline capture and your brand colours."}};
+var WORKSPACES=[{id:"savanna",name:"Savanna Logistics",city:"Nairobi"},{id:"malkan",name:"Malkan Herbs",city:"Thika"},{id:"prestige",name:"Thika Prestige",city:"Thika"}];
+var AGENTS=["Achieng Odhiambo","Brian Mutua","Zawadi Njoroge","Unassigned"];
+var ME="Achieng Odhiambo";
+function m(from,text,time){return{from:from,text:text,time:time}}
+function seed(){return{
+role:"Admin",workspace:"savanna",view:"inbox",selected:"c1",botOn:true,takeover:false,
+convs:[
+{id:"c1",ws:"savanna",name:"Wanjiru Kamau",channel:"whatsapp",status:"open",assignee:ME,unread:1,time:"09:42",city:"Thika, Kiambu",phone:"+254 7•• ••• 214",email:"wanjiru.k@example.co.ke",lang:"English / Kiswahili",tags:["VIP","Repeat buyer"],notes:["Prefers delivery updates by WhatsApp. Gate code shared with rider."],history:["WhatsApp order query, 12 Dec","Email invoice request, 28 Nov"],msgs:[m("in","Habari, my parcel to Thika was due at noon. Has the rider left Ruiru yet?","09:31"),m("bot","Karibu Wanjiru. Your parcel is with rider Kevin and is about 25 minutes away. A human can take over anytime.","09:31"),m("out","Hi Wanjiru, Achieng here. Kevin is at Juja now. I will message you when he reaches Thika town.","09:38"),m("in","Asante. Please ask him to call when he is at the gate, the bell is faulty.","09:42")]},
+{id:"c2",ws:"savanna",name:"Otieno Ochieng",channel:"messenger",status:"open",assignee:"Brian Mutua",unread:2,time:"09:18",city:"Kisumu",phone:"+254 7•• ••• 903",email:"otieno.o@example.co.ke",lang:"English",tags:["New customer"],notes:[],history:["Messenger price enquiry, today"],msgs:[m("in","Hello, do you deliver to Kisumu town same day from Nairobi?","09:12"),m("in","I need two cartons delivered before Friday for a shop opening.","09:18")]},
+{id:"c3",ws:"savanna",name:"Amina Hassan",channel:"instagram",status:"pending",assignee:ME,unread:0,time:"08:57",city:"Mombasa",phone:"+254 7•• ••• 551",email:"amina.h@example.co.ke",lang:"English / Kiswahili",tags:["Wholesale"],notes:["Asked for wholesale price list twice. Send PDF once approved."],history:["Instagram story reply, 20 Dec","WhatsApp follow up, 21 Dec"],msgs:[m("in","Hi! Saw your story. Can you send the wholesale price list for coastal delivery?","08:44"),m("out","Karibu Amina. I am preparing the coastal list with Mombasa rates and will send it shortly.","08:57")]},
+{id:"c4",ws:"savanna",name:"Kiprop Bett",channel:"telegram",status:"open",assignee:"Unassigned",unread:3,time:"08:31",city:"Eldoret",phone:"+254 7•• ••• 778",email:"kiprop.b@example.co.ke",lang:"English",tags:["Urgent"],notes:[],history:["Telegram delivery complaint, today"],msgs:[m("in","The rider marked my Eldoret parcel delivered but I have not received anything.","08:20"),m("in","Order was for a pharmacy, this is urgent please.","08:31")]},
+{id:"c5",ws:"savanna",name:"Njeri Mwangi",channel:"email",status:"open",assignee:ME,unread:0,time:"Yesterday",city:"Thika, Kiambu",phone:"+254 7•• ••• 340",email:"njeri.m@example.co.ke",lang:"English",tags:["Billing"],notes:["Finance contact for a school account."],history:["Email billing query, 18 Dec"],msgs:[m("in","Good morning, kindly share a copy of invoice INV-2041 for our records. Our auditor needs it this week.","Yesterday"),m("out","Good morning Njeri, I have attached the invoice copy and a statement for December.","Yesterday")]},
+{id:"c6",ws:"savanna",name:"Mutiso Kilonzo",channel:"webchat",status:"resolved",assignee:"Zawadi Njoroge",unread:0,time:"Yesterday",city:"Machakos",phone:"+254 7•• ••• 126",email:"mutiso.k@example.co.ke",lang:"Kiswahili",tags:["Resolved fast"],notes:[],history:["Webchat tracking question, yesterday"],msgs:[m("in","Naomba kufuatilia mzigo wangu wa Machakos, umefika wapi?","Yesterday"),m("bot","Mzigo wako uko Machakos town na utawasilishwa leo kabla ya saa kumi jioni.","Yesterday"),m("in","Sawa, asante kwa msaada.","Yesterday")]},
+{id:"c7",ws:"savanna",name:"Chebet Rono",channel:"whatsapp",status:"pending",assignee:ME,unread:0,time:"Tue",city:"Nakuru",phone:"+254 7•• ••• 664",email:"chebet.r@example.co.ke",lang:"English",tags:["Returns"],notes:["Return pickup booked for Thursday morning."],history:["WhatsApp return request, Tue"],msgs:[m("in","Can I return a damaged carton and get a replacement this week?","Tue"),m("out","Yes Chebet, we have booked a free pickup for Thursday and a replacement will ride along.","Tue")]},
+{id:"c8",ws:"savanna",name:"Fatuma Ali",channel:"instagram",status:"open",assignee:"Brian Mutua",unread:1,time:"Tue",city:"Garissa",phone:"+254 7•• ••• 819",email:"fatuma.a@example.co.ke",lang:"English / Somali",tags:["New customer"],notes:[],history:["Instagram DM, Tue"],msgs:[m("in","Do you deliver to Garissa, and how many days does it take?","Tue")]},
+{id:"c9",ws:"malkan",name:"Maina Kariuki",channel:"whatsapp",status:"open",assignee:ME,unread:2,time:"09:05",city:"Thika, Kiambu",phone:"+254 7•• ••• 402",email:"maina.k@example.co.ke",lang:"Kiswahili",tags:["Repeat buyer"],notes:["Buys moringa powder monthly."],history:["WhatsApp order, 2 Dec"],msgs:[m("in","Habari, moringa powder ya kilo moja iko? Na bei ni ngapi sasa?","09:05")]},
+{id:"c10",ws:"malkan",name:"Grace Auma",channel:"webchat",status:"pending",assignee:"Zawadi Njoroge",unread:0,time:"08:12",city:"Nairobi",phone:"+254 7•• ••• 287",email:"grace.a@example.co.ke",lang:"English",tags:["Product question"],notes:[],history:["Webchat product question, today"],msgs:[m("in","Is your hibiscus tea caffeine free, and do you sell it in 500g packs?","08:12"),m("bot","Yes Grace, the hibiscus tea is caffeine free. The 500g pack is in stock at the Thika shop.","08:12")]},
+{id:"c11",ws:"prestige",name:"David Omondi",channel:"email",status:"open",assignee:ME,unread:1,time:"07:48",city:"Nairobi",phone:"+254 7•• ••• 733",email:"david.o@example.co.ke",lang:"English",tags:["Booking"],notes:["Corporate booking, needs proforma invoice."],history:["Email booking enquiry, today"],msgs:[m("in","We need a conference room for 30 people next Thursday, with lunch. Please share rates.","07:48")]},
+{id:"c12",ws:"prestige",name:"Sarah Wambui",channel:"messenger",status:"resolved",assignee:"Brian Mutua",unread:0,time:"Mon",city:"Ruiru, Kiambu",phone:"+254 7•• ••• 095",email:"sarah.w@example.co.ke",lang:"English",tags:["Events"],notes:[],history:["Messenger events query, Mon"],msgs:[m("in","Thank you, the garden wedding package details are clear. We will confirm dates next week.","Mon")]}
+],
+tickets:[
+{id:"T-1042",ws:"savanna",title:"Eldoret parcel marked delivered, not received",customer:"Kiprop Bett",channel:"telegram",priority:"urgent",status:"open",assignee:"Unassigned",sla:"breach",slaText:"SLA breached 42m ago"},
+{id:"T-1041",ws:"savanna",title:"Wholesale price list for coastal delivery",customer:"Amina Hassan",channel:"instagram",priority:"high",status:"pending",assignee:ME,sla:"risk",slaText:"SLA due in 35m"},
+{id:"T-1040",ws:"savanna",title:"Same day Kisumu delivery quote, 2 cartons",customer:"Otieno Ochieng",channel:"messenger",priority:"normal",status:"open",assignee:"Brian Mutua",sla:"ok",slaText:"SLA due in 3h"},
+{id:"T-1039",ws:"savanna",title:"Invoice INV-2041 copy for audit",customer:"Njeri Mwangi",channel:"email",priority:"low",status:"resolved",assignee:ME,sla:"ok",slaText:"Met SLA"},
+{id:"T-1038",ws:"malkan",title:"Moringa powder stock and price check",customer:"Maina Kariuki",channel:"whatsapp",priority:"normal",status:"open",assignee:ME,sla:"ok",slaText:"SLA due in 2h"},
+{id:"T-1037",ws:"prestige",title:"Conference room for 30 with lunch, proforma",customer:"David Omondi",channel:"email",priority:"high",status:"open",assignee:ME,sla:"risk",slaText:"SLA due in 50m"}
+],
+kb:[
+{id:"k1",title:"Track a parcel with a tracking code",cat:"Delivery",body:"Ask for the tracking code, then share the live status, rider name and estimated arrival window. Offer a call when the rider is near."},
+{id:"k2",title:"Delivery rates by town",cat:"Pricing",body:"Nairobi and Thika from KES 250, Nakuru and Eldoret from KES 450, Kisumu and Mombasa from KES 600. Same day cutoff is 11am."},
+{id:"k3",title:"Returns and damaged items",cat:"Returns",body:"Damaged items are collected free within 7 days. A replacement rides with the pickup where stock allows, otherwise a refund is processed in 3 working days."},
+{id:"k4",title:"Paying by M-Pesa",cat:"Payments",body:"Use the till number on your invoice and quote the order code as the account reference. Confirm the M-Pesa message before dispatch."},
+{id:"k5",title:"Office hours and holiday cover",cat:"General",body:"Support runs Monday to Saturday, 8am to 6pm East Africa Time. Sunday cover is for urgent delivery issues only."},
+{id:"k6",title:"Wholesale accounts",cat:"Sales",body:"Wholesale pricing starts at 10 cartons. A trade licence copy is needed for credit terms, otherwise payment is on dispatch."}
+],
+rules:[
+{id:"r1",name:"Urgent Telegram to on-call",when:"New Telegram message contains urgent",then:"Assign to on-call agent and set priority urgent",on:true},
+{id:"r2",name:"After hours auto reply",when:"Message arrives outside office hours",then:"Send offline reply with opening time",on:true},
+{id:"r3",name:"VIP WhatsApp fast lane",when:"WhatsApp sender tagged VIP",then:"Assign to Achieng Odhiambo and notify team",on:true},
+{id:"r4",name:"Stale pending reminder",when:"Pending for more than 4 hours",then:"Remind assignee and add internal note",on:false}
+],
+intents:[
+{id:"i1",name:"Track my parcel",examples:"Where is my parcel, mzigo wangu uko wapi",reply:"Share tracking status and rider ETA.",on:true},
+{id:"i2",name:"Delivery prices",examples:"Bei ya delivery, how much to Kisumu",reply:"Quote the town rate and same day cutoff.",on:true},
+{id:"i3",name:"Opening hours",examples:"Mnafungua saa ngapi, are you open Sunday",reply:"Share office hours and holiday cover.",on:true},
+{id:"i4",name:"Returns",examples:"I want to return, imeharibika",reply:"Explain free pickup within 7 days.",on:false},
+{id:"i5",name:"Talk to a human",examples:"Agent, mtu halisi, call me",reply:"Hand over to a human agent immediately.",on:true}
+],
+settings:{widgetColor:"#0e7c7b",botName:"Msaidizi",greeting:"Karibu. How can we help today?",threshold:70,notifyEmail:true,notifySound:true,notifyDigest:false,lang:"en"},
+users:[{name:ME,role:"Admin",team:"Support",status:"Online"},{name:"Brian Mutua",role:"Agent",team:"Delivery desk",status:"Online"},{name:"Zawadi Njoroge",role:"Agent",team:"Sales desk",status:"Away"},{name:"Peter Kamande",role:"Viewer",team:"Finance",status:"Offline"}]
+}}
+var S;
+try{S=JSON.parse(localStorage.getItem("sdp_v1"))||seed()}catch(e){S=seed()}
+if(!S.convs)S=seed();
+var authRole="Admin",authMode="login",setTab="users",filters={q:"",channel:"all",status:"all",assignee:"all"};
+function save(){try{localStorage.setItem("sdp_v1",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show")},2600)}
+function readonly(){return S.role==="Viewer"}
+function guard(){if(readonly()){toast("Viewer role is read only. Switch role to make changes.");return true}return false}
+function wsName(){var w=WORKSPACES.filter(function(x){return x.id===S.workspace})[0];return w?w.name:S.workspace}
+function visibleConvs(){return S.convs.filter(function(c){return c.ws===S.workspace&&(S.role!=="Agent"||c.assignee===ME)})}
+function badge(ch){return '<span class="badge '+ch+'">'+CHANNELS[ch].label+"</span>"}
+function initials(n){return n.split(" ").map(function(x){return x[0]}).slice(0,2).join("")}
+</script>
+<script>
+/* Landing */
+function renderLanding(){
+document.getElementById("chan-grid").innerHTML=Object.keys(CHANNELS).map(function(k){var c=CHANNELS[k];return '<div class="chan-card"><div class="chan-ico" style="background:'+c.color+'">'+c.icon+'</div><h3>'+c.label+'</h3><p>'+c.desc+'</p><p style="margin-top:12px"><span class="pill pending">Simulated in demo</span></p></div>'}).join("");
+var feats=[["🎫","Tickets with SLA clocks","Every conversation can become a ticket with priority, assignee and a visible SLA countdown, so nothing urgent hides in a chat thread."],["📚","Knowledge base in the reply box","Search approved answers and insert them into a reply in one click. Consistent prices, hours and policies, every time."],["🤖","Chatbot with human takeover","Msaidizi answers tracking, prices and hours instantly in English and Kiswahili, then hands over cleanly when a person is needed."],["⚙️","Automations that route work","Rules assign urgent chats, reply after hours and fast lane your VIP customers without a manager watching the queue."],["📊","Reports managers trust","First response time, resolution time, CSAT, channel volumes and agent load, broken down by country, language and browser."],["🏢","Multi workspace, role based","Run Savanna Logistics, Malkan Herbs and Thika Prestige side by side. Admins see all, agents see assigned, viewers read only."]];
+document.getElementById("feat-grid").innerHTML=feats.map(function(f){return '<div class="feat"><div class="ico">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join("");
+var plans=[{n:"Starter",p:"KES 1,450",d:"For a small shop answering on two channels.",f:["2 channels included","Shared inbox and tickets","Canned replies","Email support"],pop:false},{n:"Growth",p:"KES 2,950",d:"For teams that live on WhatsApp and social.",f:["All 6 channels","Chatbot with human takeover","Automations and SLA tracking","Knowledge base","Reports and CSAT"],pop:true},{n:"Scale",p:"KES 5,400",d:"For multi branch and multi brand operations.",f:["Unlimited workspaces","Custom roles and departments","Translations and office hours","Priority support in EAT hours"],pop:false}];
+document.getElementById("price-grid").innerHTML=plans.map(function(p){return '<div class="price-card'+(p.pop?" pop":"")+'">'+(p.pop?'<span class="pop-tag">Most popular</span>':"")+'<h3 style="margin:0">'+p.n+'</h3><div class="price">'+p.p+' <small>/ agent / month</small></div><p class="muted" style="margin:0">'+p.d+'</p><ul>'+p.f.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul><button class="btn '+(p.pop?"":"ghost")+'" style="width:100%;justify-content:center" onclick="enterConsole(\'Admin\')">Start with the demo</button></div>'}).join("");
+var faqs=[["Are the channels live in this demo?","No. Channels are simulated until API keys are connected. The demo seeds realistic Kenyan conversations on every channel so you can test replies, tickets, automations and reports. Connect WhatsApp Business, Meta, Telegram and email keys in Settings to go live."],["Can one login run several businesses?","Yes. The workspace switcher holds separate brands or branches, each with its own queue, tickets and reports. Try Savanna Logistics, Malkan Herbs and Thika Prestige in the console."],["What can each role do?","Admins see and change everything. Agents see work assigned to them and can reply, resolve and create tickets. Viewers are read only, which suits finance or owners who want visibility without touching the queue."],["Does the chatbot speak Kiswahili?","The demo bot, Msaidizi, handles common intents in English and Kiswahili, such as parcel tracking and delivery prices. Any agent can take over a conversation at any point, and customers can always ask for a human."],["How is pricing charged?","Pricing is per agent per month in Kenya shillings, with M-Pesa and card planned for live billing. The demo you are looking at is free and stores data only in your browser."]];
+document.getElementById("faq-list").innerHTML=faqs.map(function(f,i){return '<div class="faq-item'+(i===0?" open":"")+'"><button class="faq-q" onclick="this.parentNode.classList.toggle(\'open\')">'+f[0]+'<span>+</span></button><div class="faq-a">'+f[1]+"</div></div>"}).join("");
 }
-function seedData() {
-  var users = [
-    { id: "u1", name: "Wanjiru Kamau", role: "Admin", dept: "IT", title: "IT Lead", color: "#2dd4bf" },
-    { id: "u2", name: "Brian Otieno", role: "Agent", dept: "IT", title: "IT Support Officer", color: "#38bdf8" },
-    { id: "u3", name: "Faith Achieng", role: "Agent", dept: "IT", title: "Systems Support Technician", color: "#a78bfa" },
-    { id: "u4", name: "Grace Mwangi", role: "Requester", dept: "Finance", title: "Accounts Assistant", color: "#fbbf24" },
-    { id: "u5", name: "Peter Njeri", role: "Requester", dept: "Warehouse", title: "Warehouse Supervisor", color: "#34d399" },
-    { id: "u6", name: "Kevin Kiprop", role: "Requester", dept: "Sales", title: "Sales Representative", color: "#f87171" },
-    { id: "u7", name: "Mary Mutua", role: "Requester", dept: "HR", title: "HR Officer", color: "#f9a8d4" },
-    { id: "u8", name: "Daniel Chebet", role: "Requester", dept: "Operations", title: "Operations Coordinator", color: "#93c5fd" }
-  ];
-  function t(id, title, cat, pri, status, req, asg, dept, createdH, desc, resolvedH, comments) {
-    return { id: id, title: title, category: cat, priority: pri, status: status, requesterId: req,
-      assigneeId: asg, department: dept, createdAt: hoursAgo(createdH), description: desc,
-      resolvedAt: resolvedH == null ? null : hoursAgo(resolvedH), comments: comments || [] };
-  }
-  function c(author, h, text) { return { id: uid("c"), authorId: author, at: hoursAgo(h), text: text }; }
-  var tickets = [
-    t("SD-1041", "Finance printer jamming on every second page", "Hardware", "High", "In Progress", "u4", "u2", "Finance", 6,
-      "The shared printer near the Finance desks jams constantly and month end reports are due today. Paper tray 2 seems to be the problem.", null,
-      [c("u2", 5, "Checked the rollers and cleaned tray 2. Test prints are running now, please confirm from your side."),
-       c("u4", 4.5, "First five pages printed fine. Will update after the full report run.")]),
-    t("SD-1040", "Wi-Fi dropping in the Warehouse office", "Network", "Critical", "Open", "u5", "u3", "Warehouse", 7,
-      "Warehouse scanners and laptops keep losing Wi-Fi since early morning. Dispatch notes cannot sync and the queue is building up.", null,
-      [c("u3", 6, "Access point shows repeated restarts in the controller. Heading to the Warehouse with a spare unit.")]),
-    t("SD-1039", "New laptop setup for HR officer", "Hardware", "Medium", "Open", "u7", "u2", "HR", 20,
-      "Please set up the new laptop with email, shared drive access and the HR folder permissions before Monday onboarding.", null, []),
-    t("SD-1038", "VoIP phone at reception has no dial tone", "Telephony", "High", "In Progress", "u7", "u3", "HR", 3,
-      "Reception phone shows registered but there is no dial tone on outgoing calls. Incoming calls ring through fine.", null,
-      [c("u3", 2, "Swapped the handset cable and reprovisioned the extension. Testing outbound calls with the provider.")]),
-    t("SD-1037", "Outlook asking for password every hour", "Email and Accounts", "Medium", "Open", "u6", "u2", "Sales", 18,
-      "Outlook keeps prompting for my password and sometimes locks the account. Webmail works without any issue.", null, []),
-    t("SD-1036", "VPN access needed for Nairobi site visit", "Security", "High", "Resolved", "u8", "u1", "Operations", 26,
-      "Requesting VPN access for the Nairobi depot visit so I can reach the inventory system from site.", 20,
-      [c("u1", 21, "VPN profile created and MFA enrolled. Test connection from the depot network before you travel."),
-       c("u8", 20, "Connected successfully. Thank you.")]),
-    t("SD-1035", "POS terminal at dispatch desk freezing", "Hardware", "Critical", "In Progress", "u5", "u2", "Warehouse", 2,
-      "Dispatch POS freezes after every few transactions and needs a restart. Deliveries are backing up at the gate.", null,
-      [c("u2", 1.5, "Cleared the print queue and updated the terminal software. Monitoring the next hour of transactions.")]),
-    t("SD-1034", "CCTV camera 4 offline at main gate", "Security", "Medium", "Open", "u8", "u3", "Operations", 20,
-      "Gate camera 4 has been offline since yesterday. The other cameras on the same recorder are working.", null, []),
-    t("SD-1033", "Structured cabling for two new Sales desks", "Facilities IT", "Low", "Open", "u6", "u3", "Sales", 60,
-      "Two new desks in Sales need network points, patch leads and labelling back to the cabinet on the first floor.", null, []),
-    t("SD-1032", "Laptop battery swelling, needs urgent swap", "Hardware", "Critical", "Resolved", "u4", "u2", "Finance", 9,
-      "My laptop battery has swollen and the base is lifting. I have switched it off and unplugged it as advised.", 5,
-      [c("u2", 7, "Collected the laptop and issued a loan unit with your files restored."),
-       c("u4", 5, "Loan laptop is working well. Closing this from my side.")]),
-    t("SD-1031", "Shared drive permissions for Finance team", "Email and Accounts", "Medium", "Resolved", "u4", "u1", "Finance", 55,
-      "Two new Finance staff need access to the invoices folder, read and write. Manager approval attached in email.", 48, []),
-    t("SD-1030", "Slow logins on Warehouse desktops", "Software", "Low", "Closed", "u5", "u3", "Warehouse", 150,
-      "Warehouse desktops take almost ten minutes to reach the desktop after login, mostly in the morning.", 120,
-      [c("u3", 122, "Removed stale startup items and rebuilt the profiles. Login time is back under two minutes.")]),
-    t("SD-1029", "Email signature update for Sales team", "Software", "Low", "Resolved", "u6", "u2", "Sales", 18,
-      "Please update the Sales email signature with the new Thika office phone number.", 26, []),
-    t("SD-1028", "Internet slow at Nairobi depot in the afternoons", "Network", "High", "Open", "u8", null, "Operations", 12,
-      "Depot internet slows to a crawl every afternoon. Video calls drop and the inventory system times out.", null, [])
-  ];
-  /* Keep one resolution dated today so the dashboard stat is live at any hour. */
-  var startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
-  var resolvedTodayAt = Math.max(startOfToday.getTime() + 60000, Date.now() - 45 * 60000);
-  tickets.forEach(function (tk) {
-    if (tk.id === "SD-1032") {
-      tk.resolvedAt = resolvedTodayAt;
-      tk.createdAt = resolvedTodayAt - 2 * HOUR;
-      tk.comments[0].at = resolvedTodayAt - 80 * 60000;
-      tk.comments[1].at = resolvedTodayAt;
-    }
-  });
-  function a(id, tag, type, model, serial, user, dept, status, warrantyDays) {
-    return { id: id, tag: tag, type: type, model: model, serial: serial, assignedTo: user,
-      department: dept, status: status, warrantyExpiry: daysFromNow(warrantyDays) };
-  }
-  var assets = [
-    a("a1", "SL-LT-001", "Laptop", "HP EliteBook 840 G8", "5CG2214KLM", "u4", "Finance", "In Use", 210),
-    a("a2", "SL-LT-002", "Laptop", "Lenovo ThinkPad T14", "PF3X8Q2A", "u7", "HR", "In Use", 18),
-    a("a3", "SL-LT-003", "Laptop", "Dell Latitude 5420", "8KQ2M93", "u6", "Sales", "In Use", 340),
-    a("a4", "SL-LT-004", "Laptop", "HP ProBook 450 G9", "5CD3098TUV", "u8", "Operations", "In Use", 95),
-    a("a5", "SL-PR-001", "Printer", "HP LaserJet Pro M404dn", "VNB3R10452", "", "Finance", "In Use", 12),
-    a("a6", "SL-PR-002", "Printer", "Canon imageRUNNER 2630i", "QRT77410", "", "HR", "In Use", 260),
-    a("a7", "SL-NW-001", "Network", "Ubiquiti UniFi U6 Pro", "F4E2C6A91B", "", "Warehouse", "In Use", 420),
-    a("a8", "SL-NW-002", "Network", "MikroTik RB4011 Router", "D4CA6D1022", "", "IT", "In Use", 150),
-    a("a9", "SL-PH-001", "Phone", "Yealink T43U VoIP Phone", "YL805EC011", "u7", "HR", "In Use", 60),
-    a("a10", "SL-POS-001", "POS Terminal", "Sunmi T2s POS", "SM88412077", "u5", "Warehouse", "In Use", 25),
-    a("a11", "SL-CAM-001", "Camera", "Hikvision DS-2CD1043G2", "HK99820134", "", "Operations", "Under Repair", 180),
-    a("a12", "SL-MN-001", "Monitor", "Dell P2422H 24 inch", "CN0X4K872", "", "IT", "In Store", 500)
-  ];
-  var kb = [
-    { id: "k1", title: "How to connect to the office Wi-Fi", category: "Network", helpful: 24,
-      body: "1. Open Wi-Fi settings and choose the Savanna-Staff network.\n2. Sign in with your work email and password.\n3. Accept the certificate prompt if one appears.\n4. Guests should use Savanna-Guest and ask reception for the daily code.\n\nIf your device keeps dropping, forget the network and reconnect. If the problem continues in one area only, raise a ticket and mention the room so IT can check the nearest access point." },
-    { id: "k2", title: "Resetting your email password", category: "Email and Accounts", helpful: 31,
-      body: "1. Go to the password reset page from any browser.\n2. Enter your work email and confirm the code sent to your phone.\n3. Choose a password of at least 12 characters that you have not used before.\n4. Update the password on your phone mail app as well, or it may lock your account.\n\nLocked out completely? Raise a ticket marked High and IT will verify your identity with your manager." },
-    { id: "k3", title: "Printer jam? Clear it safely in two minutes", category: "Hardware", helpful: 18,
-      body: "1. Cancel the print job on your computer first.\n2. Open the front cover and pull the paper out slowly with both hands, following the direction of travel.\n3. Check tray 2 for torn pieces and fan the paper stack before reloading.\n4. Close the cover and print a test page.\n\nIf the same printer jams daily, raise a ticket with the asset tag on the front label so IT can service the rollers." },
-    { id: "k4", title: "Using the VPN from home or site", category: "Security", helpful: 15,
-      body: "1. Open the VPN app and sign in with your work account.\n2. Approve the MFA prompt on your phone.\n3. Wait for the connected message before opening shared drives or the inventory system.\n4. Disconnect when you finish, especially on shared networks.\n\nNever share your VPN login. If MFA prompts arrive when you are not signing in, deny them and tell IT immediately." },
-    { id: "k5", title: "What to include in a good support ticket", category: "Getting Started", helpful: 27,
-      body: "A clear ticket gets fixed faster. Include:\n\n1. What you were trying to do.\n2. The exact error message, or a photo of it.\n3. When it started and whether colleagues are affected.\n4. The asset tag of the device, found on the silver label.\n5. How urgent it is for your work, and any deadline.\n\nOne issue per ticket helps IT assign the right person first time." },
-    { id: "k6", title: "Laptop care: battery, updates and backups", category: "Hardware", helpful: 12,
-      body: "Keep your laptop plugged in during updates and restart at least once a week so security patches finish installing.\n\nSave work to the shared drive or OneDrive, not only the desktop, so a disk failure does not lose your files.\n\nIf the battery swells, the base lifts, or the laptop gets unusually hot, switch it off, unplug it and raise a Critical ticket straight away." }
-  ];
-  var activity = [
-    { id: uid("act"), at: hoursAgo(1.5), actorId: "u2", text: "commented on SD-1035 POS terminal at dispatch desk freezing" },
-    { id: uid("act"), at: hoursAgo(2), actorId: "u5", text: "created ticket SD-1035 POS terminal at dispatch desk freezing" },
-    { id: uid("act"), at: hoursAgo(5), actorId: "u4", text: "marked SD-1032 as Resolved" },
-    { id: uid("act"), at: hoursAgo(6), actorId: "u3", text: "commented on SD-1040 Wi-Fi dropping in the Warehouse office" },
-    { id: uid("act"), at: hoursAgo(20), actorId: "u8", text: "marked SD-1036 as Resolved" },
-    { id: uid("act"), at: hoursAgo(26), actorId: "u1", text: "assigned SD-1036 to Wanjiru Kamau" }
-  ];
-  var notifications = [
-    { id: uid("n"), at: hoursAgo(1), kind: "SLA", text: "SLA breached on SD-1040 Wi-Fi dropping in the Warehouse office (Critical, 4h target).", read: false },
-    { id: uid("n"), at: hoursAgo(4.5), kind: "Comment", text: "Grace Mwangi commented on SD-1041 Finance printer jamming.", read: false },
-    { id: uid("n"), at: hoursAgo(7), kind: "Assignment", text: "SD-1040 was assigned to Faith Achieng.", read: false },
-    { id: uid("n"), at: hoursAgo(26), kind: "Assignment", text: "SD-1036 VPN access was assigned to Wanjiru Kamau.", read: true }
-  ];
-  return { users: users, tickets: tickets, assets: assets, kb: kb, activity: activity,
-    notifications: notifications, nextTicket: 1042, sessionUserId: null };
+function showLanding(){document.getElementById("view-landing").classList.remove("hidden");document.getElementById("view-auth").classList.add("hidden");document.getElementById("view-console").classList.add("hidden");window.scrollTo(0,0)}
+function showAuth(mode){document.getElementById("view-landing").classList.add("hidden");document.getElementById("view-console").classList.add("hidden");document.getElementById("view-auth").classList.remove("hidden");renderAuth();authTab(mode||"login")}
+function renderAuth(){
+var roles=[["Admin","Sees and changes everything"],["Agent","Assigned work only"],["Viewer","Read only access"]];
+document.getElementById("role-grid").innerHTML=roles.map(function(r){return '<button class="role-card'+(authRole===r[0]?" on":"")+'" onclick="authRole=\''+r[0]+'\';renderAuth()"><b>'+r[0]+"</b><span>"+r[1]+"</span></button>"}).join("");
+document.getElementById("auth-workspace").innerHTML=WORKSPACES.map(function(w){return '<option value="'+w.id+'"'+(S.workspace===w.id?" selected":"")+">"+w.name+" ("+w.city+")</option>"}).join("");
 }
-
-var state = loadState();
-var view = "dashboard";
-var filters = { q: "", status: "All", priority: "All", category: "All", assignee: "All" };
-var kbQuery = "";
-var showNotifs = false;
-
-function loadState() {
-  try {
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { var parsed = JSON.parse(raw); if (parsed && parsed.tickets) return parsed; }
-  } catch (e) { /* fall through to seed */ }
-  var fresh = seedData();
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
-  return fresh;
+function authTab(mode){authMode=mode;document.getElementById("tab-login").classList.toggle("on",mode==="login");document.getElementById("tab-register").classList.toggle("on",mode==="register");document.getElementById("reg-fields").classList.toggle("hidden",mode!=="register");document.getElementById("auth-submit").textContent=mode==="register"?"Create workspace and enter":"Sign in to console"}
+function submitAuth(){S.workspace=document.getElementById("auth-workspace").value;enterConsole(authRole);toast(authMode==="register"?"Workspace ready. Welcome to SupportDesk Pro.":"Welcome back, "+ME.split(" ")[0]+".")}
+function enterConsole(role){if(role)S.role=role;save();document.getElementById("view-landing").classList.add("hidden");document.getElementById("view-auth").classList.add("hidden");document.getElementById("view-console").classList.remove("hidden");renderConsole()}
+function resetDemo(){if(!confirm("Reset all demo data to the original seed?"))return;localStorage.removeItem("sdp_v1");S=seed();save();renderConsole();toast("Demo data reset.")}
+function switchWorkspace(id){S.workspace=id;var v=visibleConvs();S.selected=v.length?v[0].id:null;save();renderConsole();toast("Switched to "+wsName())}
+var NAV=[["inbox","💬","Inbox"],["tickets","🎫","Tickets"],["kb","📚","Knowledge Base"],["automations","⚙️","Automations"],["chatbot","🤖","Chatbot"],["reports","📊","Reports"],["settings","🛠️","Settings"]];
+function renderConsole(){
+document.getElementById("ws-switch").innerHTML=WORKSPACES.map(function(w){return '<option value="'+w.id+'"'+(S.workspace===w.id?" selected":"")+">"+w.name+"</option>"}).join("");
+var open=visibleConvs().filter(function(c){return c.status==="open"}).length;
+document.getElementById("nav-list").innerHTML=NAV.map(function(n){return '<button class="navbtn'+(S.view===n[0]?" on":"")+'" onclick="setView(\''+n[0]+'\')">'+n[1]+" "+n[2]+(n[0]==="inbox"?'<span class="cnt">'+open+"</span>":"")+"</button>"}).join("");
+document.getElementById("me-role").textContent=S.role+" · "+wsName();
+document.getElementById("role-pill").textContent=S.role+(readonly()?" (read only)":S.role==="Agent"?" (assigned only)":" (full access)");
+document.getElementById("ws-label").textContent=wsName()+" workspace";
+var titles={inbox:"Unified Inbox",tickets:"Tickets",kb:"Knowledge Base",automations:"Automations",chatbot:"Chatbot",reports:"Reports",settings:"Admin Settings"};
+document.getElementById("pane-title").textContent=titles[S.view];
+var inbox=S.view==="inbox";
+document.getElementById("pane-inbox").classList.toggle("hidden",!inbox);
+document.getElementById("pane-page").classList.toggle("hidden",inbox);
+if(inbox)renderInbox();
+else if(S.view==="tickets")renderTickets();
+else if(S.view==="kb")renderKB();
+else if(S.view==="automations")renderAutomations();
+else if(S.view==="chatbot")renderChatbot();
+else if(S.view==="reports")renderReports();
+else renderSettings();
 }
-function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-function me() { return state.users.filter(function (u) { return u.id === state.sessionUserId; })[0] || null; }
-function userById(id) { return state.users.filter(function (u) { return u.id === id; })[0] || null; }
-function userName(id) { var u = userById(id); return u ? u.name : "Unassigned"; }
-function initials(name) { return name.split(" ").map(function (p) { return p[0]; }).slice(0, 2).join("").toUpperCase(); }
-function isStaff() { var u = me(); return u && (u.role === "Admin" || u.role === "Agent"); }
-function visibleTickets() {
-  var u = me();
-  if (!u) return [];
-  if (u.role === "Requester") return state.tickets.filter(function (t) { return t.requesterId === u.id; });
-  return state.tickets.slice();
+function setView(v){S.view=v;save();renderConsole()}
+/* Inbox */
+function filteredConvs(){return visibleConvs().filter(function(c){
+if(filters.channel!=="all"&&c.channel!==filters.channel)return false;
+if(filters.status!=="all"&&c.status!==filters.status)return false;
+if(filters.assignee!=="all"&&c.assignee!==filters.assignee)return false;
+if(filters.q){var q=filters.q.toLowerCase();var hay=(c.name+" "+c.city+" "+c.tags.join(" ")+" "+c.msgs.map(function(x){return x.text}).join(" ")).toLowerCase();if(hay.indexOf(q)<0)return false}
+return true})}
+function cur(){return S.convs.filter(function(c){return c.id===S.selected})[0]||filteredConvs()[0]||visibleConvs()[0]}
+function renderInbox(){
+var list=filteredConvs(),c=cur();if(c)S.selected=c.id;
+var chanOpts='<option value="all">All channels</option>'+Object.keys(CHANNELS).map(function(k){return '<option value="'+k+'"'+(filters.channel===k?" selected":"")+">"+CHANNELS[k].label+"</option>"}).join("");
+var asgOpts='<option value="all">All assignees</option>'+AGENTS.map(function(a){return '<option'+(filters.assignee===a?" selected":"")+">"+a+"</option>"}).join("");
+var listHtml=list.length?list.map(function(x){var last=x.msgs[x.msgs.length-1];return '<div class="conv-item'+(c&&x.id===c.id?" active":"")+'" onclick="selectConv(\''+x.id+'\')"><div class="conv-top"><span class="avatar sm teal">'+initials(x.name)+'</span><b>'+esc(x.name)+'</b><span class="conv-time">'+x.time+'</span></div><div class="conv-prev">'+esc(last?last.text:"")+'</div><div class="conv-meta">'+badge(x.channel)+'<span class="pill '+x.status+'">'+x.status+"</span>"+(x.unread?'<span class="unread">'+x.unread+" new</span>":"")+'<span class="small muted">'+esc(x.assignee==="Unassigned"?"Unassigned":x.assignee.split(" ")[0])+"</span></div></div>"}).join(""):'<div class="empty">No conversations match these filters.</div>';
+var thread=c?renderThread(c):'<div class="empty">Select a conversation.</div>';
+var ctx=c?renderContext(c):"";
+document.getElementById("pane-inbox").innerHTML='<div class="inbox-grid" id="inbox-grid"><div class="conv-col"><div class="filters"><input placeholder="Search name, town, tag or message" value="'+esc(filters.q)+'" oninput="filters.q=this.value;renderInboxKeep(this)"><div class="row"><select onchange="filters.channel=this.value;renderInbox()">'+chanOpts+'</select><select onchange="filters.status=this.value;renderInbox()"><option value="all">All statuses</option>'+["open","pending","resolved"].map(function(s){return '<option'+(filters.status===s?" selected":"")+">"+s+"</option>"}).join("")+'</select></div><select onchange="filters.assignee=this.value;renderInbox()">'+asgOpts+'</select><div class="small muted">'+list.length+" conversation(s) in "+esc(wsName())+(S.role==="Agent"?" assigned to you":"")+'</div></div><div class="conv-list">'+listHtml+'</div></div><div class="thread-col">'+thread+'</div><aside class="context-col" id="context-col">'+ctx+"</aside></div>";
+var tb=document.getElementById("thread-body");if(tb)tb.scrollTop=tb.scrollHeight;
 }
-function slaDeadline(t) { return t.createdAt + SLA_HOURS[t.priority] * HOUR; }
-function isBreached(t) {
-  if (t.status === "Resolved" || t.status === "Closed") {
-    return t.resolvedAt ? t.resolvedAt > slaDeadline(t) : false;
-  }
-  return Date.now() > slaDeadline(t);
+function renderInboxKeep(input){var v=input.value,pos=input.selectionStart;renderInbox();var el=document.querySelector(".filters input");if(el){el.focus();el.setSelectionRange(pos,pos)}}
+function selectConv(id){S.selected=id;var c=cur();if(c)c.unread=0;save();renderInbox();var g=document.getElementById("inbox-grid");if(g)g.classList.add("show-thread")}
+function renderThread(c){
+var dis=readonly()?" disabled":"";
+var msgs=c.msgs.map(function(x){
+if(x.from==="note")return '<div class="msg in"><div class="bubble note"><b>Internal note:</b> '+esc(x.text)+'</div><div class="who">'+x.time+"</div></div>";
+var cls=x.from==="out"?"out":x.from==="bot"?"bot":"in";
+var who=x.from==="out"?ME+" · Agent":x.from==="bot"?S.settings.botName+" · Chatbot":c.name+" · "+CHANNELS[c.channel].label;
+return '<div class="msg '+cls+'"><div class="bubble '+cls+'">'+esc(x.text)+'</div><div class="who">'+who+" · "+x.time+"</div></div>"}).join("");
+return '<div class="thread-head"><button class="toolbtn mobile-only" onclick="document.getElementById(\'inbox-grid\').classList.remove(\'show-thread\')">← Back</button><span class="avatar teal">'+initials(c.name)+'</span><span><b>'+esc(c.name)+'</b><br><span class="small muted">'+esc(c.city)+" · "+esc(c.lang)+'</span></span>'+badge(c.channel)+'<span class="pill '+c.status+'">'+c.status+'</span><span style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;align-items:center"><label style="margin:0" class="small">Bot</label><span class="switch"><input type="checkbox" '+(S.botOn?"checked":"")+dis+' onchange="S.botOn=this.checked;save();toast(this.checked?\'Chatbot on for this workspace\':\'Chatbot paused\')"><i></i></span><label style="margin:0" class="small">Human takeover</label><span class="switch"><input type="checkbox" '+(S.takeover?"checked":"")+dis+' onchange="S.takeover=this.checked;save();toast(this.checked?\'Human takeover on. Bot will stay silent.\':\'Takeover off. Bot may reply again.\')"><i></i></span><button class="toolbtn" onclick="document.getElementById(\'context-col\').classList.toggle(\'show\')">Customer</button></span></div>'
++'<div class="thread-body" id="thread-body">'+msgs+'</div>'
++'<div class="composer"><div id="composer-pop"></div><textarea id="composer-text" placeholder="'+(readonly()?"Viewer role is read only":"Reply via "+CHANNELS[c.channel].label+" (simulated). Press Enter to send.")+'"'+dis+' onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendReply()}"></textarea>'
++'<div class="composer-tools"><button class="toolbtn"'+dis+' onclick="toggleEmoji()">😊 Emoji</button><button class="toolbtn"'+dis+' onclick="attachFile()">📎 Attach</button><button class="toolbtn"'+dis+' onclick="toggleCanned()">⚡ Canned replies</button><button class="toolbtn"'+dis+' onclick="addNote()">🗒 Internal note</button><select style="width:auto;padding:7px"'+dis+' onchange="setConvStatus(this.value)"><option value="">Set status</option><option>open</option><option>pending</option><option>resolved</option></select><select style="width:auto;padding:7px"'+dis+' onchange="assignConv(this.value)"><option value="">Assign to</option>'+AGENTS.map(function(a){return "<option>"+a+"</option>"}).join("")+'</select><span style="margin-left:auto"></span><span class="small muted" id="attach-label"></span><button class="btn sm"'+dis+' onclick="sendReply()">Send reply</button></div></div>';
 }
-function fmtDuration(ms) {
-  var abs = Math.abs(ms), mins = Math.round(abs / 60000);
-  if (mins < 60) return mins + "m";
-  var hrs = Math.floor(mins / 60), rem = mins % 60;
-  if (hrs < 48) return hrs + "h" + (rem ? " " + rem + "m" : "");
-  return Math.floor(hrs / 24) + "d " + (hrs % 24) + "h";
+function renderContext(c){
+var dis=readonly()?" disabled":"";
+return '<div style="text-align:center"><span class="avatar" style="width:58px;height:58px;font-size:1.2rem;margin:auto">'+initials(c.name)+'</span><h2 style="margin:10px 0 2px;font-size:1.1rem">'+esc(c.name)+'</h2><span class="muted small">'+esc(c.city)+'</span><div style="margin-top:8px">'+badge(c.channel)+' <span class="pill '+c.status+'">'+c.status+"</span></div></div>"
++"<h3>Profile</h3>"
++'<div class="kv"><span>Phone</span><b>'+esc(c.phone)+'</b></div><div class="kv"><span>Email</span><b>'+esc(c.email)+'</b></div><div class="kv"><span>Language</span><b>'+esc(c.lang)+'</b></div><div class="kv"><span>Assignee</span><b>'+esc(c.assignee)+'</b></div><div class="kv"><span>Workspace</span><b>'+esc(wsName())+"</b></div>"
++"<h3>Tags</h3><div>"+(c.tags.length?c.tags.map(function(t,i){return '<span class="tag">'+esc(t)+'<button'+dis+' onclick="removeTag('+i+')" aria-label="Remove tag">×</button></span>'}).join(""):'<span class="muted small">No tags yet.</span>')+'</div><div style="display:flex;gap:6px;margin-top:6px"><input id="tag-input" placeholder="Add tag"'+dis+'><button class="btn sm ghost"'+dis+' onclick="addTag()">Add</button></div>'
++"<h3>Notes</h3>"+(c.notes.length?c.notes.map(function(n){return '<div class="note-item">'+esc(n)+"</div>"}).join(""):'<p class="muted small">No notes yet.</p>')+'<textarea id="note-input" placeholder="Add a customer note" rows="2"'+dis+'></textarea><button class="btn sm ghost" style="margin-top:7px"'+dis+' onclick="saveNote()">Save note</button>'
++"<h3>Channel history</h3>"+c.history.map(function(h){return '<div class="hist-item">◐ '+esc(h)+"</div>"}).join("")
++'<h3>Quick actions</h3><button class="btn sm ghost" style="width:100%;justify-content:center;margin-bottom:7px"'+dis+' onclick="convToTicket()">Create ticket from chat</button><button class="btn sm ghost" style="width:100%;justify-content:center" onclick="setView(\'kb\')">Search knowledge base</button>';
 }
-function slaLabel(t) {
-  if (t.status === "Resolved" || t.status === "Closed") {
-    return isBreached(t) ? "Resolved late" : "Resolved in SLA";
-  }
-  var left = slaDeadline(t) - Date.now();
-  if (left < 0) return "BREACHED by " + fmtDuration(left);
-  return fmtDuration(left) + " left";
+function nowTime(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function sendReply(){if(guard())return;var c=cur(),el=document.getElementById("composer-text"),t=el.value.trim();if(!t||!c)return;c.msgs.push(m("out",t,nowTime()));c.time=nowTime();if(c.status==="resolved")c.status="open";save();renderInbox();toast("Reply sent via "+CHANNELS[c.channel].label+" (simulated).")}
+function toggleEmoji(){var p=document.getElementById("composer-pop");if(p.innerHTML){p.innerHTML="";return}var em=["😊","👍","🙏","🎉","📦","🚚","✅","⏰","📍","💬","❤️","👏","🔥","⭐","🤝","📞"];p.innerHTML='<div class="popover"><div class="emoji-grid">'+em.map(function(e){return '<button onclick="insertText(\''+e+'\')">'+e+"</button>"}).join("")+"</div></div>"}
+function insertText(t){var el=document.getElementById("composer-text");if(el){el.value+=t;el.focus()}document.getElementById("composer-pop").innerHTML=""}
+function attachFile(){if(guard())return;var names=["invoice-copy.pdf","delivery-photo.jpg","price-list-2026.pdf","receipt.png"];var n=names[Math.floor(Math.random()*names.length)];document.getElementById("attach-label").textContent="Attached: "+n+" (demo)";insertText(" [Attachment: "+n+"] ");toast("Attached "+n+" (simulated upload).")}
+var CANNED=[["Karibu greeting","Karibu sana, thank you for reaching out. How can I help you today?"],["Tracking update","Your parcel is on the way. The rider will call you when nearby, please keep your phone close."],["Delivery rates","Delivery is KES 250 within Nairobi and Thika, KES 450 to Nakuru and Eldoret, and KES 600 to Kisumu and Mombasa."],["Closing","Asante for your patience. Anything else I can help with today?"]];
+function toggleCanned(){var p=document.getElementById("composer-pop");if(p.innerHTML){p.innerHTML="";return}p.innerHTML='<div class="popover">'+CANNED.map(function(x,i){return '<button class="canned-item" onclick="useCanned('+i+')"><b>'+x[0]+"</b><span>"+x[1]+"</span></button>"}).join("")+"</div>"}
+function useCanned(i){var el=document.getElementById("composer-text");el.value=CANNED[i][1];el.focus();document.getElementById("composer-pop").innerHTML=""}
+function addNote(){if(guard())return;var el=document.getElementById("composer-text"),t=el.value.trim();if(!t){toast("Type the note in the reply box first, then save it as an internal note.");return}cur().msgs.push(m("note",t,nowTime()));save();renderInbox();toast("Internal note saved. Customer cannot see it.")}
+function setConvStatus(v){if(!v||guard())return;cur().status=v;save();renderConsole();toast("Conversation marked "+v+".")}
+function assignConv(v){if(!v||guard())return;cur().assignee=v;save();renderConsole();toast("Assigned to "+v+".")}
+function addTag(){if(guard())return;var v=document.getElementById("tag-input").value.trim();if(!v)return;cur().tags.push(v);save();renderInbox()}
+function removeTag(i){if(guard())return;cur().tags.splice(i,1);save();renderInbox()}
+function saveNote(){if(guard())return;var v=document.getElementById("note-input").value.trim();if(!v)return;cur().notes.push(v);save();renderInbox();toast("Customer note saved.")}
+function convToTicket(){if(guard())return;var c=cur();S.tickets.unshift({id:"T-"+(1043+S.tickets.length),ws:S.workspace,title:"Follow up: "+c.name+" via "+CHANNELS[c.channel].label,customer:c.name,channel:c.channel,priority:"normal",status:"open",assignee:c.assignee,sla:"ok",slaText:"SLA due in 4h"});save();toast("Ticket created from this conversation.");setView("tickets")}
+var SIM=[["Wanjiru Kamau","whatsapp","Rider amefika Thika town? Naomba anipigie simu."],["Otieno Ochieng","messenger","Thanks, can you confirm the Kisumu quote includes offloading?"],["Amina Hassan","instagram","Please also add Mombasa town delivery to that price list."],["Kiprop Bett","telegram","Any update from the Eldoret rider? Still nothing received."],["Njeri Mwangi","email","Thank you, the auditor has accepted the invoice copy."],["Mutiso Kilonzo","webchat","Mzigo umefika, asante sana kwa huduma nzuri."]];
+function botReplyFor(text){var t=text.toLowerCase();if(t.indexOf("rider")>=0||t.indexOf("parcel")>=0||t.indexOf("mzigo")>=0||t.indexOf("amefika")>=0)return "Karibu. I can see your parcel is on the way and the rider will call when nearby. Type agent anytime for a human.";if(t.indexOf("price")>=0||t.indexOf("bei")>=0||t.indexOf("quote")>=0)return "Delivery is KES 250 in Nairobi and Thika, KES 450 to Nakuru and Eldoret, KES 600 to Kisumu and Mombasa.";if(t.indexOf("asante")>=0||t.indexOf("thank")>=0)return "Karibu sana. We are glad to help, and we are here Monday to Saturday, 8am to 6pm.";return S.settings.greeting+" An agent will join shortly if you need one."}
+function simulateIncoming(){
+var pool=visibleConvs();if(!pool.length){toast("No conversations in this workspace for your role.");return}
+var c=pool[Math.floor(Math.random()*pool.length)];
+var s=SIM.filter(function(x){return x[0]===c.name})[0]||[c.name,c.channel,"Habari, naomba msaada kuhusu order yangu."];
+c.msgs.push(m("in",s[2],nowTime()));c.time=nowTime();c.unread=(c.unread||0)+1;if(c.status==="resolved")c.status="open";
+var botNote="Chatbot stayed silent (takeover or bot off).";
+if(S.botOn&&!S.takeover){c.msgs.push(m("bot",botReplyFor(s[2]),nowTime()));botNote=S.settings.botName+" auto replied. Use human takeover to stop it."}
+S.selected=c.id;save();
+if(S.view!=="inbox")S.view="inbox";
+renderConsole();var g=document.getElementById("inbox-grid");if(g)g.classList.add("show-thread");
+toast("New "+CHANNELS[c.channel].label+" message from "+c.name+" (simulated). "+botNote);
 }
-function timeAgo(ts) {
-  var diff = Date.now() - ts;
-  if (diff < 60000) return "just now";
-  if (diff < HOUR) return Math.floor(diff / 60000) + "m ago";
-  if (diff < DAY) return Math.floor(diff / HOUR) + "h ago";
-  return Math.floor(diff / DAY) + "d ago";
+</script>
+<script>
+/* Tickets */
+function visibleTickets(){return S.tickets.filter(function(t){return t.ws===S.workspace&&(S.role!=="Agent"||t.assignee===ME)})}
+function renderTickets(){
+var ts=visibleTickets(),dis=readonly()?" disabled":"";
+var open=ts.filter(function(t){return t.status==="open"}).length,breach=ts.filter(function(t){return t.sla==="breach"}).length;
+var rows=ts.length?ts.map(function(t,i){return "<tr><td><b>"+t.id+"</b><br><span class='small muted'>"+esc(t.title)+"</span></td><td>"+esc(t.customer)+"<br>"+badge(t.channel)+"</td><td><span class='pill "+t.priority+"'>"+t.priority+"</span></td><td><span class='pill "+t.status+"'>"+t.status+"</span></td><td>"+esc(t.assignee)+"</td><td><span class='pill sla-"+t.sla+"'>"+esc(t.slaText)+"</span></td><td style='white-space:nowrap'><select style='width:auto;padding:6px'"+dis+" onchange=\"ticketStatus('"+t.id+"',this.value)\"><option value=''>Update</option><option>open</option><option>pending</option><option>resolved</option></select> <button class='toolbtn'"+dis+" onclick=\"deleteTicket('"+t.id+"')\">Delete</button></td></tr>"}).join(""):"<tr><td colspan='7' class='empty'>No tickets for your role in this workspace.</td></tr>";
+document.getElementById("pane-page").innerHTML=
+'<div class="stat-grid"><div class="stat"><b>'+ts.length+'</b><span>Total tickets here</span></div><div class="stat"><b>'+open+'</b><span>Open now</span></div><div class="stat"><b>'+breach+'</b><span>SLA breached</span></div><div class="stat"><b>92%</b><span>SLA met this week</span><div class="delta">▲ 4% vs last week</div></div></div>'
++'<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Create a ticket</h3><div class="form-grid"><div class="field"><label>Title</label><input id="tk-title" placeholder="e.g. Rider delayed on Thika road"'+dis+'></div><div class="field"><label>Customer</label><input id="tk-customer" placeholder="Customer name"'+dis+'></div><div class="field"><label>Channel</label><select id="tk-channel"'+dis+">"+Object.keys(CHANNELS).map(function(k){return '<option value="'+k+'">'+CHANNELS[k].label+"</option>"}).join("")+'</select></div><div class="field"><label>Priority</label><select id="tk-priority"'+dis+'><option>low</option><option selected>normal</option><option>high</option><option>urgent</option></select></div><div class="field"><label>Assignee</label><select id="tk-assignee"'+dis+">"+AGENTS.map(function(a){return "<option>"+a+"</option>"}).join("")+'</select></div></div><button class="btn sm"'+dis+' onclick="createTicket()">Create ticket</button>'+(readonly()?' <span class="muted small">Viewer role is read only.</span>':"")+"</div>"
++'<div class="card" style="padding:6px 6px 12px;overflow-x:auto"><table><thead><tr><th>Ticket</th><th>Customer</th><th>Priority</th><th>Status</th><th>Assignee</th><th>SLA</th><th>Actions</th></tr></thead><tbody>'+rows+"</tbody></table></div>";
 }
-function fmtDate(ts) {
-  return new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function createTicket(){if(guard())return;var title=document.getElementById("tk-title").value.trim(),cust=document.getElementById("tk-customer").value.trim();if(!title||!cust){toast("Add a title and customer name first.");return}var pr=document.getElementById("tk-priority").value;S.tickets.unshift({id:"T-"+(1043+S.tickets.length),ws:S.workspace,title:title,customer:cust,channel:document.getElementById("tk-channel").value,priority:pr,status:"open",assignee:document.getElementById("tk-assignee").value,sla:pr==="urgent"?"risk":"ok",slaText:pr==="urgent"?"SLA due in 30m":"SLA due in 4h"});save();renderTickets();toast("Ticket created in "+wsName()+".")}
+function ticketStatus(id,v){if(!v||guard())return;var t=S.tickets.filter(function(x){return x.id===id})[0];t.status=v;if(v==="resolved"){t.sla="ok";t.slaText="Met SLA"}save();renderTickets();toast(id+" marked "+v+".")}
+function deleteTicket(id){if(guard())return;if(!confirm("Delete ticket "+id+"?"))return;S.tickets=S.tickets.filter(function(x){return x.id!==id});save();renderTickets();toast(id+" deleted.")}
+/* KB */
+function renderKB(){
+var dis=readonly()?" disabled":"";
+document.getElementById("pane-page").innerHTML='<div class="card" style="margin-bottom:16px"><label>Search the knowledge base</label><input id="kb-q" placeholder="Try delivery, M-Pesa, returns, hours" oninput="renderKBList(this.value)"><p class="muted small">Insert drops the answer into the open conversation reply box, ready to personalise and send.</p></div><div id="kb-list"></div>'
++'<div class="card"><h3 style="margin-top:0">Add an article</h3><div class="field"><label>Title</label><input id="kb-title"'+dis+'></div><div class="field"><label>Category</label><input id="kb-cat" placeholder="Delivery"'+dis+'></div><div class="field"><label>Answer</label><textarea id="kb-body" rows="3"'+dis+'></textarea></div><button class="btn sm"'+dis+' onclick="addKB()">Publish article</button></div>';
+renderKBList("");
 }
-function logActivity(text) {
-  state.activity.unshift({ id: uid("act"), at: Date.now(), actorId: state.sessionUserId, text: text });
+function renderKBList(q){q=(q||"").toLowerCase();var items=S.kb.filter(function(a){return !q||(a.title+" "+a.cat+" "+a.body).toLowerCase().indexOf(q)>=0});
+document.getElementById("kb-list").innerHTML=items.length?items.map(function(a){return '<div class="kb-item"><span class="pill">'+esc(a.cat)+'</span><h3 style="margin-top:9px">'+esc(a.title)+"</h3><p>"+esc(a.body)+'</p><button class="btn sm" '+(readonly()?"disabled":"")+' onclick="insertKB(\''+a.id+'\')">Insert into chat</button></div>'}).join(""):'<div class="empty card">No articles match that search.</div>'}
+function insertKB(id){if(guard())return;var a=S.kb.filter(function(x){return x.id===id})[0];S.view="inbox";save();renderConsole();var el=document.getElementById("composer-text");if(el){el.value=a.body;el.focus()}toast("Inserted into the reply box. Personalise, then send.")}
+function addKB(){if(guard())return;var t=document.getElementById("kb-title").value.trim(),b=document.getElementById("kb-body").value.trim();if(!t||!b){toast("Add a title and answer first.");return}S.kb.unshift({id:"k"+Date.now(),title:t,cat:document.getElementById("kb-cat").value.trim()||"General",body:b});save();renderKB();toast("Article published.")}
+/* Automations */
+function renderAutomations(){
+var dis=readonly()?" disabled":"";
+document.getElementById("pane-page").innerHTML='<p class="muted" style="margin-top:0">Rules run on simulated channels in this demo. Toggle them, or create a new one, and watch routing change in the inbox.</p>'
++S.rules.map(function(r){return '<div class="rule-item" style="display:flex;gap:16px;align-items:flex-start"><div style="flex:1"><h3>'+esc(r.name)+'</h3><p><b>When:</b> '+esc(r.when)+'<br><b>Then:</b> '+esc(r.then)+'</p><span class="pill '+(r.on?"open":"resolved")+'">'+(r.on?"Active":"Paused")+'</span></div><span class="switch"><input type="checkbox" '+(r.on?"checked":"")+dis+' onchange="toggleRule(\''+r.id+'\',this.checked)"><i></i></span></div>'}).join("")
++'<div class="card"><h3 style="margin-top:0">Create a rule</h3><div class="form-grid"><div class="field"><label>Rule name</label><input id="rule-name" placeholder="e.g. Mombasa orders to Zawadi"'+dis+'></div><div class="field"><label>When</label><select id="rule-when"'+dis+'><option>New WhatsApp message arrives</option><option>Message contains refund</option><option>Customer is tagged VIP</option><option>Pending for more than 2 hours</option><option>Message arrives after hours</option></select></div><div class="field"><label>Then</label><select id="rule-then"'+dis+'><option>Assign to Achieng Odhiambo</option><option>Assign to Brian Mutua</option><option>Assign to Zawadi Njoroge</option><option>Set priority high and notify team</option><option>Send canned reply and tag for review</option></select></div></div><button class="btn sm"'+dis+' onclick="createRule()">Create rule</button></div>';
 }
-function notify(kind, text) {
-  state.notifications.unshift({ id: uid("n"), at: Date.now(), kind: kind, text: text, read: false });
+function toggleRule(id,on){if(guard()){renderAutomations();return}var r=S.rules.filter(function(x){return x.id===id})[0];r.on=on;save();renderAutomations();toast(r.name+(on?" activated.":" paused."))}
+function createRule(){if(guard())return;var n=document.getElementById("rule-name").value.trim();if(!n){toast("Give the rule a name first.");return}S.rules.push({id:"r"+Date.now(),name:n,when:document.getElementById("rule-when").value,then:document.getElementById("rule-then").value,on:true});save();renderAutomations();toast("Automation created and active.")}
+/* Chatbot */
+function renderChatbot(){
+var dis=readonly()?" disabled":"";
+document.getElementById("pane-page").innerHTML=
+'<div class="grid2"><div class="card"><h3 style="margin-top:0">Bot identity</h3><div class="field"><label>Bot name</label><input id="bot-name" value="'+esc(S.settings.botName)+'"'+dis+'></div><div class="field"><label>Greeting</label><textarea id="bot-greet" rows="2"'+dis+">"+esc(S.settings.greeting)+'</textarea></div><div class="field"><label>Confidence threshold: <span id="thr-val">'+S.settings.threshold+'%</span></label><input type="range" min="40" max="95" value="'+S.settings.threshold+'"'+dis+' oninput="document.getElementById(\'thr-val\').textContent=this.value+\'%\'" id="bot-thr"></div><div class="checkline"><span class="switch"><input type="checkbox" '+(S.botOn?"checked":"")+dis+' onchange="S.botOn=this.checked;save()"><i></i></span> Chatbot enabled</div><div class="checkline"><span class="switch"><input type="checkbox" '+(S.takeover?"checked":"")+dis+' onchange="S.takeover=this.checked;save();toast(this.checked?\'Human takeover on.\':\'Takeover off.\')"><i></i></span> Human takeover (bot stays silent)</div><button class="btn sm"'+dis+' onclick="saveBot()">Save bot settings</button></div>'
++'<div class="card"><h3 style="margin-top:0">Try the bot</h3><p class="muted small">Ask about tracking, prices, hours or returns, in English or Kiswahili. This mirrors the auto reply in the inbox.</p><div id="bot-test-log" style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px"><div class="bubble bot">'+esc(S.settings.greeting)+'</div></div><div style="display:flex;gap:8px"><input id="bot-test-input" placeholder="Mzigo wangu uko wapi?" onkeydown="if(event.key===\'Enter\')testBot()"><button class="btn sm" onclick="testBot()">Ask</button></div></div></div>'
++'<h3 style="margin:22px 0 12px">Intents</h3>'+S.intents.map(function(i){return '<div class="rule-item" style="display:flex;gap:16px;align-items:flex-start"><div style="flex:1"><h3>'+esc(i.name)+'</h3><p><b>Examples:</b> '+esc(i.examples)+'<br><b>Reply:</b> '+esc(i.reply)+'</p><span class="pill '+(i.on?"open":"resolved")+'">'+(i.on?"Active":"Off")+'</span></div><span class="switch"><input type="checkbox" '+(i.on?"checked":"")+dis+' onchange="toggleIntent(\''+i.id+'\',this.checked)"><i></i></span></div>'}).join("")
++'<div class="card"><h3 style="margin-top:0">Add an intent</h3><div class="form-grid"><div class="field"><label>Intent name</label><input id="intent-name" placeholder="e.g. Shop location"'+dis+'></div><div class="field"><label>Example phrases</label><input id="intent-ex" placeholder="Mko wapi, where is the shop"'+dis+'></div><div class="field"><label>Bot reply</label><input id="intent-reply" placeholder="We are on Kenyatta Road, Thika."'+dis+'></div></div><button class="btn sm"'+dis+' onclick="addIntent()">Add intent</button></div>';
 }
-function toast(msg) {
-  document.getElementById("toast-root").innerHTML = '<div class="toast" role="status">' + esc(msg) + "</div>";
-  setTimeout(function () { document.getElementById("toast-root").innerHTML = ""; }, 3200);
+function saveBot(){if(guard())return;S.settings.botName=document.getElementById("bot-name").value.trim()||"Msaidizi";S.settings.greeting=document.getElementById("bot-greet").value.trim();S.settings.threshold=+document.getElementById("bot-thr").value;save();toast("Chatbot settings saved.")}
+function toggleIntent(id,on){if(guard()){renderChatbot();return}S.intents.filter(function(x){return x.id===id})[0].on=on;save();renderChatbot()}
+function addIntent(){if(guard())return;var n=document.getElementById("intent-name").value.trim();if(!n){toast("Name the intent first.");return}S.intents.push({id:"i"+Date.now(),name:n,examples:document.getElementById("intent-ex").value,reply:document.getElementById("intent-reply").value,on:true});save();renderChatbot();toast("Intent added.")}
+function testBot(){var el=document.getElementById("bot-test-input"),t=el.value.trim();if(!t)return;var log=document.getElementById("bot-test-log");log.innerHTML+='<div class="bubble out" style="align-self:flex-end">'+esc(t)+"</div>";var reply=(S.takeover||!S.botOn)?"A human agent has taken over, so the bot is silent. An agent will reply here.":botReplyFor(t);log.innerHTML+='<div class="bubble bot"><b>'+esc(S.settings.botName)+":</b> "+esc(reply)+"</div>";el.value=""}
+/* Reports */
+function bars(rows){var max=Math.max.apply(null,rows.map(function(r){return r[1]}));return rows.map(function(r){return '<div class="bar-row"><span>'+r[0]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(r[1]/max*100)+"%;background:"+(r[2]||"var(--teal)")+'"></div></div><b>'+r[1]+(r[3]||"")+"</b></div>"}).join("")}
+function renderReports(){
+var convs=visibleConvs();
+var chanRows=Object.keys(CHANNELS).map(function(k){return [CHANNELS[k].label,convs.filter(function(c){return c.channel===k}).length+({whatsapp:42,messenger:18,instagram:23,telegram:11,email:16,webchat:27}[k]),CHANNELS[k].color]});
+var pts=[9,7,8,5,6,4,4],labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var points=pts.map(function(v,i){return (30+i*62)+","+(150-v*13)}).join(" ");
+var dots=pts.map(function(v,i){return '<circle cx="'+(30+i*62)+'" cy="'+(150-v*13)+'" r="5" fill="#f2a93b" stroke="#fff" stroke-width="2"/><text x="'+(30+i*62)+'" y="172" text-anchor="middle" font-size="11" fill="#5d7280">'+labels[i]+'</text><text x="'+(30+i*62)+'" y="'+(138-v*13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#10232e">'+v+"m</text>"}).join("");
+var csat=88,circ=2*Math.PI*52;
+document.getElementById("pane-page").innerHTML=
+'<div class="stat-grid"><div class="stat"><b>4 min</b><span>Median first response</span><div class="delta">▲ 31% faster this week</div></div><div class="stat"><b>2.1 hrs</b><span>Median resolution</span><div class="delta">▲ 12% faster</div></div><div class="stat"><b>4.8 / 5</b><span>CSAT score</span><div class="delta">▲ 0.2 this month</div></div><div class="stat"><b>'+convs.length+'</b><span>Conversations in view</span><div class="delta">'+esc(wsName())+"</div></div></div>"
++'<div class="grid2"><div class="card"><h3 style="margin-top:0">First response time by day</h3><svg viewBox="0 0 430 185" width="100%" role="img" aria-label="Line chart of first response time"><polyline points="'+points+'" fill="none" stroke="#0e7c7b" stroke-width="3" stroke-linejoin="round"/>'+dots+'</svg><p class="muted small">Minutes to first human or bot reply. Weekends stay covered by the chatbot.</p></div>'
++'<div class="card" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 130 130" width="140" role="img" aria-label="CSAT donut chart"><circle cx="65" cy="65" r="52" fill="none" stroke="#e9f0ee" stroke-width="15"/><circle cx="65" cy="65" r="52" fill="none" stroke="#0e7c7b" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+(circ*csat/100)+" "+circ+'" transform="rotate(-90 65 65)"/><text x="65" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="#10232e">88%</text><text x="65" y="82" text-anchor="middle" font-size="11" fill="#5d7280">happy customers</text></svg><div style="flex:1;min-width:200px"><h3 style="margin-top:0">Customer satisfaction</h3>'+bars([["5 stars",64,"#1d9d6c","%"],["4 stars",24,"#0e7c7b","%"],["3 stars",8,"#f2a93b","%"],["1 to 2 stars",4,"#d64545","%"]])+"</div></div></div>"
++'<div class="grid2" style="margin-top:16px"><div class="card"><h3 style="margin-top:0">Channel volumes (7 days)</h3>'+bars(chanRows)+'<p class="muted small">Simulated volumes until API keys are connected.</p></div>'
++'<div class="card"><h3 style="margin-top:0">Performance per agent</h3><table><thead><tr><th>Agent</th><th>Resolved</th><th>First reply</th><th>CSAT</th></tr></thead><tbody>'
++[["Achieng Odhiambo",38,"3 min","4.9"],["Brian Mutua",31,"5 min","4.7"],["Zawadi Njoroge",27,"4 min","4.8"],["Msaidizi bot",54,"Instant","4.6"]].map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+" / 5</td></tr>"}).join("")+"</tbody></table></div></div>"
++'<div class="grid3" style="margin-top:16px"><div class="card"><h3 style="margin-top:0">Countries</h3>'+bars([["Kenya",86,"#0e7c7b","%"],["Uganda",7,"#f2a93b","%"],["Tanzania",5,"#229ed9","%"],["Other",2,"#64748b","%"]])+'</div><div class="card"><h3 style="margin-top:0">Languages</h3>'+bars([["English",58,"#0e7c7b","%"],["Kiswahili",34,"#f2a93b","%"],["Somali",5,"#e1306c","%"],["Other",3,"#64748b","%"]])+'</div><div class="card"><h3 style="margin-top:0">Browsers (webchat)</h3>'+bars([["Chrome Android",52,"#1d9d6c","%"],["Safari iOS",21,"#64748b","%"],["Chrome desktop",18,"#0084ff","%"],["Other",9,"#f2a93b","%"]])+"</div></div>";
 }
-function badge(text, cls) { return '<span class="badge ' + cls + '">' + esc(text) + "</span>"; }
-function statusBadge(s) {
-  var map = { "Open": "b-open", "In Progress": "b-progress", "Resolved": "b-resolved", "Closed": "b-closed" };
-  return badge(s, map[s] || "b-closed");
+/* Settings */
+function renderSettings(){
+var tabs=[["users","Users and teams"],["hours","Departments and hours"],["widget","Widget design"],["notify","Notifications"],["i18n","Translations"],["channels","Channel keys"]];
+var head='<div class="set-tabs">'+tabs.map(function(t){return '<button class="'+(setTab===t[0]?"on":"")+'" onclick="setTab=\''+t[0]+'\';renderSettings()">'+t[1]+"</button>"}).join("")+"</div>";
+var body="",dis=readonly()?" disabled":"";
+if(setTab==="users"){
+body='<div class="card" style="overflow-x:auto"><h3 style="margin-top:0">Users in '+esc(wsName())+'</h3><table><thead><tr><th>User</th><th>Role</th><th>Team</th><th>Status</th></tr></thead><tbody>'+S.users.map(function(u){return "<tr><td><b>"+esc(u.name)+"</b></td><td><span class='pill'>"+u.role+"</span></td><td>"+esc(u.team)+"</td><td>"+u.status+"</td></tr>"}).join("")+'</tbody></table><div class="form-grid" style="margin-top:16px"><div class="field"><label>Invite by email</label><input id="invite-email" placeholder="new.agent@example.co.ke"'+dis+'></div><div class="field"><label>Role</label><select id="invite-role"'+dis+'><option>Agent</option><option>Admin</option><option>Viewer</option></select></div></div><button class="btn sm"'+dis+' onclick="inviteUser()">Send invite (simulated)</button></div>'
++'<div class="grid3" style="margin-top:16px">'+[["Support","Achieng, Zawadi","General queue"],["Delivery desk","Brian, Kevin","Riders and tracking"],["Sales desk","Zawadi, Amina","Quotes and wholesale"]].map(function(t){return '<div class="card"><h3 style="margin-top:0">'+t[0]+'</h3><p class="muted" style="margin:0">'+t[1]+"<br>"+t[2]+"</p></div>"}).join("")+"</div>";
+}else if(setTab==="hours"){
+body='<div class="grid2"><div class="card"><h3 style="margin-top:0">Departments</h3>'+["Customer Support","Delivery Operations","Sales and Wholesale","Finance"].map(function(d,i){return '<div class="checkline"><span class="switch"><input type="checkbox" '+(i<3?"checked":"")+dis+'><i></i></span> '+d+"</div>"}).join("")+'</div><div class="card"><h3 style="margin-top:0">Office hours (EAT)</h3>'+[["Monday to Friday","8:00am to 6:00pm"],["Saturday","9:00am to 4:00pm"],["Sunday","Urgent delivery only"]].map(function(h){return '<div class="kv"><span>'+h[0]+"</span><b>"+h[1]+"</b></div>"}).join("")+'<div class="form-grid" style="margin-top:12px"><div class="field"><label>Opens</label><input type="time" value="08:00"'+dis+'></div><div class="field"><label>Closes</label><input type="time" value="18:00"'+dis+'></div></div><button class="btn sm"'+dis+' onclick="toast(\'Office hours saved. After hours replies will use these times.\')">Save hours</button></div></div>';
+}else if(setTab==="widget"){
+body='<div class="grid2"><div class="card"><h3 style="margin-top:0">Widget design</h3><div class="field"><label>Brand colour</label><input type="color" id="widget-color" value="'+S.settings.widgetColor+'"'+dis+' oninput="document.getElementById(\'widget-preview-head\').style.background=this.value"></div><div class="field"><label>Welcome message</label><input id="widget-welcome" value="Karibu. Chat with us here."'+dis+'></div><button class="btn sm"'+dis+' onclick="saveWidget()">Save design</button> <a class="btn ghost sm" href="widget.html">Open visitor widget demo</a></div><div class="card"><h3 style="margin-top:0">Preview</h3><div style="border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:320px"><div id="widget-preview-head" style="background:'+S.settings.widgetColor+';color:#fff;padding:14px"><b>'+esc(wsName())+'</b><br><span class="small">Typically replies in minutes</span></div><div style="padding:14px"><div class="bubble in">Karibu. Chat with us here.</div><p class="muted small">Pre-chat form, offline capture and bot replies included.</p></div></div></div></div>';
+}else if(setTab==="notify"){
+body='<div class="card"><h3 style="margin-top:0">Notifications</h3>'+[["notifyEmail","Email me on new assigned conversations"],["notifySound","Play a sound for urgent messages"],["notifyDigest","Daily digest at 8am EAT"]].map(function(n){return '<div class="checkline"><span class="switch"><input type="checkbox" '+(S.settings[n[0]]?"checked":"")+dis+' onchange="S.settings.'+n[0]+'=this.checked;save()"><i></i></span> '+n[1]+"</div>"}).join("")+'<p class="muted small">Preferences save instantly to this browser in the demo.</p></div>';
+}else if(setTab==="i18n"){
+var langs={en:"English",sw:"Kiswahili",so:"Somali"};
+body='<div class="card"><h3 style="margin-top:0">Translations</h3><div class="field"><label>Default customer language</label><select id="lang-sel"'+dis+">"+Object.keys(langs).map(function(k){return '<option value="'+k+'"'+(S.settings.lang===k?" selected":"")+">"+langs[k]+"</option>"}).join("")+'</select></div><table><thead><tr><th>String</th><th>English</th><th>Kiswahili</th></tr></thead><tbody><tr><td>Greeting</td><td>Karibu, how can we help?</td><td>Karibu, tunaweza kukusaidia vipi?</td></tr><tr><td>Offline</td><td>We are away, leave a message.</td><td>Hatupo kwa sasa, acha ujumbe.</td></tr><tr><td>Human handover</td><td>Connecting you to an agent.</td><td>Tunakuunganisha na mhudumu.</td></tr></tbody></table><button class="btn sm" style="margin-top:14px"'+dis+' onclick="S.settings.lang=document.getElementById(\'lang-sel\').value;save();toast(\'Default language saved.\')">Save language</button></div>';
+}else{
+body='<div class="card"><h3 style="margin-top:0">Channel connections</h3><p class="muted">Channels are simulated until API keys are connected. Paste provider keys here in a live deployment. Keys are never stored in this demo.</p>'+Object.keys(CHANNELS).map(function(k){return '<div class="kv" style="padding:10px 0;border-bottom:1px solid #edf2f1"><span>'+badge(k)+' '+CHANNELS[k].label+'</span><span class="pill pending">Simulated</span></div>'}).join("")+'<div class="field" style="margin-top:16px"><label>Provider API key (demo field, not stored)</label><input type="password" placeholder="Paste key in live deployment only"'+dis+'></div><button class="btn sm"'+dis+' onclick="toast(\'Demo only: no key was stored and channels stay simulated.\')">Connect channel</button></div>';
 }
-function priorityBadge(p) { return badge(p, "b-" + p.toLowerCase()); }
-function slaBadge(t) {
-  if (isBreached(t) && t.status !== "Resolved" && t.status !== "Closed") return badge(slaLabel(t), "b-breached");
-  if (t.status === "Resolved" || t.status === "Closed") return badge(slaLabel(t), isBreached(t) ? "b-soon" : "b-ok");
-  var left = slaDeadline(t) - Date.now();
-  return badge(slaLabel(t), left < 2 * HOUR ? "b-soon" : "b-ok");
+document.getElementById("pane-page").innerHTML=head+body;
 }
-function avatarHtml(user, size) {
-  if (!user) return '<span class="avatar" style="background:#475569">?</span>';
-  return '<span class="avatar" style="background:' + user.color + (size ? ";width:" + size + "px;height:" + size + "px" : "") + '" aria-hidden="true">' + initials(user.name) + "</span>";
-}
-function statsFor(list) {
-  var todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
-  var open = list.filter(function (t) { return t.status === "Open"; }).length;
-  var prog = list.filter(function (t) { return t.status === "In Progress"; }).length;
-  var resolvedToday = list.filter(function (t) { return t.resolvedAt && t.resolvedAt >= todayStart.getTime(); }).length;
-  var breached = list.filter(function (t) { return isBreached(t) && t.status !== "Resolved" && t.status !== "Closed"; }).length;
-  var done = list.filter(function (t) { return t.resolvedAt; });
-  var avg = done.length ? done.reduce(function (s, t) { return s + (t.resolvedAt - t.createdAt); }, 0) / done.length : 0;
-  return { open: open, prog: prog, resolvedToday: resolvedToday, breached: breached, avg: avg, total: list.length };
-}
-function barRows(counts, colors) {
-  var max = Math.max.apply(null, counts.map(function (c) { return c.value; }).concat([1]));
-  return counts.map(function (c, i) {
-    var pct = Math.round(c.value / max * 100);
-    return '<div class="bar-row"><span>' + esc(c.label) + '</span><div class="bar-track" role="img" aria-label="' +
-      esc(c.label) + ": " + c.value + '"><div class="bar-fill ' + (colors[i % colors.length] || "") +
-      '" style="width:' + pct + '%"></div></div><b>' + c.value + "</b></div>";
-  }).join("");
-}
-function countBy(list, keyFn, labels) {
-  return labels.map(function (label) {
-    return { label: label, value: list.filter(function (t) { return keyFn(t) === label; }).length };
-  });
-}
-function ticketRow(t) {
-  return '<tr class="clickable" tabindex="0" data-action="open-ticket" data-id="' + t.id + '" aria-label="Open ticket ' + esc(t.id) + '">' +
-    '<td><div class="ticket-title">' + esc(t.title) + '</div><div class="ticket-meta mono">' + esc(t.id) + " · " + esc(t.category) + " · " + esc(t.department) + "</div></td>" +
-    "<td>" + priorityBadge(t.priority) + "</td><td>" + statusBadge(t.status) + "</td>" +
-    "<td>" + esc(userName(t.assigneeId)) + '<div class="ticket-meta">for ' + esc(userName(t.requesterId)) + "</div></td>" +
-    "<td>" + slaBadge(t) + '<div class="ticket-meta">' + timeAgo(t.createdAt) + "</div></td></tr>";
-}
-function ticketTable(list, emptyMsg) {
-  if (!list.length) return '<div class="empty">' + esc(emptyMsg || "No tickets match.") + "</div>";
-  return '<div class="table-scroll"><table><thead><tr><th>Ticket</th><th>Priority</th><th>Status</th><th>Assignee</th><th>SLA</th></tr></thead><tbody>' +
-    list.map(ticketRow).join("") + "</tbody></table></div>";
-}
-
-function viewDashboard() {
-  var list = visibleTickets(), s = statsFor(list);
-  var recent = list.slice().sort(function (a, b) { return b.createdAt - a.createdAt; }).slice(0, 6);
-  var priCounts = countBy(list.filter(function (t) { return t.status === "Open" || t.status === "In Progress"; }),
-    function (t) { return t.priority; }, PRIORITIES);
-  var cards = [
-    { label: "Open", value: s.open, hint: "waiting to start", cls: "" },
-    { label: "In Progress", value: s.prog, hint: "being worked on", cls: "" },
-    { label: "Resolved Today", value: s.resolvedToday, hint: "since midnight", cls: "" },
-    { label: "SLA Breached", value: s.breached, hint: "needs attention now", cls: s.breached ? "alert" : "" },
-    { label: "Avg Resolution", value: s.avg ? fmtDuration(s.avg) : "n/a", hint: "across resolved tickets", cls: "" }
-  ].map(function (c) {
-    return '<div class="card stat-card ' + c.cls + '"><div class="label">' + c.label + '</div><div class="value">' +
-      c.value + '</div><div class="hint">' + c.hint + "</div></div>";
-  }).join("");
-  return '<section class="grid stats" aria-label="Key numbers">' + cards + "</section>" +
-    '<section class="grid cols-2" style="margin-top:16px">' +
-    '<div class="card"><div class="card-head"><h2>Recent tickets</h2><span class="spacer"></span>' +
-    '<button class="btn secondary small-btn" data-action="goto" data-view="tickets">View all</button></div>' +
-    ticketTable(recent, "No tickets yet. Create the first one.") + "</div>" +
-    '<div class="card"><h2>Active tickets by priority</h2>' +
-    barRows(priCounts, ["red", "amber", "", "violet"]) +
-    '<p class="muted small" style="margin-top:14px">SLA targets: Critical 4h, High 8h, Medium 24h, Low 72h from creation.</p>' +
-    '<button class="btn" data-action="new-ticket" style="margin-top:8px">+ New ticket</button></div></section>';
-}
-
-function optionsHtml(values, current, allLabel) {
-  var opts = allLabel ? ['<option value="All"' + (current === "All" ? " selected" : "") + ">" + allLabel + "</option>"] : [];
-  return opts.concat(values.map(function (v) {
-    return '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + ">" + esc(v) + "</option>";
-  })).join("");
-}
-function viewTickets() {
-  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
-  var list = visibleTickets().filter(function (t) {
-    var q = filters.q.toLowerCase();
-    var matchQ = !q || (t.title + " " + t.id + " " + t.description + " " + userName(t.requesterId)).toLowerCase().indexOf(q) > -1;
-    return matchQ &&
-      (filters.status === "All" || t.status === filters.status) &&
-      (filters.priority === "All" || t.priority === filters.priority) &&
-      (filters.category === "All" || t.category === filters.category) &&
-      (filters.assignee === "All" || t.assigneeId === filters.assignee);
-  }).sort(function (a, b) { return b.createdAt - a.createdAt; });
-  var assigneeOpts = '<option value="All"' + (filters.assignee === "All" ? " selected" : "") + ">All assignees</option>" +
-    staff.map(function (u) {
-      return '<option value="' + u.id + '"' + (filters.assignee === u.id ? " selected" : "") + ">" + esc(u.name) + "</option>";
-    }).join("");
-  return '<div class="card"><div class="toolbar">' +
-    '<div class="field search-field"><label for="f-q">Search</label><input type="search" id="f-q" placeholder="Title, ID, requester" value="' + esc(filters.q) + '"></div>' +
-    '<div class="field"><label for="f-status">Status</label><select id="f-status">' + optionsHtml(STATUSES, filters.status, "All statuses") + "</select></div>" +
-    '<div class="field"><label for="f-priority">Priority</label><select id="f-priority">' + optionsHtml(PRIORITIES, filters.priority, "All priorities") + "</select></div>" +
-    '<div class="field"><label for="f-category">Category</label><select id="f-category">' + optionsHtml(CATEGORIES, filters.category, "All categories") + "</select></div>" +
-    '<div class="field"><label for="f-assignee">Assignee</label><select id="f-assignee">' + assigneeOpts + "</select></div>" +
-    '<button class="btn" data-action="new-ticket">+ New ticket</button></div>' +
-    '<p class="muted small" aria-live="polite">Showing ' + list.length + " of " + visibleTickets().length + " tickets" +
-    (me().role === "Requester" ? " (your tickets only)" : "") + ".</p>" +
-    ticketTable(list, "No tickets match these filters. Try clearing the search.") + "</div>";
-}
-
-function warrantyBadge(asset) {
-  var days = Math.ceil((new Date(asset.warrantyExpiry + "T23:59:59").getTime() - Date.now()) / DAY);
-  if (days < 0) return badge("Warranty expired", "b-breached");
-  if (days <= 30) return badge("Expires in " + days + "d", "b-soon");
-  return badge("Warranty to " + asset.warrantyExpiry, "b-ok");
-}
-function viewAssets() {
-  var rows = state.assets.map(function (a) {
-    return "<tr><td><span class=\"mono\">" + esc(a.tag) + '</span><div class="ticket-meta">' + esc(a.serial) + "</div></td>" +
-      "<td><div class=\"ticket-title\">" + esc(a.model) + '</div><div class="ticket-meta">' + esc(a.type) + " · " + esc(a.department) + "</div></td>" +
-      "<td>" + esc(a.assignedTo ? userName(a.assignedTo) : "Unassigned") + "</td>" +
-      "<td>" + badge(a.status, a.status === "In Use" ? "b-ok" : a.status === "Under Repair" ? "b-soon" : "b-closed") + "</td>" +
-      "<td>" + warrantyBadge(a) + "</td>" +
-      '<td><button class="btn secondary small-btn" data-action="edit-asset" data-id="' + a.id + '">Edit</button></td></tr>';
-  }).join("");
-  var expiring = state.assets.filter(function (a) {
-    var days = (new Date(a.warrantyExpiry).getTime() - Date.now()) / DAY;
-    return days >= 0 && days <= 30;
-  }).length;
-  return '<div class="card"><div class="card-head"><h2>Asset register</h2><span class="muted small">' + state.assets.length +
-    " assets · " + expiring + ' warranties expiring within 30 days</span><span class="spacer"></span>' +
-    '<button class="btn" data-action="new-asset">+ Add asset</button></div>' +
-    '<div class="table-scroll"><table><thead><tr><th>Tag / Serial</th><th>Device</th><th>Assigned to</th><th>Status</th><th>Warranty</th><th></th></tr></thead><tbody>' +
-    rows + "</tbody></table></div></div>";
-}
-
-function viewKb() {
-  var q = kbQuery.toLowerCase();
-  var list = state.kb.filter(function (k) {
-    return !q || (k.title + " " + k.category + " " + k.body).toLowerCase().indexOf(q) > -1;
-  });
-  var cards = list.map(function (k) {
-    var excerpt = k.body.split("\n")[0];
-    return '<button class="card kb-card" data-action="open-kb" data-id="' + k.id + '">' + badge(k.category, "b-open") +
-      "<h3>" + esc(k.title) + "</h3><p>" + esc(excerpt.length > 130 ? excerpt.slice(0, 130) + "..." : excerpt) + "</p>" +
-      '<span class="kb-meta"><span>Helpful: ' + k.helpful + '</span><span>Read article</span></span></button>';
-  }).join("");
-  return '<div class="toolbar"><div class="field search-field"><label for="kb-q">Search articles</label>' +
-    '<input type="search" id="kb-q" placeholder="Try Wi-Fi, password, printer, VPN" value="' + esc(kbQuery) + '"></div></div>' +
-    (list.length ? '<section class="grid kb-grid">' + cards + "</section>"
-      : '<div class="card empty">No articles match that search. Raise a ticket and IT will help.</div>');
-}
-
-function viewReports() {
-  var list = visibleTickets();
-  var byCat = countBy(list, function (t) { return t.category; }, CATEGORIES);
-  var byDept = countBy(list, function (t) { return t.department; }, DEPARTMENTS);
-  var byStatus = countBy(list, function (t) { return t.status; }, STATUSES);
-  var done = list.filter(function (t) { return t.resolvedAt; });
-  var inSla = done.filter(function (t) { return !isBreached(t); }).length;
-  var compliance = done.length ? Math.round(inSla / done.length * 100) : 100;
-  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
-  var workload = staff.map(function (u) {
-    return { label: u.name.split(" ")[0] + " " + u.name.split(" ")[1][0] + ".",
-      value: list.filter(function (t) { return t.assigneeId === u.id && (t.status === "Open" || t.status === "In Progress"); }).length };
-  });
-  var total = Math.max(list.length, 1);
-  var colors = { "Open": "#38bdf8", "In Progress": "#a78bfa", "Resolved": "#34d399", "Closed": "#64748b" };
-  var acc = 0, segments = byStatus.map(function (s) {
-    var frac = s.value / total, start = acc; acc += frac;
-    return { label: s.label, value: s.value, start: start, frac: frac, color: colors[s.label] };
-  }).filter(function (s) { return s.value > 0; });
-  var r = 62, circ = 2 * Math.PI * r;
-  var donut = '<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Tickets by status chart">' +
-    '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#1e2c42" stroke-width="22"/>' +
-    segments.map(function (s) {
-      return '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="22" ' +
-        'stroke-dasharray="' + (s.frac * circ) + " " + circ + '" stroke-dashoffset="' + (-s.start * circ) +
-        '" transform="rotate(-90 80 80)"/>';
-    }).join("") +
-    '<text x="80" y="76" text-anchor="middle" fill="#e8eef7" font-size="26" font-weight="800">' + list.length + "</text>" +
-    '<text x="80" y="96" text-anchor="middle" fill="#94a6bd" font-size="11">tickets</text></svg>';
-  var legend = byStatus.map(function (s) {
-    return '<div><i style="background:' + colors[s.label] + '"></i>' + esc(s.label) + " · <b>" + s.value + "</b></div>";
-  }).join("");
-  return '<section class="grid cols-eq">' +
-    '<div class="card"><h2>Tickets by category</h2>' + barRows(byCat, ["", "violet", "amber", "green", "red"]) + "</div>" +
-    '<div class="card"><h2>Tickets by status</h2><div class="donut-wrap">' + donut + '<div class="legend">' + legend + "</div></div></div>" +
-    '<div class="card"><h2>Tickets by department</h2>' + barRows(byDept, ["green", "", "violet", "amber", "red"]) + "</div>" +
-    '<div class="card"><h2>SLA compliance</h2><div class="big-pct">' + compliance + '%</div>' +
-    '<p class="muted small">of resolved tickets finished inside their SLA target (' + inSla + " of " + done.length + ").</p>" +
-    '<div class="bar-track" style="margin-top:12px"><div class="bar-fill green" style="width:' + compliance + '%"></div></div>' +
-    "<h3 style=\"margin-top:24px\">Agent workload (active tickets)</h3>" + barRows(workload, ["violet", "", "amber"]) + "</div></section>";
-}
-
-function viewActivity() {
-  var items = state.activity.map(function (a) {
-    var actor = userById(a.actorId);
-    return '<div class="activity-item"><span class="act-dot" aria-hidden="true"></span><div><b>' +
-      esc(actor ? actor.name : "System") + "</b> " + esc(a.text) +
-      "<time>" + fmtDate(a.at) + " · " + timeAgo(a.at) + "</time></div></div>";
-  }).join("");
-  return '<div class="card"><h2>Activity log</h2>' +
-    (items || '<div class="empty">Nothing yet. Actions you take will appear here.</div>') + "</div>";
-}
-var VIEW_META = {
-  dashboard: { title: "Dashboard", sub: "Savanna Logistics · Thika and Nairobi sites", icon: "▦", label: "Dashboard" },
-  tickets: { title: "Tickets", sub: "Search, filter and work the queue", icon: "🎫", label: "Tickets" },
-  assets: { title: "Assets", sub: "Device register and warranty tracking", icon: "💻", label: "Assets" },
-  kb: { title: "Knowledge Base", sub: "Self help guides for staff", icon: "📚", label: "Knowledge Base" },
-  reports: { title: "Reports", sub: "Volumes, SLA compliance and workload", icon: "📊", label: "Reports" },
-  activity: { title: "Activity", sub: "Every change, with who and when", icon: "🕘", label: "Activity" }
-};
-
-function renderLogin() {
-  var s = statsFor(state.tickets);
-  var roles = [
-    { id: "u1", blurb: "Full access. Sees every ticket, reports, assets and settings.", tag: "Admin" },
-    { id: "u2", blurb: "Works the queue. Assigns, prioritises and resolves tickets.", tag: "Agent" },
-    { id: "u4", blurb: "Raises tickets and follows only her own requests.", tag: "Requester" }
-  ].map(function (r) {
-    var u = userById(r.id);
-    return '<button class="role-btn" data-action="login" data-id="' + u.id + '">' + avatarHtml(u) +
-      "<span><b>" + esc(u.name) + "</b><span>" + esc(u.title) + ", " + esc(u.dept) + ". " + r.blurb + "</span></span>" +
-      '<span class="role-tag">' + r.tag + "</span></button>";
-  }).join("");
-  document.getElementById("app").innerHTML =
-    '<main class="login-wrap"><section class="login-card" aria-label="SupportDesk sign in">' +
-    '<div class="login-hero"><div class="logo"><span class="logo-mark">S</span> SupportDesk</div>' +
-    "<h1>IT support that keeps the whole office moving.</h1>" +
-    "<p>Tickets with live SLA countdowns, an asset register with warranty alerts, a knowledge base staff actually use, and reports that show where support time goes.</p>" +
-    '<div class="hero-stats"><div><b>' + s.open + '</b><span>open tickets</span></div>' +
-    "<div><b>" + state.assets.length + '</b><span>tracked assets</span></div>' +
-    "<div><b>" + state.kb.length + '</b><span>help articles</span></div></div>' +
-    '<p class="login-note">Demo environment for Savanna Logistics, a fictional company in Thika and Nairobi. All names, tickets and devices are sample data stored only in your browser.</p></div>' +
-    '<div class="login-side"><span class="demo-pill">Demo mode</span><h2>Sign in with one click</h2>' +
-    '<p class="muted small">Pick a role to see how the system changes for each person. No password needed in demo mode.</p>' +
-    roles +
-    '<p class="login-note">Built by Stephen Kimanzi, React Native developer and IT support practitioner in Thika, Kenya.</p>' +
-    "</div></section></main>";
-}
-
-function render() {
-  var user = me();
-  if (!user) { renderLogin(); return; }
-  var unread = state.notifications.filter(function (n) { return !n.read; }).length;
-  var activeCount = visibleTickets().filter(function (t) { return t.status === "Open" || t.status === "In Progress"; }).length;
-  var nav = Object.keys(VIEW_META).map(function (key) {
-    var m = VIEW_META[key];
-    var count = key === "tickets" ? '<span class="nav-count">' + activeCount + "</span>" : "";
-    return '<button class="nav-btn' + (view === key ? " active" : "") + '" data-action="goto" data-view="' + key +
-      '" aria-current="' + (view === key ? "page" : "false") + '"><span class="nav-ico" aria-hidden="true">' + m.icon + "</span>" + m.label + count + "</button>";
-  }).join("");
-  var notifPanel = "";
-  if (showNotifs) {
-    notifPanel = '<div class="notif-panel" role="region" aria-label="Notifications"><h3>Notifications</h3>' +
-      (state.notifications.length ? state.notifications.slice(0, 10).map(function (n) {
-        return '<div class="notif-item">' + badge(n.kind, n.kind === "SLA" ? "b-critical" : "b-open") +
-          " " + esc(n.text) + "<time>" + timeAgo(n.at) + (n.read ? "" : " · unread") + "</time></div>";
-      }).join("") : '<div class="notif-item muted">No notifications.</div>') + "</div>";
-  }
-  var body = { dashboard: viewDashboard, tickets: viewTickets, assets: viewAssets, kb: viewKb,
-    reports: viewReports, activity: viewActivity }[view]();
-  document.getElementById("app").innerHTML =
-    '<div class="shell"><div id="scrim"></div>' +
-    '<aside class="sidebar" id="sidebar" aria-label="Main navigation">' +
-    '<div class="logo"><span class="logo-mark">S</span> SupportDesk</div>' + nav +
-    '<div class="side-foot"><div class="user-chip">' + avatarHtml(user) + "<div><b>" + esc(user.name) +
-    "</b><span>" + esc(user.role) + " · " + esc(user.dept) + "</span></div></div>" +
-    '<div class="side-actions"><button class="btn ghost small-btn" data-action="reset">Reset demo</button>' +
-    '<button class="btn secondary small-btn" data-action="logout">Log out</button></div></div></aside>' +
-    '<div class="main"><header class="topbar">' +
-    '<button class="hamburger" data-action="menu" aria-label="Open navigation menu" aria-expanded="false">☰</button>' +
-    "<div><h1>" + VIEW_META[view].title + '</h1><div class="sub">' + VIEW_META[view].sub + "</div></div>" +
-    '<div class="top-actions"><span class="demo-pill">Demo data</span>' +
-    '<div class="bell-wrap"><button class="bell" data-action="bell" aria-label="Notifications, ' + unread + ' unread" aria-expanded="' + showNotifs + '">🔔' +
-    (unread ? '<span class="bell-count">' + unread + "</span>" : "") + "</button>" + notifPanel + "</div>" +
-    '<button class="btn" data-action="new-ticket">+ <span class="btn-text">New ticket</span></button></div></header>' +
-    '<main class="content">' + body + "</main>" +
-    "<footer>SupportDesk demo. Savanna Logistics and all people, tickets and devices shown are fictional sample data, saved only in this browser (localStorage). " +
-    "Built by Stephen Kimanzi, React Native developer and IT support practitioner based in Thika, Kenya.</footer>" +
-    "</div></div>";
-  bindViewInputs();
-}
-
-function bindViewInputs() {
-  var q = document.getElementById("f-q");
-  if (q) q.addEventListener("input", function () { filters.q = q.value; refreshKeepingFocus("f-q"); });
-  [["f-status", "status"], ["f-priority", "priority"], ["f-category", "category"], ["f-assignee", "assignee"]]
-    .forEach(function (pair) {
-      var el = document.getElementById(pair[0]);
-      if (el) el.addEventListener("change", function () { filters[pair[1]] = el.value; render(); });
-    });
-  var kbq = document.getElementById("kb-q");
-  if (kbq) kbq.addEventListener("input", function () { kbQuery = kbq.value; refreshKeepingFocus("kb-q"); });
-}
-function refreshKeepingFocus(id) {
-  var el = document.getElementById(id);
-  var pos = el ? el.selectionStart : null;
-  render();
-  var next = document.getElementById(id);
-  if (next) { next.focus(); if (pos != null) next.setSelectionRange(pos, pos); }
-}
-
-function openModal(html, label) {
-  document.getElementById("modal-root").innerHTML =
-    '<div class="modal-backdrop" data-action="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="' +
-    esc(label || "Dialog") + '">' + html + "</div></div>";
-  var first = document.querySelector(".modal input, .modal select, .modal textarea, .modal button");
-  if (first) first.focus();
-}
-function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
-function modalHead(title, sub) {
-  return '<div class="modal-head"><div><h2>' + esc(title) + "</h2>" +
-    (sub ? '<div class="muted small" style="margin-top:4px">' + sub + "</div>" : "") +
-    '</div><button class="close-x" data-action="close-modal" aria-label="Close dialog">✕</button></div>';
-}
-
-function openTicket(id) {
-  var t = state.tickets.filter(function (x) { return x.id === id; })[0];
-  if (!t) return;
-  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
-  var canManage = isStaff();
-  var assigneeOpts = '<option value="">Unassigned</option>' + staff.map(function (u) {
-    return '<option value="' + u.id + '"' + (t.assigneeId === u.id ? " selected" : "") + ">" + esc(u.name) + "</option>";
-  }).join("");
-  var comments = t.comments.map(function (cm) {
-    var author = userById(cm.authorId);
-    return '<div class="comment">' + avatarHtml(author) + "<div><b>" + esc(author ? author.name : "Unknown") +
-      "</b> <time>" + fmtDate(cm.at) + " · " + timeAgo(cm.at) + "</time><p>" + esc(cm.text) + "</p></div></div>";
-  }).join("");
-  var manageFields = canManage
-    ? '<div class="field"><label for="t-status">Status</label><select id="t-status">' + optionsHtml(STATUSES, t.status) + "</select></div>" +
-      '<div class="field"><label for="t-priority">Priority</label><select id="t-priority">' + optionsHtml(PRIORITIES, t.priority) + "</select></div>" +
-      '<div class="field"><label for="t-assignee">Assignee</label><select id="t-assignee">' + assigneeOpts + "</select></div>"
-    : '<div class="field"><label for="t-status">Status</label><select id="t-status">' + optionsHtml(STATUSES, t.status) + "</select></div>" +
-      '<div class="field"><label>Priority</label><div>' + priorityBadge(t.priority) + ' <span class="muted small">(set by IT)</span></div></div>' +
-      '<div class="field"><label>Assignee</label><div>' + esc(userName(t.assigneeId)) + ' <span class="muted small">(set by IT)</span></div></div>';
-  openModal(
-    modalHead(t.title, '<span class="mono">' + esc(t.id) + "</span> · " + esc(t.category) + " · " + esc(t.department) +
-      " · raised by " + esc(userName(t.requesterId)) + " on " + fmtDate(t.createdAt)) +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + statusBadge(t.status) + priorityBadge(t.priority) + slaBadge(t) +
-    '<span class="badge b-closed">SLA target ' + SLA_HOURS[t.priority] + "h, due " + fmtDate(slaDeadline(t)) + "</span></div>" +
-    '<p style="line-height:1.65;color:#cbd8ea">' + esc(t.description) + "</p>" +
-    '<div class="detail-grid">' + manageFields + "</div>" +
-    "<h3 style=\"margin:18px 0 4px\">Comments (" + t.comments.length + ")</h3>" +
-    (comments || '<p class="muted small">No comments yet. Add the first update below.</p>') +
-    '<form id="comment-form" style="margin-top:16px"><div class="field"><label for="comment-text">Add a comment</label>' +
-    '<textarea id="comment-text" required placeholder="Write an update for everyone following this ticket"></textarea></div>' +
-    '<button class="btn" type="submit" style="margin-top:12px">Post comment</button></form>',
-    "Ticket " + t.id);
-  var statusSel = document.getElementById("t-status");
-  statusSel.addEventListener("change", function () {
-    var old = t.status; t.status = statusSel.value;
-    t.resolvedAt = (t.status === "Resolved" || t.status === "Closed") ? (t.resolvedAt || Date.now()) : null;
-    logActivity("changed " + t.id + " status from " + old + " to " + t.status);
-    notify("Update", t.id + " moved to " + t.status + " by " + me().name + ".");
-    save(); render(); openTicket(t.id); toast(t.id + " is now " + t.status);
-  });
-  if (canManage) {
-    document.getElementById("t-priority").addEventListener("change", function (e) {
-      var old = t.priority; t.priority = e.target.value;
-      logActivity("changed " + t.id + " priority from " + old + " to " + t.priority);
-      if (isBreached(t)) notify("SLA", "SLA breached on " + t.id + " " + t.title + ".");
-      save(); render(); openTicket(t.id); toast("Priority set to " + t.priority);
-    });
-    document.getElementById("t-assignee").addEventListener("change", function (e) {
-      t.assigneeId = e.target.value || null;
-      logActivity("assigned " + t.id + " to " + userName(t.assigneeId));
-      notify("Assignment", t.id + " was assigned to " + userName(t.assigneeId) + ".");
-      save(); render(); openTicket(t.id); toast("Assigned to " + userName(t.assigneeId));
-    });
-  }
-  document.getElementById("comment-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var text = document.getElementById("comment-text").value.trim();
-    if (!text) return;
-    t.comments.push({ id: uid("c"), authorId: me().id, at: Date.now(), text: text });
-    logActivity("commented on " + t.id + " " + t.title);
-    notify("Comment", me().name + " commented on " + t.id + " " + t.title + ".");
-    save(); render(); openTicket(t.id); toast("Comment posted");
-  });
-}
-
-function openNewTicket() {
-  var user = me();
-  openModal(modalHead("Create a ticket", "Tell IT what is happening. You will get an SLA target based on priority.") +
-    '<form id="ticket-form"><div class="form-grid">' +
-    '<div class="field full"><label for="n-title">Title</label><input type="text" id="n-title" required placeholder="Short summary, for example: Outlook will not open"></div>' +
-    '<div class="field"><label for="n-category">Category</label><select id="n-category">' + optionsHtml(CATEGORIES, "Hardware") + "</select></div>" +
-    '<div class="field"><label for="n-priority">Priority</label><select id="n-priority">' + optionsHtml(PRIORITIES, "Medium") + "</select></div>" +
-    '<div class="field"><label for="n-dept">Department</label><select id="n-dept">' + optionsHtml(DEPARTMENTS, user.dept) + "</select></div>" +
-    '<div class="field"><label>Requester</label><div style="padding:10px 0">' + esc(user.name) + ' <span class="muted small">(' + esc(user.role) + ")</span></div></div>" +
-    '<div class="field full"><label for="n-desc">Description</label><textarea id="n-desc" required placeholder="What were you doing, what error did you see, and who else is affected?"></textarea></div>' +
-    '</div><div style="display:flex;gap:10px;margin-top:18px"><button class="btn" type="submit">Create ticket</button>' +
-    '<button class="btn ghost" type="button" data-action="close-modal">Cancel</button></div></form>',
-    "Create a ticket");
-  document.getElementById("ticket-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var ticket = {
-      id: "SD-" + state.nextTicket++, title: document.getElementById("n-title").value.trim(),
-      category: document.getElementById("n-category").value, priority: document.getElementById("n-priority").value,
-      status: "Open", requesterId: me().id, assigneeId: null,
-      department: document.getElementById("n-dept").value, createdAt: Date.now(),
-      description: document.getElementById("n-desc").value.trim(), resolvedAt: null, comments: []
-    };
-    state.tickets.unshift(ticket);
-    logActivity("created ticket " + ticket.id + " " + ticket.title);
-    notify("New ticket", ticket.id + " " + ticket.title + " was raised by " + me().name + ".");
-    save(); closeModal(); view = "tickets"; render(); toast("Ticket " + ticket.id + " created");
-  });
-}
-
-function openAssetForm(asset) {
-  var isNew = !asset;
-  var a = asset || { tag: "SL-" + String(state.assets.length + 1).padStart(3, "0"), type: "Laptop", model: "",
-    serial: "", assignedTo: "", department: "IT", status: "In Store", warrantyExpiry: daysFromNow(365) };
-  var userOpts = '<option value="">Unassigned</option>' + state.users.map(function (u) {
-    return '<option value="' + u.id + '"' + (a.assignedTo === u.id ? " selected" : "") + ">" + esc(u.name) + " (" + esc(u.dept) + ")</option>";
-  }).join("");
-  openModal(modalHead(isNew ? "Add asset" : "Edit asset " + a.tag, "Keep the register accurate so warranty and assignment questions answer themselves.") +
-    '<form id="asset-form"><div class="form-grid">' +
-    '<div class="field"><label for="a-tag">Asset tag</label><input type="text" id="a-tag" required value="' + esc(a.tag) + '"></div>' +
-    '<div class="field"><label for="a-type">Type</label><select id="a-type">' + optionsHtml(ASSET_TYPES, a.type) + "</select></div>" +
-    '<div class="field"><label for="a-model">Model</label><input type="text" id="a-model" required value="' + esc(a.model) + '" placeholder="For example: HP EliteBook 840 G8"></div>' +
-    '<div class="field"><label for="a-serial">Serial number</label><input type="text" id="a-serial" required value="' + esc(a.serial) + '"></div>' +
-    '<div class="field"><label for="a-user">Assigned user</label><select id="a-user">' + userOpts + "</select></div>" +
-    '<div class="field"><label for="a-dept">Department</label><select id="a-dept">' + optionsHtml(DEPARTMENTS, a.department) + "</select></div>" +
-    '<div class="field"><label for="a-status">Status</label><select id="a-status">' + optionsHtml(ASSET_STATUSES, a.status) + "</select></div>" +
-    '<div class="field"><label for="a-warranty">Warranty expiry</label><input type="date" id="a-warranty" required value="' + esc(a.warrantyExpiry) + '"></div>' +
-    '</div><div style="display:flex;gap:10px;margin-top:18px"><button class="btn" type="submit">' + (isNew ? "Add asset" : "Save changes") + "</button>" +
-    '<button class="btn ghost" type="button" data-action="close-modal">Cancel</button></div></form>',
-    isNew ? "Add asset" : "Edit asset");
-  document.getElementById("asset-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var data = { tag: document.getElementById("a-tag").value.trim(), type: document.getElementById("a-type").value,
-      model: document.getElementById("a-model").value.trim(), serial: document.getElementById("a-serial").value.trim(),
-      assignedTo: document.getElementById("a-user").value, department: document.getElementById("a-dept").value,
-      status: document.getElementById("a-status").value, warrantyExpiry: document.getElementById("a-warranty").value };
-    if (isNew) {
-      data.id = uid("a"); state.assets.unshift(data);
-      logActivity("added asset " + data.tag + " " + data.model);
-      toast("Asset " + data.tag + " added");
-    } else {
-      var wasUser = asset.assignedTo;
-      Object.keys(data).forEach(function (k) { asset[k] = data[k]; });
-      logActivity("updated asset " + asset.tag + " " + asset.model +
-        (wasUser !== asset.assignedTo ? ", now assigned to " + userName(asset.assignedTo || null) : ""));
-      toast("Asset " + asset.tag + " saved");
-    }
-    save(); closeModal(); render();
-  });
-}
-
-function openKb(id) {
-  var k = state.kb.filter(function (x) { return x.id === id; })[0];
-  if (!k) return;
-  var paragraphs = k.body.split("\n\n").map(function (p) {
-    return '<p style="line-height:1.7;color:#cbd8ea;white-space:pre-line">' + esc(p) + "</p>";
-  }).join("");
-  openModal(modalHead(k.title, badge(k.category, "b-open")) + paragraphs +
-    '<div style="display:flex;gap:12px;align-items:center;margin-top:20px;border-top:1px solid var(--line);padding-top:16px">' +
-    '<span class="muted small">Was this helpful? <b id="kb-helpful-count">' + k.helpful + '</b> people said yes.</span>' +
-    '<button class="btn secondary small-btn" id="kb-helpful">Yes, helpful</button></div>',
-    k.title);
-  document.getElementById("kb-helpful").addEventListener("click", function () {
-    k.helpful++; save();
-    document.getElementById("kb-helpful-count").textContent = k.helpful;
-    toast("Thanks for the feedback");
-    if (view === "kb") render();
-  });
-}
-document.addEventListener("click", function (e) {
-  var el = e.target.closest("[data-action]");
-  if (!el) {
-    if (showNotifs && !e.target.closest(".bell-wrap")) { showNotifs = false; render(); }
-    return;
-  }
-  var action = el.getAttribute("data-action"), id = el.getAttribute("data-id");
-  if (action === "login") {
-    state.sessionUserId = id; view = "dashboard"; save(); render();
-    toast("Welcome, " + me().name.split(" ")[0] + " (" + me().role + " demo)");
-  } else if (action === "logout") {
-    state.sessionUserId = null; showNotifs = false; save(); render();
-  } else if (action === "reset") {
-    var keepSession = state.sessionUserId;
-    state = seedData(); state.sessionUserId = keepSession;
-    filters = { q: "", status: "All", priority: "All", category: "All", assignee: "All" };
-    kbQuery = ""; view = "dashboard"; save(); closeModal(); render(); toast("Demo data reset");
-  } else if (action === "goto") {
-    view = el.getAttribute("data-view"); showNotifs = false; render(); window.scrollTo(0, 0);
-  } else if (action === "menu") {
-    var sb = document.getElementById("sidebar"), scrim = document.getElementById("scrim");
-    var open = sb.classList.toggle("open");
-    el.setAttribute("aria-expanded", open);
-    scrim.className = open ? "scrim" : "";
-    scrim.onclick = function () { sb.classList.remove("open"); scrim.className = ""; };
-  } else if (action === "bell") {
-    showNotifs = !showNotifs;
-    if (showNotifs) { state.notifications.forEach(function (n) { n.read = true; }); save(); }
-    render();
-  } else if (action === "new-ticket") { openNewTicket(); }
-  else if (action === "open-ticket") { openTicket(id); }
-  else if (action === "new-asset") { openAssetForm(null); }
-  else if (action === "edit-asset") {
-    openAssetForm(state.assets.filter(function (a) { return a.id === id; })[0]);
-  } else if (action === "open-kb") { openKb(id); }
-  else if (action === "close-modal") { closeModal(); }
-  else if (action === "backdrop" && e.target === el) { closeModal(); }
-});
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") {
-    if (document.getElementById("modal-root").innerHTML) closeModal();
-    else if (showNotifs) { showNotifs = false; render(); }
-    var sb = document.getElementById("sidebar");
-    if (sb) sb.classList.remove("open");
-  }
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("tr.clickable")) {
-    e.preventDefault(); openTicket(e.target.getAttribute("data-id"));
-  }
-});
-render();
+function inviteUser(){if(guard())return;var e=document.getElementById("invite-email").value.trim();if(!e){toast("Enter an email to invite.");return}S.users.push({name:e.split("@")[0].replace(/[._]/g," "),role:document.getElementById("invite-role").value,team:"Support",status:"Invited"});save();renderSettings();toast("Invite sent to "+e+" (simulated).")}
+function saveWidget(){if(guard())return;S.settings.widgetColor=document.getElementById("widget-color").value;save();toast("Widget colour saved. Open the visitor widget to see the style.")}
+renderLanding();
 </script>
 </body>
 </html>

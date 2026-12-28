@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportDesk Pro Widget | Visitor chat demo</title>
+<meta name="description" content="Visitor pre-chat and offline widget demo for SupportDesk Pro. Simulated channel until API keys are connected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10232e;--teal:#0e7c7b;--teal2:#0a5f5e;--amber:#f2a93b;--bg:#eef4f2;--line:#dce6e3;--muted:#5d7280;--soft:#e8f3f1}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(760px 420px at 90% -10%,rgba(242,169,59,.28),transparent 60%),linear-gradient(155deg,#f4f8f7,var(--bg));color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid rgba(14,124,123,.35);outline-offset:2px}
+.wrap{max-width:1060px;margin:auto;padding:34px 20px 90px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:34px}.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;color:var(--ink);text-decoration:none}.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#14a39a);display:grid;place-items:center;color:#fff;position:relative}.mark:after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid #fff}.logo span{color:var(--teal)}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:#fff;border:1px solid transparent;font-weight:700;padding:11px 18px;border-radius:12px;text-decoration:none}.btn:hover{background:var(--teal2)}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn.sm{padding:7px 12px;font-size:.86rem;border-radius:9px}
+.grid{display:grid;grid-template-columns:1fr 390px;gap:44px;align-items:start}
+h1{font-family:Sora,sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:14px 0}.lead{color:#3d5563;line-height:1.7;font-size:1.06rem;max-width:34rem}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:800;color:var(--teal2)}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}.feat h3{margin:0 0 6px}.feat p{margin:0;color:var(--muted);line-height:1.6;font-size:.93rem}
+.note{background:#fff8ec;border:1px solid #f3d9a4;color:#7a5608;border-radius:12px;padding:13px 16px;line-height:1.55;font-size:.9rem;margin-top:18px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:700;color:var(--muted)}.seg button.on{background:var(--teal);color:#fff}
+.swatches{display:flex;gap:8px;align-items:center}.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sw.on{box-shadow:0 0 0 3px var(--ink)}
+/* Widget */
+.widget{background:#fff;border-radius:22px;box-shadow:0 28px 65px rgba(16,35,46,.22);overflow:hidden;border:1px solid var(--line);position:sticky;top:24px}
+.w-head{background:var(--brand,#0e7c7b);color:#fff;padding:19px 20px;transition:background .2s}.w-head h2{margin:0;font-family:Sora,sans-serif;font-size:1.2rem}.w-head p{margin:5px 0 0;color:rgba(255,255,255,.86);font-size:.88rem;line-height:1.5}
+.presence{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.8rem;font-weight:700}.presence i{width:9px;height:9px;border-radius:50%;background:#4ade80;display:inline-block}.presence.off i{background:#fbbf24}
+.avatars{display:flex;margin-left:auto}.avatars span{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#3a2703;display:grid;place-items:center;font-size:.68rem;font-weight:900;border:2px solid rgba(255,255,255,.7);margin-left:-7px}.avatars span:nth-child(2){background:#fff;color:var(--teal2)}.avatars span:nth-child(3){background:#123a42;color:#fff}
+.w-body{padding:18px;min-height:390px;display:flex;flex-direction:column}
+label{font-size:.8rem;font-weight:700;display:block;margin:0 0 5px}.field{margin-bottom:12px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 14px}.quick button{background:var(--soft);color:var(--teal2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:700;font-size:.8rem}
+.msgs{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:360px;padding-right:2px}
+.bubble{max-width:85%;padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5}.bubble.in{background:#eef3f2;border-bottom-left-radius:4px}.bubble.out{background:var(--brand,#0e7c7b);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.bubble.bot{background:#fff6e5;border:1px dashed var(--amber)}.who{font-size:.68rem;color:var(--muted);margin-top:3px}.out-wrap{align-self:flex-end;text-align:right}
+.composer{display:flex;gap:8px;border-top:1px solid var(--line);padding:13px 16px}.composer input{flex:1}.send{background:var(--brand,#0e7c7b);color:#fff;border:0;border-radius:11px;padding:0 16px;font-weight:800}
+.queue{background:var(--soft);border-radius:11px;padding:10px 12px;font-size:.84rem;color:var(--teal2);font-weight:600;margin-bottom:12px}
+.success{text-align:center;padding:28px 8px}.success .big{width:62px;height:62px;border-radius:50%;background:#e7f6ee;color:#14714d;display:grid;place-items:center;font-size:1.7rem;margin:auto}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.83rem}
+.launcher{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;border:0;background:var(--brand,#0e7c7b);color:#fff;font-size:1.5rem;box-shadow:0 16px 36px rgba(16,35,46,.3);z-index:20}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-weight:600;transition:.25s;z-index:30;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.widget{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="index.html"><span class="mark">S</span>SupportDesk<span>Pro</span></a>
+<span style="margin-left:auto;display:flex;gap:9px;flex-wrap:wrap"><a class="btn ghost sm" href="index.html">Back to site</a><a class="btn sm" href="index.html">Open agent console</a></span>
+</header>
+<div class="grid">
+<section>
+<span class="eyebrow">Visitor widget demo</span>
+<h1>Chat that starts before the first message.</h1>
+<p class="lead">This is the customer facing side of SupportDesk Pro. A short pre-chat form routes visitors to the right department, the bot answers common questions instantly, and an offline form captures the message when the team is away.</p>
+<div class="controls">
+<div class="seg" role="group" aria-label="Widget mode">
+<button id="mode-online" class="on" onclick="setMode('online')">Online, pre-chat</button>
+<button id="mode-offline" onclick="setMode('offline')">Offline form</button>
+</div>
+<div class="swatches" aria-label="Brand colour">
+<span class="small muted" style="font-weight:700">Brand colour</span>
+<button class="sw on" style="background:#0e7c7b" onclick="setBrand('#0e7c7b',this)" aria-label="Teal"></button>
+<button class="sw" style="background:#123a42" onclick="setBrand('#123a42',this)" aria-label="Deep navy"></button>
+<button class="sw" style="background:#b45309" onclick="setBrand('#b45309',this)" aria-label="Amber brown"></button>
+<button class="sw" style="background:#7c3aed" onclick="setBrand('#7c3aed',this)" aria-label="Violet"></button>
+</div>
+</div>
+<div class="feat"><h3>Pre-chat routing</h3><p>Name, contact and department are collected up front, so the agent opens the conversation with context instead of asking basic questions.</p></div>
+<div class="feat"><h3>Bot first, human fast</h3><p>Msaidizi answers tracking, prices and hours in English and Kiswahili. Asking for an agent hands the chat to a person with the full history attached.</p></div>
+<div class="feat"><h3>Offline capture</h3><p>Outside office hours the widget switches to a form, confirms receipt, and creates a ticket for the morning queue. Try the offline toggle above.</p></div>
+<div class="note"><b>Honest label:</b> this widget is a demo. The webchat channel is simulated until API keys are connected, and nothing you type leaves your browser.</div>
+</section>
+
+<aside class="widget" id="widget" aria-label="Chat widget demo">
+<div class="w-head" id="w-head">
+<h2 id="w-title">Savanna Logistics</h2>
+<p>Karibu. Ask about a parcel, delivery prices or opening hours.</p>
+<div class="presence" id="presence"><i></i><span id="presence-text">Team online, replies in minutes</span><span class="avatars"><span>AO</span><span>BM</span><span>ZN</span></span></div>
+</div>
+
+<div class="w-body" id="pane-prechat">
+<div class="queue">You are number 1 in the queue. Average first reply today is 4 minutes.</div>
+<div class="field"><label>Your name</label><input id="v-name" value="Wanjiru Kamau"></div>
+<div class="field"><label>Email or phone</label><input id="v-contact" value="wanjiru.k@example.co.ke"></div>
+<div class="field"><label>Department</label><select id="v-dept"><option>Customer Support</option><option>Delivery Operations</option><option>Sales and Wholesale</option><option>Finance</option></select></div>
+<div class="field"><label>How can we help?</label><textarea id="v-first" rows="3" placeholder="e.g. My parcel to Thika was due at noon">My parcel to Thika was due at noon, has the rider left Ruiru?</textarea></div>
+<label>Popular questions</label>
+<div class="quick">
+<button onclick="quickAsk('Where is my parcel?')">Track my parcel</button>
+<button onclick="quickAsk('Bei ya delivery to Kisumu ni ngapi?')">Delivery prices</button>
+<button onclick="quickAsk('Are you open on Sunday?')">Opening hours</button>
+<button onclick="quickAsk('I want to talk to an agent')">Talk to a human</button>
+</div>
+<button class="btn" style="justify-content:center" onclick="startChat()">Start chat</button>
+<p class="muted small" style="text-align:center">Simulated webchat. No message leaves this browser.</p>
+</div>
+
+<div class="hidden" id="pane-chat">
+<div class="w-body" style="padding-bottom:6px"><div class="msgs" id="msgs"></div></div>
+<div class="composer"><input id="chat-input" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">Send</button></div>
+<div style="padding:0 16px 14px;display:flex;gap:8px"><button class="btn ghost sm" onclick="requestHuman()">Request human agent</button><button class="btn ghost sm" onclick="endChat()">End chat</button></div>
+</div>
+
+<div class="w-body hidden" id="pane-offline">
+<div class="queue" style="background:#fff6e5;color:#7a5608">We are away right now. Office hours are Monday to Saturday, 8am to 6pm EAT.</div>
+<div class="field"><label>Your name</label><input id="o-name" placeholder="Full name"></div>
+<div class="field"><label>Email or phone</label><input id="o-contact" placeholder="So we can reply to you"></div>
+<div class="field"><label>Department</label><select id="o-dept"><option>Customer Support</option><option>Delivery Operations</option><option>Sales and Wholesale</option><option>Finance</option></select></div>
+<div class="field"><label>Your message</label><textarea id="o-msg" rows="4" placeholder="Tell us what you need and we will reply when we open."></textarea></div>
+<button class="btn" style="justify-content:center" onclick="submitOffline()">Leave message</button>
+<p class="muted small" style="text-align:center">Creates a ticket for the morning queue in the full product.</p>
+</div>
+
+<div class="w-body hidden" id="pane-done">
+<div class="success"><div class="big">✓</div><h3>Asante, message received</h3><p class="muted" id="done-text">We will reply as soon as the team is back.</p><button class="btn ghost sm" onclick="setMode('online')">Back to chat</button></div>
+</div>
+</aside>
+</div>
+</div>
+<button class="launcher" id="launcher" onclick="focusWidget()" aria-label="Open chat">💬</button>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var brand="#0e7c7b",visitor="Wanjiru Kamau",human=false;
+try{var saved=JSON.parse(localStorage.getItem("sdp_v1"));if(saved&&saved.settings&&saved.settings.widgetColor){brand=saved.settings.widgetColor;document.documentElement.style.setProperty("--brand",brand)}}catch(e){}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show")},2600)}
+function show(id){["pane-prechat","pane-chat","pane-offline","pane-done"].forEach(function(p){document.getElementById(p).classList.toggle("hidden",p!==id)})}
+function setMode(mode){
+document.getElementById("mode-online").classList.toggle("on",mode==="online");
+document.getElementById("mode-offline").classList.toggle("on",mode==="offline");
+var pres=document.getElementById("presence");
+if(mode==="offline"){pres.classList.add("off");document.getElementById("presence-text").textContent="Team away, leave a message";show("pane-offline")}
+else{pres.classList.remove("off");document.getElementById("presence-text").textContent="Team online, replies in minutes";show("pane-prechat")}
+}
+function setBrand(color,btn){brand=color;document.documentElement.style.setProperty("--brand",color);document.querySelectorAll(".sw").forEach(function(s){s.classList.remove("on")});btn.classList.add("on");toast("Widget brand colour updated. Admins set this in Settings.")}
+function focusWidget(){document.getElementById("widget").scrollIntoView({behavior:"smooth",block:"center"});var i=document.getElementById("chat-input");if(!document.getElementById("pane-chat").classList.contains("hidden"))i.focus()}
+function addMsg(text,cls,who){
+var msgs=document.getElementById("msgs");
+var wrap=document.createElement("div");if(cls==="out")wrap.className="out-wrap";
+wrap.innerHTML='<div class="bubble '+cls+'">'+esc(text)+'</div><div class="who">'+esc(who)+"</div>";
+msgs.appendChild(wrap);msgs.scrollTop=msgs.scrollHeight;
+}
+function botReply(text){
+var t=text.toLowerCase();
+if(human)return "Achieng here, I have taken over from the bot. I can see your full chat history, let me check that for you now.";
+if(t.indexOf("agent")>=0||t.indexOf("human")>=0||t.indexOf("mtu")>=0){human=true;return "Sawa, connecting you to an agent now. Achieng from Customer Support is joining this chat."}
+if(t.indexOf("parcel")>=0||t.indexOf("mzigo")>=0||t.indexOf("rider")>=0||t.indexOf("thika")>=0)return "Karibu "+visitor.split(" ")[0]+". Your parcel is with rider Kevin, currently near Juja and about 25 minutes from Thika town. He will call when he is close.";
+if(t.indexOf("bei")>=0||t.indexOf("price")>=0||t.indexOf("kisumu")>=0||t.indexOf("delivery")>=0)return "Delivery is KES 250 within Nairobi and Thika, KES 450 to Nakuru and Eldoret, and KES 600 to Kisumu and Mombasa. Same day cutoff is 11am.";
+if(t.indexOf("sunday")>=0||t.indexOf("open")>=0||t.indexOf("hours")>=0||t.indexOf("saa")>=0)return "We are open Monday to Saturday, 8am to 6pm East Africa Time. Sunday cover is for urgent delivery issues only.";
+if(t.indexOf("return")>=0||t.indexOf("damaged")>=0||t.indexOf("haribika")>=0)return "Damaged items are collected free within 7 days, and a replacement rides with the pickup where stock allows.";
+if(t.indexOf("asante")>=0||t.indexOf("thank")>=0)return "Karibu sana. Anything else I can help with today?";
+return "Karibu. I can help with parcel tracking, delivery prices and opening hours, or type agent for a human.";
+}
+function startChat(){
+visitor=document.getElementById("v-name").value.trim()||"Visitor";
+var contact=document.getElementById("v-contact").value.trim();
+var dept=document.getElementById("v-dept").value;
+var first=document.getElementById("v-first").value.trim();
+if(!contact){toast("Add an email or phone so the team can follow up.");return}
+human=false;show("pane-chat");
+document.getElementById("msgs").innerHTML="";
+addMsg("Karibu "+visitor.split(" ")[0]+", you are through to "+dept+". Msaidizi bot is here first, and a human can take over anytime.","bot","Msaidizi · Chatbot");
+if(first){addMsg(first,"out",visitor);setTimeout(function(){addMsg(botReply(first),human?"in":"bot",human?"Achieng Odhiambo · Agent":"Msaidizi · Chatbot")},650)}
+document.getElementById("chat-input").focus();
+}
+function quickAsk(q){document.getElementById("v-first").value=q;startChat()}
+function sendMsg(){
+var el=document.getElementById("chat-input"),t=el.value.trim();if(!t)return;
+addMsg(t,"out",visitor);el.value="";
+setTimeout(function(){addMsg(botReply(t),human?"in":"bot",human?"Achieng Odhiambo · Agent":"Msaidizi · Chatbot")},650);
+}
+function requestHuman(){if(human){toast("A human agent is already in this chat.");return}human=true;addMsg("Connecting you to an agent. Achieng from Customer Support has joined and can see this conversation.","in","Achieng Odhiambo · Agent")}
+function endChat(){show("pane-done");document.getElementById("done-text").textContent="Asante for chatting, "+visitor.split(" ")[0]+". A transcript would be emailed to you in the live product.";human=false}
+function submitOffline(){
+var name=document.getElementById("o-name").value.trim(),contact=document.getElementById("o-contact").value.trim(),msg=document.getElementById("o-msg").value.trim();
+if(!name||!contact||!msg){toast("Please add your name, contact and message.");return}
+show("pane-done");
+document.getElementById("done-text").textContent="Asante "+name.split(" ")[0]+". Your message for "+document.getElementById("o-dept").value+" is queued and the team will reply to "+contact+" when the office opens at 8am EAT.";
+}
+</script>
+</body>
+</html>
