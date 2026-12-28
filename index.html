@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportDesk | IT Helpdesk Demo</title>
+<meta name="description" content="SupportDesk is a working IT helpdesk demo with tickets, SLA tracking, assets, a knowledge base, reports and an activity log. Fictional demo data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1017; --bg2:#0f1622; --panel:#131c2b; --panel2:#172336; --line:#24344d;
+  --text:#e8eef7; --muted:#94a6bd; --faint:#6b7f99;
+  --accent:#2dd4bf; --accent2:#38bdf8; --amber:#fbbf24; --red:#f87171; --green:#34d399; --violet:#a78bfa;
+  --radius:14px; --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1100px 550px at 85% -10%,rgba(56,189,248,.14),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(45,212,191,.10),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent2)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.muted{color:var(--muted)} .small{font-size:.82rem} .hidden{display:none!important}
+
+/* Login */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.login-card{width:min(980px,100%);display:grid;grid-template-columns:1.15fr 1fr;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.login-hero{padding:42px 40px;background:linear-gradient(150deg,rgba(45,212,191,.16),rgba(56,189,248,.06) 55%,transparent);border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06231f;font-weight:800;font-size:1.1rem;flex:none}
+.login-hero h1{font-size:2.15rem;line-height:1.12;margin:26px 0 12px;letter-spacing:-.03em}
+.login-hero p{color:var(--muted);line-height:1.6;margin:0 0 20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.hero-stats div{background:rgba(11,16,23,.55);border:1px solid var(--line);border-radius:12px;padding:12px}
+.hero-stats b{display:block;font-size:1.25rem}
+.hero-stats span{color:var(--muted);font-size:.75rem}
+.login-side{padding:38px 34px}
+.demo-pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(251,191,36,.5);color:var(--amber);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.login-side h2{margin:14px 0 6px;font-size:1.3rem}
+.role-btn{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:12px;color:var(--text);transition:border-color .15s,transform .15s}
+.role-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;color:#08131d}
+.role-btn b{display:block}
+.role-btn span{color:var(--muted);font-size:.83rem;line-height:1.45;display:block}
+.role-tag{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(45,212,191,.14);color:var(--accent);flex:none}
+.login-note{margin-top:20px;color:var(--faint);font-size:.8rem;line-height:1.55}
+
+/* App shell */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:rgba(13,20,32,.92);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;z-index:40}
+.sidebar .logo{padding:2px 8px 16px;font-size:1.15rem}
+.sidebar .logo-mark{width:36px;height:36px;border-radius:10px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:11px 12px;border-radius:10px;font-weight:600;font-size:.93rem}
+.nav-btn:hover{background:var(--panel);color:var(--text)}
+.nav-btn.active{background:linear-gradient(90deg,rgba(45,212,191,.18),rgba(56,189,248,.10));color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.nav-ico{width:20px;text-align:center;flex:none}
+.nav-count{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 8px;border-radius:999px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.user-chip{display:flex;gap:10px;align-items:center;padding:6px 8px}
+.user-chip .avatar{width:36px;height:36px;font-size:.8rem}
+.user-chip b{font-size:.88rem;display:block}
+.user-chip span{font-size:.75rem;color:var(--muted)}
+.side-actions{display:flex;gap:8px;margin-top:10px}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px 26px;background:rgba(11,16,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:1.25rem;margin:0;letter-spacing:-.02em}
+.topbar .sub{color:var(--muted);font-size:.82rem;margin-top:2px}
+.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.content{padding:24px 26px 10px;max-width:1280px;width:100%;margin:0 auto}
+footer{padding:18px 26px 30px;color:var(--faint);font-size:.78rem;max-width:1280px;margin:0 auto;width:100%;line-height:1.6}
+.hamburger{display:none;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;width:40px;height:40px;font-size:1.1rem}
+.scrim{display:none}
+
+/* Components */
+.btn{background:linear-gradient(135deg,var(--accent),#22b8a6);color:#052e2a;border:0;font-weight:700;padding:10px 16px;border-radius:10px;font-size:.9rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.ghost{background:none;color:var(--muted);border:1px solid var(--line)}
+.btn.small-btn{padding:7px 12px;font-size:.82rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bell-wrap{position:relative}
+.bell{background:var(--panel);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:10px;font-size:1.05rem;position:relative}
+.bell-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:#2b0606;font-size:.68rem;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.notif-panel{position:absolute;right:0;top:50px;width:min(360px,88vw);background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:60}
+.notif-panel h3{margin:8px 10px;font-size:.92rem}
+.notif-item{padding:10px;border-radius:10px;border-top:1px solid var(--line);font-size:.85rem;line-height:1.45}
+.notif-item:first-of-type{border-top:0}
+.notif-item time{color:var(--faint);font-size:.74rem;display:block;margin-top:3px}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(5,1fr)}
+.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat-card .label{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.stat-card .value{font-size:2rem;font-weight:800;margin:6px 0 2px;letter-spacing:-.03em}
+.stat-card .hint{color:var(--faint);font-size:.8rem}
+.stat-card.alert .value{color:var(--red)}
+.cols-2{grid-template-columns:1.6fr 1fr}
+.cols-eq{grid-template-columns:1fr 1fr}
+.card h2,.card h3{margin:0 0 14px;font-size:1.02rem}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-head h2,.card-head h3{margin:0}
+.card-head .spacer{margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;color:var(--faint);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid rgba(36,52,77,.6);vertical-align:top}
+tbody tr{transition:background .12s}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover{background:rgba(56,189,248,.06)}
+.ticket-title{font-weight:600}
+.ticket-meta{color:var(--faint);font-size:.78rem;margin-top:2px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.b-open{background:rgba(56,189,248,.15);color:var(--accent2)}
+.b-progress{background:rgba(167,139,250,.16);color:var(--violet)}
+.b-resolved{background:rgba(52,211,153,.15);color:var(--green)}
+.b-closed{background:rgba(148,166,189,.15);color:var(--muted)}
+.b-critical{background:rgba(248,113,113,.16);color:var(--red)}
+.b-high{background:rgba(251,191,36,.15);color:var(--amber)}
+.b-medium{background:rgba(56,189,248,.13);color:var(--accent2)}
+.b-low{background:rgba(148,166,189,.14);color:var(--muted)}
+.b-breached{background:var(--red);color:#2b0606}
+.b-soon{background:rgba(251,191,36,.16);color:var(--amber);border-color:rgba(251,191,36,.4)}
+.b-ok{background:rgba(52,211,153,.13);color:var(--green)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:10px 0;font-size:.86rem}
+.bar-track{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));min-width:2px;transition:width .4s}
+.bar-fill.red{background:linear-gradient(90deg,#ef4444,var(--red))}
+.bar-fill.amber{background:linear-gradient(90deg,#f59e0b,var(--amber))}
+.bar-fill.violet{background:linear-gradient(90deg,#8b5cf6,var(--violet))}
+.bar-fill.green{background:linear-gradient(90deg,#10b981,var(--green))}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+input[type="search"],input[type="text"],input[type="date"],select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:.92rem}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{resize:vertical;min-height:96px;width:100%}
+.search-field{flex:1 1 220px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted)}
+.kb-grid{grid-template-columns:repeat(3,1fr)}
+.kb-card{text-align:left;width:100%;color:var(--text);cursor:pointer}
+.kb-card:hover{border-color:var(--accent)}
+.kb-card h3{margin:10px 0 8px;font-size:1rem;line-height:1.35}
+.kb-card p{color:var(--muted);font-size:.87rem;line-height:1.55;margin:0}
+.kb-meta{display:flex;gap:12px;color:var(--faint);font-size:.78rem;margin-top:14px}
+.activity-item{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(36,52,77,.6);font-size:.9rem;line-height:1.5}
+.activity-item:last-child{border-bottom:0}
+.act-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+.activity-item time{color:var(--faint);font-size:.76rem;display:block}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.legend{font-size:.86rem;line-height:2}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.big-pct{font-size:2.6rem;font-weight:800;letter-spacing:-.03em}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,8,14,.72);backdrop-filter:blur(3px);z-index:80;display:grid;place-items:center;padding:16px}
+.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px}
+.modal-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.modal-head h2{margin:0;font-size:1.25rem;line-height:1.3}
+.close-x{margin-left:auto;background:var(--bg2);border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:10px;flex:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.form-grid .full{grid-column:1/-1}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.detail-grid .field select{width:100%}
+.comment{display:flex;gap:12px;padding:13px 0;border-top:1px solid rgba(36,52,77,.7)}
+.comment .avatar{width:34px;height:34px;font-size:.72rem}
+.comment p{margin:3px 0 0;color:#cbd8ea;line-height:1.55;font-size:.92rem}
+.comment time{color:var(--faint);font-size:.74rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:100;font-size:.9rem;font-weight:600}
+
+@media (max-width:1080px){.stats{grid-template-columns:repeat(3,1fr)}.kb-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;width:262px;transform:translateX(-105%);transition:transform .22s}
+  .sidebar.open{transform:none;box-shadow:var(--shadow)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(4,8,14,.6);z-index:35}
+  .hamburger{display:grid;place-items:center}
+  .login-card{grid-template-columns:1fr}
+  .login-hero{border-right:0;border-bottom:1px solid var(--line);padding:30px 26px}
+  .login-side{padding:26px}
+  .cols-2,.cols-eq{grid-template-columns:1fr}
+  .content{padding:18px 14px 6px}
+  .topbar{padding:12px 14px}
+  .table-scroll{overflow-x:auto}
+  table{min-width:620px}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .kb-grid{grid-template-columns:1fr}
+  .form-grid,.detail-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .topbar .sub{display:none}
+  .btn .btn-text{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<noscript><p style="padding:24px">SupportDesk needs JavaScript enabled to run this demo.</p></noscript>
+<script>
+"use strict";
+/* SupportDesk demo. Fictional data, stored only in your browser. */
+var SLA_HOURS = { Critical: 4, High: 8, Medium: 24, Low: 72 };
+var STATUSES = ["Open", "In Progress", "Resolved", "Closed"];
+var PRIORITIES = ["Critical", "High", "Medium", "Low"];
+var CATEGORIES = ["Hardware", "Network", "Software", "Email and Accounts", "Telephony", "Security", "Facilities IT"];
+var DEPARTMENTS = ["Finance", "HR", "Operations", "Sales", "Warehouse", "IT"];
+var ASSET_TYPES = ["Laptop", "Desktop", "Printer", "Phone", "Network", "POS Terminal", "Camera", "Monitor"];
+var ASSET_STATUSES = ["In Use", "In Store", "Under Repair", "Retired"];
+var STORAGE_KEY = "supportdesk-v1";
+var HOUR = 3600000, DAY = 86400000;
+
+function hoursAgo(h) { return Date.now() - h * HOUR; }
+function daysFromNow(d) { return new Date(Date.now() + d * DAY).toISOString().slice(0, 10); }
+function uid(prefix) { return prefix + Math.random().toString(36).slice(2, 8); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function seedData() {
+  var users = [
+    { id: "u1", name: "Wanjiru Kamau", role: "Admin", dept: "IT", title: "IT Lead", color: "#2dd4bf" },
+    { id: "u2", name: "Brian Otieno", role: "Agent", dept: "IT", title: "IT Support Officer", color: "#38bdf8" },
+    { id: "u3", name: "Faith Achieng", role: "Agent", dept: "IT", title: "Systems Support Technician", color: "#a78bfa" },
+    { id: "u4", name: "Grace Mwangi", role: "Requester", dept: "Finance", title: "Accounts Assistant", color: "#fbbf24" },
+    { id: "u5", name: "Peter Njeri", role: "Requester", dept: "Warehouse", title: "Warehouse Supervisor", color: "#34d399" },
+    { id: "u6", name: "Kevin Kiprop", role: "Requester", dept: "Sales", title: "Sales Representative", color: "#f87171" },
+    { id: "u7", name: "Mary Mutua", role: "Requester", dept: "HR", title: "HR Officer", color: "#f9a8d4" },
+    { id: "u8", name: "Daniel Chebet", role: "Requester", dept: "Operations", title: "Operations Coordinator", color: "#93c5fd" }
+  ];
+  function t(id, title, cat, pri, status, req, asg, dept, createdH, desc, resolvedH, comments) {
+    return { id: id, title: title, category: cat, priority: pri, status: status, requesterId: req,
+      assigneeId: asg, department: dept, createdAt: hoursAgo(createdH), description: desc,
+      resolvedAt: resolvedH == null ? null : hoursAgo(resolvedH), comments: comments || [] };
+  }
+  function c(author, h, text) { return { id: uid("c"), authorId: author, at: hoursAgo(h), text: text }; }
+  var tickets = [
+    t("SD-1041", "Finance printer jamming on every second page", "Hardware", "High", "In Progress", "u4", "u2", "Finance", 6,
+      "The shared printer near the Finance desks jams constantly and month end reports are due today. Paper tray 2 seems to be the problem.", null,
+      [c("u2", 5, "Checked the rollers and cleaned tray 2. Test prints are running now, please confirm from your side."),
+       c("u4", 4.5, "First five pages printed fine. Will update after the full report run.")]),
+    t("SD-1040", "Wi-Fi dropping in the Warehouse office", "Network", "Critical", "Open", "u5", "u3", "Warehouse", 7,
+      "Warehouse scanners and laptops keep losing Wi-Fi since early morning. Dispatch notes cannot sync and the queue is building up.", null,
+      [c("u3", 6, "Access point shows repeated restarts in the controller. Heading to the Warehouse with a spare unit.")]),
+    t("SD-1039", "New laptop setup for HR officer", "Hardware", "Medium", "Open", "u7", "u2", "HR", 20,
+      "Please set up the new laptop with email, shared drive access and the HR folder permissions before Monday onboarding.", null, []),
+    t("SD-1038", "VoIP phone at reception has no dial tone", "Telephony", "High", "In Progress", "u7", "u3", "HR", 3,
+      "Reception phone shows registered but there is no dial tone on outgoing calls. Incoming calls ring through fine.", null,
+      [c("u3", 2, "Swapped the handset cable and reprovisioned the extension. Testing outbound calls with the provider.")]),
+    t("SD-1037", "Outlook asking for password every hour", "Email and Accounts", "Medium", "Open", "u6", "u2", "Sales", 18,
+      "Outlook keeps prompting for my password and sometimes locks the account. Webmail works without any issue.", null, []),
+    t("SD-1036", "VPN access needed for Nairobi site visit", "Security", "High", "Resolved", "u8", "u1", "Operations", 26,
+      "Requesting VPN access for the Nairobi depot visit so I can reach the inventory system from site.", 20,
+      [c("u1", 21, "VPN profile created and MFA enrolled. Test connection from the depot network before you travel."),
+       c("u8", 20, "Connected successfully. Thank you.")]),
+    t("SD-1035", "POS terminal at dispatch desk freezing", "Hardware", "Critical", "In Progress", "u5", "u2", "Warehouse", 2,
+      "Dispatch POS freezes after every few transactions and needs a restart. Deliveries are backing up at the gate.", null,
+      [c("u2", 1.5, "Cleared the print queue and updated the terminal software. Monitoring the next hour of transactions.")]),
+    t("SD-1034", "CCTV camera 4 offline at main gate", "Security", "Medium", "Open", "u8", "u3", "Operations", 20,
+      "Gate camera 4 has been offline since yesterday. The other cameras on the same recorder are working.", null, []),
+    t("SD-1033", "Structured cabling for two new Sales desks", "Facilities IT", "Low", "Open", "u6", "u3", "Sales", 60,
+      "Two new desks in Sales need network points, patch leads and labelling back to the cabinet on the first floor.", null, []),
+    t("SD-1032", "Laptop battery swelling, needs urgent swap", "Hardware", "Critical", "Resolved", "u4", "u2", "Finance", 9,
+      "My laptop battery has swollen and the base is lifting. I have switched it off and unplugged it as advised.", 5,
+      [c("u2", 7, "Collected the laptop and issued a loan unit with your files restored."),
+       c("u4", 5, "Loan laptop is working well. Closing this from my side.")]),
+    t("SD-1031", "Shared drive permissions for Finance team", "Email and Accounts", "Medium", "Resolved", "u4", "u1", "Finance", 55,
+      "Two new Finance staff need access to the invoices folder, read and write. Manager approval attached in email.", 48, []),
+    t("SD-1030", "Slow logins on Warehouse desktops", "Software", "Low", "Closed", "u5", "u3", "Warehouse", 150,
+      "Warehouse desktops take almost ten minutes to reach the desktop after login, mostly in the morning.", 120,
+      [c("u3", 122, "Removed stale startup items and rebuilt the profiles. Login time is back under two minutes.")]),
+    t("SD-1029", "Email signature update for Sales team", "Software", "Low", "Resolved", "u6", "u2", "Sales", 18,
+      "Please update the Sales email signature with the new Thika office phone number.", 26, []),
+    t("SD-1028", "Internet slow at Nairobi depot in the afternoons", "Network", "High", "Open", "u8", null, "Operations", 12,
+      "Depot internet slows to a crawl every afternoon. Video calls drop and the inventory system times out.", null, [])
+  ];
+  /* Keep one resolution dated today so the dashboard stat is live at any hour. */
+  var startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+  var resolvedTodayAt = Math.max(startOfToday.getTime() + 60000, Date.now() - 45 * 60000);
+  tickets.forEach(function (tk) {
+    if (tk.id === "SD-1032") {
+      tk.resolvedAt = resolvedTodayAt;
+      tk.createdAt = resolvedTodayAt - 2 * HOUR;
+      tk.comments[0].at = resolvedTodayAt - 80 * 60000;
+      tk.comments[1].at = resolvedTodayAt;
+    }
+  });
+  function a(id, tag, type, model, serial, user, dept, status, warrantyDays) {
+    return { id: id, tag: tag, type: type, model: model, serial: serial, assignedTo: user,
+      department: dept, status: status, warrantyExpiry: daysFromNow(warrantyDays) };
+  }
+  var assets = [
+    a("a1", "SL-LT-001", "Laptop", "HP EliteBook 840 G8", "5CG2214KLM", "u4", "Finance", "In Use", 210),
+    a("a2", "SL-LT-002", "Laptop", "Lenovo ThinkPad T14", "PF3X8Q2A", "u7", "HR", "In Use", 18),
+    a("a3", "SL-LT-003", "Laptop", "Dell Latitude 5420", "8KQ2M93", "u6", "Sales", "In Use", 340),
+    a("a4", "SL-LT-004", "Laptop", "HP ProBook 450 G9", "5CD3098TUV", "u8", "Operations", "In Use", 95),
+    a("a5", "SL-PR-001", "Printer", "HP LaserJet Pro M404dn", "VNB3R10452", "", "Finance", "In Use", 12),
+    a("a6", "SL-PR-002", "Printer", "Canon imageRUNNER 2630i", "QRT77410", "", "HR", "In Use", 260),
+    a("a7", "SL-NW-001", "Network", "Ubiquiti UniFi U6 Pro", "F4E2C6A91B", "", "Warehouse", "In Use", 420),
+    a("a8", "SL-NW-002", "Network", "MikroTik RB4011 Router", "D4CA6D1022", "", "IT", "In Use", 150),
+    a("a9", "SL-PH-001", "Phone", "Yealink T43U VoIP Phone", "YL805EC011", "u7", "HR", "In Use", 60),
+    a("a10", "SL-POS-001", "POS Terminal", "Sunmi T2s POS", "SM88412077", "u5", "Warehouse", "In Use", 25),
+    a("a11", "SL-CAM-001", "Camera", "Hikvision DS-2CD1043G2", "HK99820134", "", "Operations", "Under Repair", 180),
+    a("a12", "SL-MN-001", "Monitor", "Dell P2422H 24 inch", "CN0X4K872", "", "IT", "In Store", 500)
+  ];
+  var kb = [
+    { id: "k1", title: "How to connect to the office Wi-Fi", category: "Network", helpful: 24,
+      body: "1. Open Wi-Fi settings and choose the Savanna-Staff network.\n2. Sign in with your work email and password.\n3. Accept the certificate prompt if one appears.\n4. Guests should use Savanna-Guest and ask reception for the daily code.\n\nIf your device keeps dropping, forget the network and reconnect. If the problem continues in one area only, raise a ticket and mention the room so IT can check the nearest access point." },
+    { id: "k2", title: "Resetting your email password", category: "Email and Accounts", helpful: 31,
+      body: "1. Go to the password reset page from any browser.\n2. Enter your work email and confirm the code sent to your phone.\n3. Choose a password of at least 12 characters that you have not used before.\n4. Update the password on your phone mail app as well, or it may lock your account.\n\nLocked out completely? Raise a ticket marked High and IT will verify your identity with your manager." },
+    { id: "k3", title: "Printer jam? Clear it safely in two minutes", category: "Hardware", helpful: 18,
+      body: "1. Cancel the print job on your computer first.\n2. Open the front cover and pull the paper out slowly with both hands, following the direction of travel.\n3. Check tray 2 for torn pieces and fan the paper stack before reloading.\n4. Close the cover and print a test page.\n\nIf the same printer jams daily, raise a ticket with the asset tag on the front label so IT can service the rollers." },
+    { id: "k4", title: "Using the VPN from home or site", category: "Security", helpful: 15,
+      body: "1. Open the VPN app and sign in with your work account.\n2. Approve the MFA prompt on your phone.\n3. Wait for the connected message before opening shared drives or the inventory system.\n4. Disconnect when you finish, especially on shared networks.\n\nNever share your VPN login. If MFA prompts arrive when you are not signing in, deny them and tell IT immediately." },
+    { id: "k5", title: "What to include in a good support ticket", category: "Getting Started", helpful: 27,
+      body: "A clear ticket gets fixed faster. Include:\n\n1. What you were trying to do.\n2. The exact error message, or a photo of it.\n3. When it started and whether colleagues are affected.\n4. The asset tag of the device, found on the silver label.\n5. How urgent it is for your work, and any deadline.\n\nOne issue per ticket helps IT assign the right person first time." },
+    { id: "k6", title: "Laptop care: battery, updates and backups", category: "Hardware", helpful: 12,
+      body: "Keep your laptop plugged in during updates and restart at least once a week so security patches finish installing.\n\nSave work to the shared drive or OneDrive, not only the desktop, so a disk failure does not lose your files.\n\nIf the battery swells, the base lifts, or the laptop gets unusually hot, switch it off, unplug it and raise a Critical ticket straight away." }
+  ];
+  var activity = [
+    { id: uid("act"), at: hoursAgo(1.5), actorId: "u2", text: "commented on SD-1035 POS terminal at dispatch desk freezing" },
+    { id: uid("act"), at: hoursAgo(2), actorId: "u5", text: "created ticket SD-1035 POS terminal at dispatch desk freezing" },
+    { id: uid("act"), at: hoursAgo(5), actorId: "u4", text: "marked SD-1032 as Resolved" },
+    { id: uid("act"), at: hoursAgo(6), actorId: "u3", text: "commented on SD-1040 Wi-Fi dropping in the Warehouse office" },
+    { id: uid("act"), at: hoursAgo(20), actorId: "u8", text: "marked SD-1036 as Resolved" },
+    { id: uid("act"), at: hoursAgo(26), actorId: "u1", text: "assigned SD-1036 to Wanjiru Kamau" }
+  ];
+  var notifications = [
+    { id: uid("n"), at: hoursAgo(1), kind: "SLA", text: "SLA breached on SD-1040 Wi-Fi dropping in the Warehouse office (Critical, 4h target).", read: false },
+    { id: uid("n"), at: hoursAgo(4.5), kind: "Comment", text: "Grace Mwangi commented on SD-1041 Finance printer jamming.", read: false },
+    { id: uid("n"), at: hoursAgo(7), kind: "Assignment", text: "SD-1040 was assigned to Faith Achieng.", read: false },
+    { id: uid("n"), at: hoursAgo(26), kind: "Assignment", text: "SD-1036 VPN access was assigned to Wanjiru Kamau.", read: true }
+  ];
+  return { users: users, tickets: tickets, assets: assets, kb: kb, activity: activity,
+    notifications: notifications, nextTicket: 1042, sessionUserId: null };
+}
+
+var state = loadState();
+var view = "dashboard";
+var filters = { q: "", status: "All", priority: "All", category: "All", assignee: "All" };
+var kbQuery = "";
+var showNotifs = false;
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { var parsed = JSON.parse(raw); if (parsed && parsed.tickets) return parsed; }
+  } catch (e) { /* fall through to seed */ }
+  var fresh = seedData();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+  return fresh;
+}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function me() { return state.users.filter(function (u) { return u.id === state.sessionUserId; })[0] || null; }
+function userById(id) { return state.users.filter(function (u) { return u.id === id; })[0] || null; }
+function userName(id) { var u = userById(id); return u ? u.name : "Unassigned"; }
+function initials(name) { return name.split(" ").map(function (p) { return p[0]; }).slice(0, 2).join("").toUpperCase(); }
+function isStaff() { var u = me(); return u && (u.role === "Admin" || u.role === "Agent"); }
+function visibleTickets() {
+  var u = me();
+  if (!u) return [];
+  if (u.role === "Requester") return state.tickets.filter(function (t) { return t.requesterId === u.id; });
+  return state.tickets.slice();
+}
+function slaDeadline(t) { return t.createdAt + SLA_HOURS[t.priority] * HOUR; }
+function isBreached(t) {
+  if (t.status === "Resolved" || t.status === "Closed") {
+    return t.resolvedAt ? t.resolvedAt > slaDeadline(t) : false;
+  }
+  return Date.now() > slaDeadline(t);
+}
+function fmtDuration(ms) {
+  var abs = Math.abs(ms), mins = Math.round(abs / 60000);
+  if (mins < 60) return mins + "m";
+  var hrs = Math.floor(mins / 60), rem = mins % 60;
+  if (hrs < 48) return hrs + "h" + (rem ? " " + rem + "m" : "");
+  return Math.floor(hrs / 24) + "d " + (hrs % 24) + "h";
+}
+function slaLabel(t) {
+  if (t.status === "Resolved" || t.status === "Closed") {
+    return isBreached(t) ? "Resolved late" : "Resolved in SLA";
+  }
+  var left = slaDeadline(t) - Date.now();
+  if (left < 0) return "BREACHED by " + fmtDuration(left);
+  return fmtDuration(left) + " left";
+}
+function timeAgo(ts) {
+  var diff = Date.now() - ts;
+  if (diff < 60000) return "just now";
+  if (diff < HOUR) return Math.floor(diff / 60000) + "m ago";
+  if (diff < DAY) return Math.floor(diff / HOUR) + "h ago";
+  return Math.floor(diff / DAY) + "d ago";
+}
+function fmtDate(ts) {
+  return new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+function logActivity(text) {
+  state.activity.unshift({ id: uid("act"), at: Date.now(), actorId: state.sessionUserId, text: text });
+}
+function notify(kind, text) {
+  state.notifications.unshift({ id: uid("n"), at: Date.now(), kind: kind, text: text, read: false });
+}
+function toast(msg) {
+  document.getElementById("toast-root").innerHTML = '<div class="toast" role="status">' + esc(msg) + "</div>";
+  setTimeout(function () { document.getElementById("toast-root").innerHTML = ""; }, 3200);
+}
+function badge(text, cls) { return '<span class="badge ' + cls + '">' + esc(text) + "</span>"; }
+function statusBadge(s) {
+  var map = { "Open": "b-open", "In Progress": "b-progress", "Resolved": "b-resolved", "Closed": "b-closed" };
+  return badge(s, map[s] || "b-closed");
+}
+function priorityBadge(p) { return badge(p, "b-" + p.toLowerCase()); }
+function slaBadge(t) {
+  if (isBreached(t) && t.status !== "Resolved" && t.status !== "Closed") return badge(slaLabel(t), "b-breached");
+  if (t.status === "Resolved" || t.status === "Closed") return badge(slaLabel(t), isBreached(t) ? "b-soon" : "b-ok");
+  var left = slaDeadline(t) - Date.now();
+  return badge(slaLabel(t), left < 2 * HOUR ? "b-soon" : "b-ok");
+}
+function avatarHtml(user, size) {
+  if (!user) return '<span class="avatar" style="background:#475569">?</span>';
+  return '<span class="avatar" style="background:' + user.color + (size ? ";width:" + size + "px;height:" + size + "px" : "") + '" aria-hidden="true">' + initials(user.name) + "</span>";
+}
+function statsFor(list) {
+  var todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+  var open = list.filter(function (t) { return t.status === "Open"; }).length;
+  var prog = list.filter(function (t) { return t.status === "In Progress"; }).length;
+  var resolvedToday = list.filter(function (t) { return t.resolvedAt && t.resolvedAt >= todayStart.getTime(); }).length;
+  var breached = list.filter(function (t) { return isBreached(t) && t.status !== "Resolved" && t.status !== "Closed"; }).length;
+  var done = list.filter(function (t) { return t.resolvedAt; });
+  var avg = done.length ? done.reduce(function (s, t) { return s + (t.resolvedAt - t.createdAt); }, 0) / done.length : 0;
+  return { open: open, prog: prog, resolvedToday: resolvedToday, breached: breached, avg: avg, total: list.length };
+}
+function barRows(counts, colors) {
+  var max = Math.max.apply(null, counts.map(function (c) { return c.value; }).concat([1]));
+  return counts.map(function (c, i) {
+    var pct = Math.round(c.value / max * 100);
+    return '<div class="bar-row"><span>' + esc(c.label) + '</span><div class="bar-track" role="img" aria-label="' +
+      esc(c.label) + ": " + c.value + '"><div class="bar-fill ' + (colors[i % colors.length] || "") +
+      '" style="width:' + pct + '%"></div></div><b>' + c.value + "</b></div>";
+  }).join("");
+}
+function countBy(list, keyFn, labels) {
+  return labels.map(function (label) {
+    return { label: label, value: list.filter(function (t) { return keyFn(t) === label; }).length };
+  });
+}
+function ticketRow(t) {
+  return '<tr class="clickable" tabindex="0" data-action="open-ticket" data-id="' + t.id + '" aria-label="Open ticket ' + esc(t.id) + '">' +
+    '<td><div class="ticket-title">' + esc(t.title) + '</div><div class="ticket-meta mono">' + esc(t.id) + " · " + esc(t.category) + " · " + esc(t.department) + "</div></td>" +
+    "<td>" + priorityBadge(t.priority) + "</td><td>" + statusBadge(t.status) + "</td>" +
+    "<td>" + esc(userName(t.assigneeId)) + '<div class="ticket-meta">for ' + esc(userName(t.requesterId)) + "</div></td>" +
+    "<td>" + slaBadge(t) + '<div class="ticket-meta">' + timeAgo(t.createdAt) + "</div></td></tr>";
+}
+function ticketTable(list, emptyMsg) {
+  if (!list.length) return '<div class="empty">' + esc(emptyMsg || "No tickets match.") + "</div>";
+  return '<div class="table-scroll"><table><thead><tr><th>Ticket</th><th>Priority</th><th>Status</th><th>Assignee</th><th>SLA</th></tr></thead><tbody>' +
+    list.map(ticketRow).join("") + "</tbody></table></div>";
+}
+
+function viewDashboard() {
+  var list = visibleTickets(), s = statsFor(list);
+  var recent = list.slice().sort(function (a, b) { return b.createdAt - a.createdAt; }).slice(0, 6);
+  var priCounts = countBy(list.filter(function (t) { return t.status === "Open" || t.status === "In Progress"; }),
+    function (t) { return t.priority; }, PRIORITIES);
+  var cards = [
+    { label: "Open", value: s.open, hint: "waiting to start", cls: "" },
+    { label: "In Progress", value: s.prog, hint: "being worked on", cls: "" },
+    { label: "Resolved Today", value: s.resolvedToday, hint: "since midnight", cls: "" },
+    { label: "SLA Breached", value: s.breached, hint: "needs attention now", cls: s.breached ? "alert" : "" },
+    { label: "Avg Resolution", value: s.avg ? fmtDuration(s.avg) : "n/a", hint: "across resolved tickets", cls: "" }
+  ].map(function (c) {
+    return '<div class="card stat-card ' + c.cls + '"><div class="label">' + c.label + '</div><div class="value">' +
+      c.value + '</div><div class="hint">' + c.hint + "</div></div>";
+  }).join("");
+  return '<section class="grid stats" aria-label="Key numbers">' + cards + "</section>" +
+    '<section class="grid cols-2" style="margin-top:16px">' +
+    '<div class="card"><div class="card-head"><h2>Recent tickets</h2><span class="spacer"></span>' +
+    '<button class="btn secondary small-btn" data-action="goto" data-view="tickets">View all</button></div>' +
+    ticketTable(recent, "No tickets yet. Create the first one.") + "</div>" +
+    '<div class="card"><h2>Active tickets by priority</h2>' +
+    barRows(priCounts, ["red", "amber", "", "violet"]) +
+    '<p class="muted small" style="margin-top:14px">SLA targets: Critical 4h, High 8h, Medium 24h, Low 72h from creation.</p>' +
+    '<button class="btn" data-action="new-ticket" style="margin-top:8px">+ New ticket</button></div></section>';
+}
+
+function optionsHtml(values, current, allLabel) {
+  var opts = allLabel ? ['<option value="All"' + (current === "All" ? " selected" : "") + ">" + allLabel + "</option>"] : [];
+  return opts.concat(values.map(function (v) {
+    return '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + ">" + esc(v) + "</option>";
+  })).join("");
+}
+function viewTickets() {
+  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
+  var list = visibleTickets().filter(function (t) {
+    var q = filters.q.toLowerCase();
+    var matchQ = !q || (t.title + " " + t.id + " " + t.description + " " + userName(t.requesterId)).toLowerCase().indexOf(q) > -1;
+    return matchQ &&
+      (filters.status === "All" || t.status === filters.status) &&
+      (filters.priority === "All" || t.priority === filters.priority) &&
+      (filters.category === "All" || t.category === filters.category) &&
+      (filters.assignee === "All" || t.assigneeId === filters.assignee);
+  }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+  var assigneeOpts = '<option value="All"' + (filters.assignee === "All" ? " selected" : "") + ">All assignees</option>" +
+    staff.map(function (u) {
+      return '<option value="' + u.id + '"' + (filters.assignee === u.id ? " selected" : "") + ">" + esc(u.name) + "</option>";
+    }).join("");
+  return '<div class="card"><div class="toolbar">' +
+    '<div class="field search-field"><label for="f-q">Search</label><input type="search" id="f-q" placeholder="Title, ID, requester" value="' + esc(filters.q) + '"></div>' +
+    '<div class="field"><label for="f-status">Status</label><select id="f-status">' + optionsHtml(STATUSES, filters.status, "All statuses") + "</select></div>" +
+    '<div class="field"><label for="f-priority">Priority</label><select id="f-priority">' + optionsHtml(PRIORITIES, filters.priority, "All priorities") + "</select></div>" +
+    '<div class="field"><label for="f-category">Category</label><select id="f-category">' + optionsHtml(CATEGORIES, filters.category, "All categories") + "</select></div>" +
+    '<div class="field"><label for="f-assignee">Assignee</label><select id="f-assignee">' + assigneeOpts + "</select></div>" +
+    '<button class="btn" data-action="new-ticket">+ New ticket</button></div>' +
+    '<p class="muted small" aria-live="polite">Showing ' + list.length + " of " + visibleTickets().length + " tickets" +
+    (me().role === "Requester" ? " (your tickets only)" : "") + ".</p>" +
+    ticketTable(list, "No tickets match these filters. Try clearing the search.") + "</div>";
+}
+
+function warrantyBadge(asset) {
+  var days = Math.ceil((new Date(asset.warrantyExpiry + "T23:59:59").getTime() - Date.now()) / DAY);
+  if (days < 0) return badge("Warranty expired", "b-breached");
+  if (days <= 30) return badge("Expires in " + days + "d", "b-soon");
+  return badge("Warranty to " + asset.warrantyExpiry, "b-ok");
+}
+function viewAssets() {
+  var rows = state.assets.map(function (a) {
+    return "<tr><td><span class=\"mono\">" + esc(a.tag) + '</span><div class="ticket-meta">' + esc(a.serial) + "</div></td>" +
+      "<td><div class=\"ticket-title\">" + esc(a.model) + '</div><div class="ticket-meta">' + esc(a.type) + " · " + esc(a.department) + "</div></td>" +
+      "<td>" + esc(a.assignedTo ? userName(a.assignedTo) : "Unassigned") + "</td>" +
+      "<td>" + badge(a.status, a.status === "In Use" ? "b-ok" : a.status === "Under Repair" ? "b-soon" : "b-closed") + "</td>" +
+      "<td>" + warrantyBadge(a) + "</td>" +
+      '<td><button class="btn secondary small-btn" data-action="edit-asset" data-id="' + a.id + '">Edit</button></td></tr>';
+  }).join("");
+  var expiring = state.assets.filter(function (a) {
+    var days = (new Date(a.warrantyExpiry).getTime() - Date.now()) / DAY;
+    return days >= 0 && days <= 30;
+  }).length;
+  return '<div class="card"><div class="card-head"><h2>Asset register</h2><span class="muted small">' + state.assets.length +
+    " assets · " + expiring + ' warranties expiring within 30 days</span><span class="spacer"></span>' +
+    '<button class="btn" data-action="new-asset">+ Add asset</button></div>' +
+    '<div class="table-scroll"><table><thead><tr><th>Tag / Serial</th><th>Device</th><th>Assigned to</th><th>Status</th><th>Warranty</th><th></th></tr></thead><tbody>' +
+    rows + "</tbody></table></div></div>";
+}
+
+function viewKb() {
+  var q = kbQuery.toLowerCase();
+  var list = state.kb.filter(function (k) {
+    return !q || (k.title + " " + k.category + " " + k.body).toLowerCase().indexOf(q) > -1;
+  });
+  var cards = list.map(function (k) {
+    var excerpt = k.body.split("\n")[0];
+    return '<button class="card kb-card" data-action="open-kb" data-id="' + k.id + '">' + badge(k.category, "b-open") +
+      "<h3>" + esc(k.title) + "</h3><p>" + esc(excerpt.length > 130 ? excerpt.slice(0, 130) + "..." : excerpt) + "</p>" +
+      '<span class="kb-meta"><span>Helpful: ' + k.helpful + '</span><span>Read article</span></span></button>';
+  }).join("");
+  return '<div class="toolbar"><div class="field search-field"><label for="kb-q">Search articles</label>' +
+    '<input type="search" id="kb-q" placeholder="Try Wi-Fi, password, printer, VPN" value="' + esc(kbQuery) + '"></div></div>' +
+    (list.length ? '<section class="grid kb-grid">' + cards + "</section>"
+      : '<div class="card empty">No articles match that search. Raise a ticket and IT will help.</div>');
+}
+
+function viewReports() {
+  var list = visibleTickets();
+  var byCat = countBy(list, function (t) { return t.category; }, CATEGORIES);
+  var byDept = countBy(list, function (t) { return t.department; }, DEPARTMENTS);
+  var byStatus = countBy(list, function (t) { return t.status; }, STATUSES);
+  var done = list.filter(function (t) { return t.resolvedAt; });
+  var inSla = done.filter(function (t) { return !isBreached(t); }).length;
+  var compliance = done.length ? Math.round(inSla / done.length * 100) : 100;
+  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
+  var workload = staff.map(function (u) {
+    return { label: u.name.split(" ")[0] + " " + u.name.split(" ")[1][0] + ".",
+      value: list.filter(function (t) { return t.assigneeId === u.id && (t.status === "Open" || t.status === "In Progress"); }).length };
+  });
+  var total = Math.max(list.length, 1);
+  var colors = { "Open": "#38bdf8", "In Progress": "#a78bfa", "Resolved": "#34d399", "Closed": "#64748b" };
+  var acc = 0, segments = byStatus.map(function (s) {
+    var frac = s.value / total, start = acc; acc += frac;
+    return { label: s.label, value: s.value, start: start, frac: frac, color: colors[s.label] };
+  }).filter(function (s) { return s.value > 0; });
+  var r = 62, circ = 2 * Math.PI * r;
+  var donut = '<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Tickets by status chart">' +
+    '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#1e2c42" stroke-width="22"/>' +
+    segments.map(function (s) {
+      return '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="22" ' +
+        'stroke-dasharray="' + (s.frac * circ) + " " + circ + '" stroke-dashoffset="' + (-s.start * circ) +
+        '" transform="rotate(-90 80 80)"/>';
+    }).join("") +
+    '<text x="80" y="76" text-anchor="middle" fill="#e8eef7" font-size="26" font-weight="800">' + list.length + "</text>" +
+    '<text x="80" y="96" text-anchor="middle" fill="#94a6bd" font-size="11">tickets</text></svg>';
+  var legend = byStatus.map(function (s) {
+    return '<div><i style="background:' + colors[s.label] + '"></i>' + esc(s.label) + " · <b>" + s.value + "</b></div>";
+  }).join("");
+  return '<section class="grid cols-eq">' +
+    '<div class="card"><h2>Tickets by category</h2>' + barRows(byCat, ["", "violet", "amber", "green", "red"]) + "</div>" +
+    '<div class="card"><h2>Tickets by status</h2><div class="donut-wrap">' + donut + '<div class="legend">' + legend + "</div></div></div>" +
+    '<div class="card"><h2>Tickets by department</h2>' + barRows(byDept, ["green", "", "violet", "amber", "red"]) + "</div>" +
+    '<div class="card"><h2>SLA compliance</h2><div class="big-pct">' + compliance + '%</div>' +
+    '<p class="muted small">of resolved tickets finished inside their SLA target (' + inSla + " of " + done.length + ").</p>" +
+    '<div class="bar-track" style="margin-top:12px"><div class="bar-fill green" style="width:' + compliance + '%"></div></div>' +
+    "<h3 style=\"margin-top:24px\">Agent workload (active tickets)</h3>" + barRows(workload, ["violet", "", "amber"]) + "</div></section>";
+}
+
+function viewActivity() {
+  var items = state.activity.map(function (a) {
+    var actor = userById(a.actorId);
+    return '<div class="activity-item"><span class="act-dot" aria-hidden="true"></span><div><b>' +
+      esc(actor ? actor.name : "System") + "</b> " + esc(a.text) +
+      "<time>" + fmtDate(a.at) + " · " + timeAgo(a.at) + "</time></div></div>";
+  }).join("");
+  return '<div class="card"><h2>Activity log</h2>' +
+    (items || '<div class="empty">Nothing yet. Actions you take will appear here.</div>') + "</div>";
+}
+var VIEW_META = {
+  dashboard: { title: "Dashboard", sub: "Savanna Logistics · Thika and Nairobi sites", icon: "▦", label: "Dashboard" },
+  tickets: { title: "Tickets", sub: "Search, filter and work the queue", icon: "🎫", label: "Tickets" },
+  assets: { title: "Assets", sub: "Device register and warranty tracking", icon: "💻", label: "Assets" },
+  kb: { title: "Knowledge Base", sub: "Self help guides for staff", icon: "📚", label: "Knowledge Base" },
+  reports: { title: "Reports", sub: "Volumes, SLA compliance and workload", icon: "📊", label: "Reports" },
+  activity: { title: "Activity", sub: "Every change, with who and when", icon: "🕘", label: "Activity" }
+};
+
+function renderLogin() {
+  var s = statsFor(state.tickets);
+  var roles = [
+    { id: "u1", blurb: "Full access. Sees every ticket, reports, assets and settings.", tag: "Admin" },
+    { id: "u2", blurb: "Works the queue. Assigns, prioritises and resolves tickets.", tag: "Agent" },
+    { id: "u4", blurb: "Raises tickets and follows only her own requests.", tag: "Requester" }
+  ].map(function (r) {
+    var u = userById(r.id);
+    return '<button class="role-btn" data-action="login" data-id="' + u.id + '">' + avatarHtml(u) +
+      "<span><b>" + esc(u.name) + "</b><span>" + esc(u.title) + ", " + esc(u.dept) + ". " + r.blurb + "</span></span>" +
+      '<span class="role-tag">' + r.tag + "</span></button>";
+  }).join("");
+  document.getElementById("app").innerHTML =
+    '<main class="login-wrap"><section class="login-card" aria-label="SupportDesk sign in">' +
+    '<div class="login-hero"><div class="logo"><span class="logo-mark">S</span> SupportDesk</div>' +
+    "<h1>IT support that keeps the whole office moving.</h1>" +
+    "<p>Tickets with live SLA countdowns, an asset register with warranty alerts, a knowledge base staff actually use, and reports that show where support time goes.</p>" +
+    '<div class="hero-stats"><div><b>' + s.open + '</b><span>open tickets</span></div>' +
+    "<div><b>" + state.assets.length + '</b><span>tracked assets</span></div>' +
+    "<div><b>" + state.kb.length + '</b><span>help articles</span></div></div>' +
+    '<p class="login-note">Demo environment for Savanna Logistics, a fictional company in Thika and Nairobi. All names, tickets and devices are sample data stored only in your browser.</p></div>' +
+    '<div class="login-side"><span class="demo-pill">Demo mode</span><h2>Sign in with one click</h2>' +
+    '<p class="muted small">Pick a role to see how the system changes for each person. No password needed in demo mode.</p>' +
+    roles +
+    '<p class="login-note">Built by Stephen Kimanzi, React Native developer and IT support practitioner in Thika, Kenya.</p>' +
+    "</div></section></main>";
+}
+
+function render() {
+  var user = me();
+  if (!user) { renderLogin(); return; }
+  var unread = state.notifications.filter(function (n) { return !n.read; }).length;
+  var activeCount = visibleTickets().filter(function (t) { return t.status === "Open" || t.status === "In Progress"; }).length;
+  var nav = Object.keys(VIEW_META).map(function (key) {
+    var m = VIEW_META[key];
+    var count = key === "tickets" ? '<span class="nav-count">' + activeCount + "</span>" : "";
+    return '<button class="nav-btn' + (view === key ? " active" : "") + '" data-action="goto" data-view="' + key +
+      '" aria-current="' + (view === key ? "page" : "false") + '"><span class="nav-ico" aria-hidden="true">' + m.icon + "</span>" + m.label + count + "</button>";
+  }).join("");
+  var notifPanel = "";
+  if (showNotifs) {
+    notifPanel = '<div class="notif-panel" role="region" aria-label="Notifications"><h3>Notifications</h3>' +
+      (state.notifications.length ? state.notifications.slice(0, 10).map(function (n) {
+        return '<div class="notif-item">' + badge(n.kind, n.kind === "SLA" ? "b-critical" : "b-open") +
+          " " + esc(n.text) + "<time>" + timeAgo(n.at) + (n.read ? "" : " · unread") + "</time></div>";
+      }).join("") : '<div class="notif-item muted">No notifications.</div>') + "</div>";
+  }
+  var body = { dashboard: viewDashboard, tickets: viewTickets, assets: viewAssets, kb: viewKb,
+    reports: viewReports, activity: viewActivity }[view]();
+  document.getElementById("app").innerHTML =
+    '<div class="shell"><div id="scrim"></div>' +
+    '<aside class="sidebar" id="sidebar" aria-label="Main navigation">' +
+    '<div class="logo"><span class="logo-mark">S</span> SupportDesk</div>' + nav +
+    '<div class="side-foot"><div class="user-chip">' + avatarHtml(user) + "<div><b>" + esc(user.name) +
+    "</b><span>" + esc(user.role) + " · " + esc(user.dept) + "</span></div></div>" +
+    '<div class="side-actions"><button class="btn ghost small-btn" data-action="reset">Reset demo</button>' +
+    '<button class="btn secondary small-btn" data-action="logout">Log out</button></div></div></aside>' +
+    '<div class="main"><header class="topbar">' +
+    '<button class="hamburger" data-action="menu" aria-label="Open navigation menu" aria-expanded="false">☰</button>' +
+    "<div><h1>" + VIEW_META[view].title + '</h1><div class="sub">' + VIEW_META[view].sub + "</div></div>" +
+    '<div class="top-actions"><span class="demo-pill">Demo data</span>' +
+    '<div class="bell-wrap"><button class="bell" data-action="bell" aria-label="Notifications, ' + unread + ' unread" aria-expanded="' + showNotifs + '">🔔' +
+    (unread ? '<span class="bell-count">' + unread + "</span>" : "") + "</button>" + notifPanel + "</div>" +
+    '<button class="btn" data-action="new-ticket">+ <span class="btn-text">New ticket</span></button></div></header>' +
+    '<main class="content">' + body + "</main>" +
+    "<footer>SupportDesk demo. Savanna Logistics and all people, tickets and devices shown are fictional sample data, saved only in this browser (localStorage). " +
+    "Built by Stephen Kimanzi, React Native developer and IT support practitioner based in Thika, Kenya.</footer>" +
+    "</div></div>";
+  bindViewInputs();
+}
+
+function bindViewInputs() {
+  var q = document.getElementById("f-q");
+  if (q) q.addEventListener("input", function () { filters.q = q.value; refreshKeepingFocus("f-q"); });
+  [["f-status", "status"], ["f-priority", "priority"], ["f-category", "category"], ["f-assignee", "assignee"]]
+    .forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el) el.addEventListener("change", function () { filters[pair[1]] = el.value; render(); });
+    });
+  var kbq = document.getElementById("kb-q");
+  if (kbq) kbq.addEventListener("input", function () { kbQuery = kbq.value; refreshKeepingFocus("kb-q"); });
+}
+function refreshKeepingFocus(id) {
+  var el = document.getElementById(id);
+  var pos = el ? el.selectionStart : null;
+  render();
+  var next = document.getElementById(id);
+  if (next) { next.focus(); if (pos != null) next.setSelectionRange(pos, pos); }
+}
+
+function openModal(html, label) {
+  document.getElementById("modal-root").innerHTML =
+    '<div class="modal-backdrop" data-action="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="' +
+    esc(label || "Dialog") + '">' + html + "</div></div>";
+  var first = document.querySelector(".modal input, .modal select, .modal textarea, .modal button");
+  if (first) first.focus();
+}
+function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
+function modalHead(title, sub) {
+  return '<div class="modal-head"><div><h2>' + esc(title) + "</h2>" +
+    (sub ? '<div class="muted small" style="margin-top:4px">' + sub + "</div>" : "") +
+    '</div><button class="close-x" data-action="close-modal" aria-label="Close dialog">✕</button></div>';
+}
+
+function openTicket(id) {
+  var t = state.tickets.filter(function (x) { return x.id === id; })[0];
+  if (!t) return;
+  var staff = state.users.filter(function (u) { return u.role !== "Requester"; });
+  var canManage = isStaff();
+  var assigneeOpts = '<option value="">Unassigned</option>' + staff.map(function (u) {
+    return '<option value="' + u.id + '"' + (t.assigneeId === u.id ? " selected" : "") + ">" + esc(u.name) + "</option>";
+  }).join("");
+  var comments = t.comments.map(function (cm) {
+    var author = userById(cm.authorId);
+    return '<div class="comment">' + avatarHtml(author) + "<div><b>" + esc(author ? author.name : "Unknown") +
+      "</b> <time>" + fmtDate(cm.at) + " · " + timeAgo(cm.at) + "</time><p>" + esc(cm.text) + "</p></div></div>";
+  }).join("");
+  var manageFields = canManage
+    ? '<div class="field"><label for="t-status">Status</label><select id="t-status">' + optionsHtml(STATUSES, t.status) + "</select></div>" +
+      '<div class="field"><label for="t-priority">Priority</label><select id="t-priority">' + optionsHtml(PRIORITIES, t.priority) + "</select></div>" +
+      '<div class="field"><label for="t-assignee">Assignee</label><select id="t-assignee">' + assigneeOpts + "</select></div>"
+    : '<div class="field"><label for="t-status">Status</label><select id="t-status">' + optionsHtml(STATUSES, t.status) + "</select></div>" +
+      '<div class="field"><label>Priority</label><div>' + priorityBadge(t.priority) + ' <span class="muted small">(set by IT)</span></div></div>' +
+      '<div class="field"><label>Assignee</label><div>' + esc(userName(t.assigneeId)) + ' <span class="muted small">(set by IT)</span></div></div>';
+  openModal(
+    modalHead(t.title, '<span class="mono">' + esc(t.id) + "</span> · " + esc(t.category) + " · " + esc(t.department) +
+      " · raised by " + esc(userName(t.requesterId)) + " on " + fmtDate(t.createdAt)) +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + statusBadge(t.status) + priorityBadge(t.priority) + slaBadge(t) +
+    '<span class="badge b-closed">SLA target ' + SLA_HOURS[t.priority] + "h, due " + fmtDate(slaDeadline(t)) + "</span></div>" +
+    '<p style="line-height:1.65;color:#cbd8ea">' + esc(t.description) + "</p>" +
+    '<div class="detail-grid">' + manageFields + "</div>" +
+    "<h3 style=\"margin:18px 0 4px\">Comments (" + t.comments.length + ")</h3>" +
+    (comments || '<p class="muted small">No comments yet. Add the first update below.</p>') +
+    '<form id="comment-form" style="margin-top:16px"><div class="field"><label for="comment-text">Add a comment</label>' +
+    '<textarea id="comment-text" required placeholder="Write an update for everyone following this ticket"></textarea></div>' +
+    '<button class="btn" type="submit" style="margin-top:12px">Post comment</button></form>',
+    "Ticket " + t.id);
+  var statusSel = document.getElementById("t-status");
+  statusSel.addEventListener("change", function () {
+    var old = t.status; t.status = statusSel.value;
+    t.resolvedAt = (t.status === "Resolved" || t.status === "Closed") ? (t.resolvedAt || Date.now()) : null;
+    logActivity("changed " + t.id + " status from " + old + " to " + t.status);
+    notify("Update", t.id + " moved to " + t.status + " by " + me().name + ".");
+    save(); render(); openTicket(t.id); toast(t.id + " is now " + t.status);
+  });
+  if (canManage) {
+    document.getElementById("t-priority").addEventListener("change", function (e) {
+      var old = t.priority; t.priority = e.target.value;
+      logActivity("changed " + t.id + " priority from " + old + " to " + t.priority);
+      if (isBreached(t)) notify("SLA", "SLA breached on " + t.id + " " + t.title + ".");
+      save(); render(); openTicket(t.id); toast("Priority set to " + t.priority);
+    });
+    document.getElementById("t-assignee").addEventListener("change", function (e) {
+      t.assigneeId = e.target.value || null;
+      logActivity("assigned " + t.id + " to " + userName(t.assigneeId));
+      notify("Assignment", t.id + " was assigned to " + userName(t.assigneeId) + ".");
+      save(); render(); openTicket(t.id); toast("Assigned to " + userName(t.assigneeId));
+    });
+  }
+  document.getElementById("comment-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = document.getElementById("comment-text").value.trim();
+    if (!text) return;
+    t.comments.push({ id: uid("c"), authorId: me().id, at: Date.now(), text: text });
+    logActivity("commented on " + t.id + " " + t.title);
+    notify("Comment", me().name + " commented on " + t.id + " " + t.title + ".");
+    save(); render(); openTicket(t.id); toast("Comment posted");
+  });
+}
+
+function openNewTicket() {
+  var user = me();
+  openModal(modalHead("Create a ticket", "Tell IT what is happening. You will get an SLA target based on priority.") +
+    '<form id="ticket-form"><div class="form-grid">' +
+    '<div class="field full"><label for="n-title">Title</label><input type="text" id="n-title" required placeholder="Short summary, for example: Outlook will not open"></div>' +
+    '<div class="field"><label for="n-category">Category</label><select id="n-category">' + optionsHtml(CATEGORIES, "Hardware") + "</select></div>" +
+    '<div class="field"><label for="n-priority">Priority</label><select id="n-priority">' + optionsHtml(PRIORITIES, "Medium") + "</select></div>" +
+    '<div class="field"><label for="n-dept">Department</label><select id="n-dept">' + optionsHtml(DEPARTMENTS, user.dept) + "</select></div>" +
+    '<div class="field"><label>Requester</label><div style="padding:10px 0">' + esc(user.name) + ' <span class="muted small">(' + esc(user.role) + ")</span></div></div>" +
+    '<div class="field full"><label for="n-desc">Description</label><textarea id="n-desc" required placeholder="What were you doing, what error did you see, and who else is affected?"></textarea></div>' +
+    '</div><div style="display:flex;gap:10px;margin-top:18px"><button class="btn" type="submit">Create ticket</button>' +
+    '<button class="btn ghost" type="button" data-action="close-modal">Cancel</button></div></form>',
+    "Create a ticket");
+  document.getElementById("ticket-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ticket = {
+      id: "SD-" + state.nextTicket++, title: document.getElementById("n-title").value.trim(),
+      category: document.getElementById("n-category").value, priority: document.getElementById("n-priority").value,
+      status: "Open", requesterId: me().id, assigneeId: null,
+      department: document.getElementById("n-dept").value, createdAt: Date.now(),
+      description: document.getElementById("n-desc").value.trim(), resolvedAt: null, comments: []
+    };
+    state.tickets.unshift(ticket);
+    logActivity("created ticket " + ticket.id + " " + ticket.title);
+    notify("New ticket", ticket.id + " " + ticket.title + " was raised by " + me().name + ".");
+    save(); closeModal(); view = "tickets"; render(); toast("Ticket " + ticket.id + " created");
+  });
+}
+
+function openAssetForm(asset) {
+  var isNew = !asset;
+  var a = asset || { tag: "SL-" + String(state.assets.length + 1).padStart(3, "0"), type: "Laptop", model: "",
+    serial: "", assignedTo: "", department: "IT", status: "In Store", warrantyExpiry: daysFromNow(365) };
+  var userOpts = '<option value="">Unassigned</option>' + state.users.map(function (u) {
+    return '<option value="' + u.id + '"' + (a.assignedTo === u.id ? " selected" : "") + ">" + esc(u.name) + " (" + esc(u.dept) + ")</option>";
+  }).join("");
+  openModal(modalHead(isNew ? "Add asset" : "Edit asset " + a.tag, "Keep the register accurate so warranty and assignment questions answer themselves.") +
+    '<form id="asset-form"><div class="form-grid">' +
+    '<div class="field"><label for="a-tag">Asset tag</label><input type="text" id="a-tag" required value="' + esc(a.tag) + '"></div>' +
+    '<div class="field"><label for="a-type">Type</label><select id="a-type">' + optionsHtml(ASSET_TYPES, a.type) + "</select></div>" +
+    '<div class="field"><label for="a-model">Model</label><input type="text" id="a-model" required value="' + esc(a.model) + '" placeholder="For example: HP EliteBook 840 G8"></div>' +
+    '<div class="field"><label for="a-serial">Serial number</label><input type="text" id="a-serial" required value="' + esc(a.serial) + '"></div>' +
+    '<div class="field"><label for="a-user">Assigned user</label><select id="a-user">' + userOpts + "</select></div>" +
+    '<div class="field"><label for="a-dept">Department</label><select id="a-dept">' + optionsHtml(DEPARTMENTS, a.department) + "</select></div>" +
+    '<div class="field"><label for="a-status">Status</label><select id="a-status">' + optionsHtml(ASSET_STATUSES, a.status) + "</select></div>" +
+    '<div class="field"><label for="a-warranty">Warranty expiry</label><input type="date" id="a-warranty" required value="' + esc(a.warrantyExpiry) + '"></div>' +
+    '</div><div style="display:flex;gap:10px;margin-top:18px"><button class="btn" type="submit">' + (isNew ? "Add asset" : "Save changes") + "</button>" +
+    '<button class="btn ghost" type="button" data-action="close-modal">Cancel</button></div></form>',
+    isNew ? "Add asset" : "Edit asset");
+  document.getElementById("asset-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = { tag: document.getElementById("a-tag").value.trim(), type: document.getElementById("a-type").value,
+      model: document.getElementById("a-model").value.trim(), serial: document.getElementById("a-serial").value.trim(),
+      assignedTo: document.getElementById("a-user").value, department: document.getElementById("a-dept").value,
+      status: document.getElementById("a-status").value, warrantyExpiry: document.getElementById("a-warranty").value };
+    if (isNew) {
+      data.id = uid("a"); state.assets.unshift(data);
+      logActivity("added asset " + data.tag + " " + data.model);
+      toast("Asset " + data.tag + " added");
+    } else {
+      var wasUser = asset.assignedTo;
+      Object.keys(data).forEach(function (k) { asset[k] = data[k]; });
+      logActivity("updated asset " + asset.tag + " " + asset.model +
+        (wasUser !== asset.assignedTo ? ", now assigned to " + userName(asset.assignedTo || null) : ""));
+      toast("Asset " + asset.tag + " saved");
+    }
+    save(); closeModal(); render();
+  });
+}
+
+function openKb(id) {
+  var k = state.kb.filter(function (x) { return x.id === id; })[0];
+  if (!k) return;
+  var paragraphs = k.body.split("\n\n").map(function (p) {
+    return '<p style="line-height:1.7;color:#cbd8ea;white-space:pre-line">' + esc(p) + "</p>";
+  }).join("");
+  openModal(modalHead(k.title, badge(k.category, "b-open")) + paragraphs +
+    '<div style="display:flex;gap:12px;align-items:center;margin-top:20px;border-top:1px solid var(--line);padding-top:16px">' +
+    '<span class="muted small">Was this helpful? <b id="kb-helpful-count">' + k.helpful + '</b> people said yes.</span>' +
+    '<button class="btn secondary small-btn" id="kb-helpful">Yes, helpful</button></div>',
+    k.title);
+  document.getElementById("kb-helpful").addEventListener("click", function () {
+    k.helpful++; save();
+    document.getElementById("kb-helpful-count").textContent = k.helpful;
+    toast("Thanks for the feedback");
+    if (view === "kb") render();
+  });
+}
+document.addEventListener("click", function (e) {
+  var el = e.target.closest("[data-action]");
+  if (!el) {
+    if (showNotifs && !e.target.closest(".bell-wrap")) { showNotifs = false; render(); }
+    return;
+  }
+  var action = el.getAttribute("data-action"), id = el.getAttribute("data-id");
+  if (action === "login") {
+    state.sessionUserId = id; view = "dashboard"; save(); render();
+    toast("Welcome, " + me().name.split(" ")[0] + " (" + me().role + " demo)");
+  } else if (action === "logout") {
+    state.sessionUserId = null; showNotifs = false; save(); render();
+  } else if (action === "reset") {
+    var keepSession = state.sessionUserId;
+    state = seedData(); state.sessionUserId = keepSession;
+    filters = { q: "", status: "All", priority: "All", category: "All", assignee: "All" };
+    kbQuery = ""; view = "dashboard"; save(); closeModal(); render(); toast("Demo data reset");
+  } else if (action === "goto") {
+    view = el.getAttribute("data-view"); showNotifs = false; render(); window.scrollTo(0, 0);
+  } else if (action === "menu") {
+    var sb = document.getElementById("sidebar"), scrim = document.getElementById("scrim");
+    var open = sb.classList.toggle("open");
+    el.setAttribute("aria-expanded", open);
+    scrim.className = open ? "scrim" : "";
+    scrim.onclick = function () { sb.classList.remove("open"); scrim.className = ""; };
+  } else if (action === "bell") {
+    showNotifs = !showNotifs;
+    if (showNotifs) { state.notifications.forEach(function (n) { n.read = true; }); save(); }
+    render();
+  } else if (action === "new-ticket") { openNewTicket(); }
+  else if (action === "open-ticket") { openTicket(id); }
+  else if (action === "new-asset") { openAssetForm(null); }
+  else if (action === "edit-asset") {
+    openAssetForm(state.assets.filter(function (a) { return a.id === id; })[0]);
+  } else if (action === "open-kb") { openKb(id); }
+  else if (action === "close-modal") { closeModal(); }
+  else if (action === "backdrop" && e.target === el) { closeModal(); }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if (document.getElementById("modal-root").innerHTML) closeModal();
+    else if (showNotifs) { showNotifs = false; render(); }
+    var sb = document.getElementById("sidebar");
+    if (sb) sb.classList.remove("open");
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("tr.clickable")) {
+    e.preventDefault(); openTicket(e.target.getAttribute("data-id"));
+  }
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "jsonwebtoken": "^9.0.2",
+        "pg": "^8.12.0"
+    },
+    "description": "SupportDesk IT helpdesk API built with Express and PostgreSQL",
+    "engines": {
+        "node": ">=18"
+    },
+    "license": "MIT",
+    "main": "src/server.js",
+    "name": "supportdesk-backend",
+    "scripts": {
+        "start": "node src/server.js",
+        "test": "node --test tests/"
+    },
+    "type": "commonjs",
+    "version": "1.0.0"
+}
