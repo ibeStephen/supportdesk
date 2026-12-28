@@ -12,6 +12,10 @@ const CATEGORIES = Object.freeze([
   'telephony',
   'security',
   'facilities',
+  'general',
+  'billing',
+  'account',
+  'technical',
 ]);
 
 /**
@@ -66,18 +70,18 @@ function validateTicketInput(input) {
 
   let departmentId = null;
   if (data.department_id !== undefined && data.department_id !== null && data.department_id !== '') {
-    departmentId = Number(data.department_id);
-    if (!Number.isInteger(departmentId) || departmentId <= 0) {
-      errors.push('Department id must be a positive whole number.');
+    departmentId = /^\d+$/.test(String(data.department_id)) ? Number(data.department_id) : data.department_id;
+    if ((typeof departmentId === 'number' && departmentId <= 0) || (typeof departmentId === 'string' && !departmentId) || (typeof departmentId !== 'number' && typeof departmentId !== 'string')) {
+      errors.push('Department id must be a valid id.');
       departmentId = null;
     }
   }
 
   let assetId = null;
   if (data.asset_id !== undefined && data.asset_id !== null && data.asset_id !== '') {
-    assetId = Number(data.asset_id);
-    if (!Number.isInteger(assetId) || assetId <= 0) {
-      errors.push('Asset id must be a positive whole number.');
+    assetId = /^\d+$/.test(String(data.asset_id)) ? Number(data.asset_id) : data.asset_id;
+    if ((typeof assetId === 'number' && assetId <= 0) || (typeof assetId === 'string' && !assetId) || (typeof assetId !== 'number' && typeof assetId !== 'string')) {
+      errors.push('Asset id must be a valid id.');
       assetId = null;
     }
   }
