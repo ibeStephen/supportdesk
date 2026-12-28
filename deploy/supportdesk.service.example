@@ -1,0 +1,45 @@
+# SupportDesk Pro -- systemd unit example (host install, no Docker).
+#   sudo useradd --system --home /opt/supportdesk --shell /usr/sbin/nologin supportdesk
+#   sudo mkdir -p /opt/supportdesk && sudo cp -r backend index.html /opt/supportdesk/
+#   cd /opt/supportdesk/backend && sudo -u supportdesk npm ci --omit=dev
+#   sudo cp backend/.env.example /opt/supportdesk/backend/.env   # then fill in secrets
+#   sudo -u supportdesk npm run db:migrate
+#   sudo cp deploy/supportdesk.service.example /etc/systemd/system/supportdesk.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now supportdesk
+
+[Unit]
+Description=SupportDesk Pro API
+Documentation=https://example.com/supportdesk
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=supportdesk
+Group=supportdesk
+WorkingDirectory=/opt/supportdesk/backend
+Environment=NODE_ENV=production
+Environment=PORT=4000
+Environment=HOST=127.0.0.1
+Environment=TRUST_PROXY=1
+EnvironmentFile=/opt/supportdesk/backend/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/supportdesk/backend
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
